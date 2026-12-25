@@ -1,5 +1,9 @@
 # Cosmic Origins
 
+[Read the conversation archive](CONVERSATION.md) · [Check the calculations](calculate.py)
+
+The archive follows the questions in order, from the first six mysteries to the discussion of time zero. It includes the worked examples, illustrations and later corrections. The four chapters below offer a shorter route through the physics.
+
 **Was the Big Bang the first instant of time? Could the same process have produced ordinary matter and dark matter?**
 
 ![A possible transition from contraction to expansion, with the bounce marked at zero](bounce.png)
