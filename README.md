@@ -1,0 +1,43 @@
+# Cosmic Origins
+
+**Was the Big Bang the first instant of time? Could the same process have produced ordinary matter and dark matter?**
+
+![A possible transition from contraction to expansion, with the bounce marked at zero](bounce.png)
+
+Reading this image from left to right means moving forward in time. The width represents how distances change. The bright middle marks the instant a hypothetical contraction reverses. **Choosing that moment as zero is a convention.** The picture cannot tell us whether there was a previous universe.
+
+## Explore the questions
+
+| Chapter | What you can work out |
+| --- | --- |
+| [1 · What is matter?](matter.md) | Follow an atom down to its fields. Distinguish dark matter, antimatter and dark energy. |
+| [2 · What happened at zero seconds?](time.md) | Compare four ideas and calculate the instant of a quantum bounce. |
+| [3 · Why did matter survive?](asymmetry.md) | Count the particles left after annihilation and derive a conditional mass estimate. |
+| [4 · How would we know?](evidence.md) | Trace a detector signal back to a proposed interaction and test the assumptions. |
+| [5 · Reproduce the numbers](calculate.py) | Change a parameter and see which conclusions depend on it. |
+
+Run **python calculate.py** from this directory with Python 3.9 or later. It uses only the standard library. The calculations use published estimates and illustrative inputs. No detector data are bundled.
+
+## What connects these questions?
+
+```mermaid
+flowchart TD
+    A["Hot, dense early universe"] --> B["Cooling and expansion"]
+    B --> C["Light nuclei and later atoms"]
+    C --> D["Stars and galaxies"]
+    E["Possible earlier contraction"] -.-> F["Quantum bounce"]
+    F -.-> G["Inflation and reheating"]
+    G -.-> A
+    H["Proposed heavy particle decays"] -.-> I["Surviving ordinary matter"]
+    H -.-> J["Surviving dark particles"]
+    I --> C
+    J -.-> K["Dark matter halos"]
+    K --> D
+```
+
+Solid arrows summarize familiar physical links. Dashed arrows mark proposed mechanisms in this particular history. A bounce could occur without the dark particles described here. A common origin for matter and dark matter could work without a bounce.
+
+**How to read the illustrations.** These 18 images are artistic interpretations created for these notes. Gold often represents ordinary matter, cyan antimatter and violet a hypothetical dark sector. The colors, glowing trails, particle shapes and apparent sizes are visual aids. No image is a detector event or telescope observation.
+
+Start with [the difference between matter and energy](matter.md) or go directly to [the bounce calculation](time.md).
+
