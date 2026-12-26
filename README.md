@@ -1,5 +1,7 @@
 # Cosmic Origins
 
+[Open the illustrated guide (PDF)](Cosmic-Origins-Visual-Guide.pdf)
+
 [Read the conversation archive](CONVERSATION.md) · [Check the calculations](calculate.py)
 
 The archive follows the questions in order, from the first six mysteries to the discussion of time zero. It includes the worked examples, illustrations and later corrections. The four chapters below offer a shorter route through the physics.
@@ -45,3 +47,19 @@ Solid arrows summarize familiar physical links. Dashed arrows mark proposed mech
 
 Start with [the difference between matter and energy](matter.md) or go directly to [the bounce calculation](time.md).
 
+
+## Further research
+
+[Can this closed universe keep bouncing?](cycles.md) An interval calculation checks a repeating solution and tests why it is unstable.
+
+[What happens when the scalar reverses at each bounce?](oscillations.md) Compare 100 returns with escape into sustained expansion.
+
+[Can a quantum field end the cycles?](quantum_cycle.md) A finite oscillator experiment with a matched control and checks on the energy available for reheating.
+
+[Can the escaping model reheat?](reheat.md) A bound on ordinary damping, a conditional vacuum decay model and a test of radiation dominance in closed space.
+
+[Can one parent produce two matter excesses?](late_decay.md) A late-decay calculation with particle supply, entropy dilution and zero-bias controls.
+
+[Could Super-Kamiokande see the signal?](pion_test.md) Pion energy, interaction rates and the difference between ordinary and dark matter induced decay.
+
+[Could liquid argon test the same particles?](other_tests.md) Compare nuclear recoils, thermal contact, neutron-star capture and collider signals.
