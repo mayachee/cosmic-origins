@@ -1,0 +1,4 @@
+Single modes, all pairs, initial geometry, level shifts and 128-state unitary passed.
+Three-cell sparse propagation maximum discrepancy 6.661338147750939e-16
+Bosonic propagation maximum discrepancy 3.3306690738754696e-16
+Geometric occupation truncation checks passed.

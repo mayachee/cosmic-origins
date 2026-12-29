@@ -1,0 +1,10 @@
+Required absolute source per sector 0.00034840050972056736
+Illustrative common N1 coupling from the Step 33 width 5.970243885016593e-09
+Minimum g at maximal phase 0.34168718354191724
+Angle for g=0.4 in degrees, positive magnitude branch 23.430135642830013
+g, largest source magnitude, fraction of target, maximum YB magnitude
+0.1 2.984155182973038e-05 0.08565300852649334 7.450250086287292e-12
+0.2 0.00011936620731892152 0.34261203410597335 2.980100034514917e-11
+0.34168718354191724 0.0003484005097205673 0.9999999999999999 8.698176765131202e-11
+0.4 0.0004774648292756861 1.3704481364238934 1.1920400138059667e-10
+PASS. 1444 phase points, equal sources, CP reversal, N1 common scale cancellation and g-squared scaling.

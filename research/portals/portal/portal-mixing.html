@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins · Photon mixing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1726;color:#f5f8fe;font:16px/1.46 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:32px 24px}header{letter-spacing:2px;font-size:12px;color:#7be2d8;font-weight:700}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px;line-height:1.14;margin:12px 0}p{color:#bac9dc;margin:12px 0 20px;max-width:790px}.panel{border-top:1px solid #314459;padding:18px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:28px}input{width:100%;accent-color:#74e3d3;margin:14px 0;cursor:pointer}button,select{color:white;background:#20384f;border:1px solid #436079;border-radius:6px;padding:9px;font:inherit}button{font-size:13px;cursor:pointer}select{display:block;width:100%;margin-top:8px}output{color:#84e4d9;font-weight:600;float:right}.values{display:grid;grid-template-columns:1fr 1fr;gap:12px}section{background:#152b42;border-radius:10px;padding:15px 18px;color:#c7d8ef;font-size:14px}strong{display:block;color:white;font-size:clamp(21px,3.5vw,31px);font-variant-numeric:tabular-nums}sup{font-size:.65em}#sigma{color:#ffc27b}svg{display:block;width:100%;margin:8px 0}footer{border-top:1px solid #314459;color:#aec1d6;font-size:13px;padding:14px 0}a{color:#92eae4}#meaning{color:#f4f8fc;margin:8px 0}.small{font-size:14px}.no{color:#ffd3a1}@media(max-width:580px){main{padding:22px 15px}.panel,.values{grid-template-columns:1fr;gap:12px}section{padding:10px 14px}select{font-size:16px}}
+</style>
+<main>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; PARTICLE PHYSICS</header>
+<h1>How much does a small mass gap matter?</h1>
+<p>Two hypothetical particles carry opposite dark charges. Their effects cancel at equal mass. Move their masses apart to see what an argon detector could test.</p>
+<div class="panel">
+<div><label for="gap">Mass gap <output id="gapOut"></output></label>
+<input type="range" id="gap" min="0" max="20" step=".01" value="2">
+<button data-v="0">Equal masses</button> <button data-v="2">2 GeV</button> <button data-v="10">10 GeV</button> <button data-v="12.22">12.22 GeV</button></div>
+<div><label for="g">Dark coupling</label><select id="g"><option value="0.11558491370940188">0.1156 · previous example</option><option value="0.06">0.0600 · weaker coupling</option></select>
+<div id="masses" class="small"></div></div>
+</div>
+<div class="values" aria-live="polite"><section>Photon mixing, |ε|<strong id="mix"></strong></section><section>Argon equivalent per nucleon<strong id="sigma"></strong></section></div>
+<p id="meaning"></p>
+<svg id="chart" role="img" aria-label="Equivalent cross section as a function of the mass gap. The vertical axis is logarithmic."></svg>
+<p class="small">The shaded band marks a rough reading of the <a href="https://arxiv.org/pdf/2601.00597#page=5">DarkSide-20k projection, Fig. 3</a> at 2.513 GeV. It illustrates sensitivity to a cross section. It gives no probability of discovery.</p>
+<footer>One-loop model with no additional mixing. One messenger has mass 2,000 GeV. The dark photon has mass 1 GeV. Both dark matter species have mass 2.513 GeV. This figure evaluates the scattering formulas only. The accompanying CSV files contain the thermal simulations. <a href="https://arxiv.org/pdf/2511.13632#page=2">Loop formula</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const alpha=1/137.036,mu=.93827*2.513/(.93827+2.513);
+const eps=(d,g)=>Math.sqrt(4*Math.PI*alpha)*g*Math.log1p(d/2000)/(6*Math.PI**2);
+const cross=(d,g)=>4*alpha*g*g*eps(d,g)**2*mu*mu*.45**2*.389379e-27;
+function sci(x){if(!x)return '0'; let [m,e]=x.toExponential(2).split('e');return m+' × 10<sup>'+e.replace('-','−')+'</sup>'}
+function draw(){
+let d=+$('gap').value,g=+$('g').value,s=cross(d,g);
+$('gapOut').value=d.toFixed(2)+' GeV'; $('masses').textContent='Masses in GeV  ·  2000 and '+(2000+d).toFixed(2);
+$('mix').innerHTML=sci(eps(d,g));$('sigma').innerHTML=sci(s)+' cm²';
+$('meaning').textContent=!d?'The loop contributions cancel exactly. Zero lies outside a logarithmic plot.':s<4e-45?'Below the illustrative sensitivity band.':s<=6e-45?'Near the projected DarkSide-20k sensitivity.':'Above the projected sensitivity. Existing limits may already constrain larger values.';
+const svg=$('chart'),W=svg.clientWidth,H=260,l=57,r=W-17,h=196,X=x=>l+(r-l)*x/20,Y=y=>30+h*(-42-Math.log10(y))/5;
+svg.setAttribute('viewBox','0 0 '+W+' '+H);
+let a='<g font-size="12" fill="#bcd0e5"><text x="0" y="13">Cross section (cm²)</text>';
+for(let i=42;i<=47;i++){let y=Y(10**(-i));a+='<path stroke="#36475b" d="M'+l+' '+y+'H'+r+'"/><text x="0" y="'+(y+4)+'">1e−'+i+'</text>'}
+for(let i=0;i<=20;i+=5)a+='<text text-anchor="middle" x="'+X(i)+'" y="242">'+i+'</text>';
+a+='<text text-anchor="middle" x="'+(r+l)/2+'" y="258">Mass gap (GeV)</text><rect x="'+l+'" y="'+Y(6e-45)+'" width="'+(r-l)+'" height="'+(Y(4e-45)-Y(6e-45))+'" fill="#72ddce" opacity=".52"/>';
+let pts=[];for(let i=1;i<=2000;i++){let q=i/100,p=cross(q,g);if(p>=1e-47)pts.push(X(q)+','+Y(p))}
+a+='<polyline fill="none" stroke="#ffc27b" stroke-width="2.6" points="'+pts.join(' ')+'"/>';
+if(s>=1e-47)a+='<circle cx="'+X(d)+'" cy="'+Y(s)+'" r="5.5" fill="white" stroke="#0b1726" stroke-width="2"/>';
+svg.innerHTML=a+'</g>';
+}
+$('gap').oninput=draw;$('g').onchange=draw;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gap').value=b.dataset.v;draw()});window.onresize=draw;draw();
+</script></html>

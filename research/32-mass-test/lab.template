@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 32 | Dark matter mass test</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 32 &nbsp; · &nbsp; THREE MASS TESTS</small>
+<h1>Where did 5 GeV come from?</h1>
+<p>Cosmic measurements give a ratio of mass densities. To turn that into a particle mass, we need to know how many dark particles survived per baryon.</p>
+<section>
+<h2>1 &nbsp; Count the particles</h2>
+<label for="ratio">Dark particles per baryon</label><output id="number"></output>
+<input type="range" id="ratio" min="-20" max="20" step="1" value="0">
+<div class="row stats"><div>Required mass<b id="goal"></b></div><div>Predicted by Step 31 inputs<b>4.87 × 10¹⁵ GeV</b></div></div>
+<p>Try changing only the radius of the previous bounce to match the target mass. Its wave equations use dimensionless parameters, so the mean net count stays at 0.614.</p>
+<div class="row"><button id="old">Original radius</button><button id="new">Fit the mass</button></div>
+<p id="choice"></p>
+<div class="row stats"><div>Modeled mass<b id="mass"></b></div><div>Count ceiling<b id="budget"></b></div></div>
+<p id="shortfall"></p>
+<p class="sub">The ceiling is deliberately generous. It assigns every unit of energy in the closed universe at the end of the calculation to dark particles at rest. The requirement counts just one present-day Hubble sphere and assumes the particles already existed at that earlier time.</p>
+</section>
+<section>
+<h2>2 &nbsp; Would a detector see it?</h2>
+<p>This separate test fixes the mass at 5.026 GeV. We add a hypothetical interaction with the Higgs boson. The first slider has no effect here.</p>
+<div class="row"><button id="min">Higgs mass only</button><button id="high">Strong coupling</button></div>
+<p><label for="lam">Coupling λ</label><output id="lambda"></output></p>
+<input type="range" min="-6" max="-1" step=".001" value="-3.078" id="lam">
+<div class="row stats"><div>Invisible Higgs decays<b id="br"></b></div><div>Scattering per nucleon<b id="cross"></b></div></div>
+<p id="exclude"></p>
+<p><b id="events"></b> ideal xenon recoils per tonne-year in the 0.33–3 keV window.</p>
+<p class="sub">The estimate assumes 100% efficiency, xenon-131, perfect coherence and the halo described in the notes. It is not the event count of an actual experiment.</p>
+<details><summary>What is being compared?</summary>
+<p>ATLAS reported a 10.7% upper bound on invisible Higgs decays at 95% confidence. The PandaX-4T blue curve near 5 GeV is approximately 10⁻⁴⁴ cm² at 90% confidence. Points close to the curve require an accurate experimental likelihood. These two comparisons cannot establish that a model is viable.</p>
+<p>With a mass entirely from the Higgs field, λ = 2m²/v². Changing λ at fixed mass requires an independent mass term. The slider explores the scattering formulas and does not check vacuum stability.</p>
+</details>
+</section>
+<section>
+<h2>3 &nbsp; Try a second production mechanism</h2>
+<p>Suppose a thermal population of Higgs bosons very rarely decays to pairs of dark particles. This mechanism is called freeze-in. Using the measured dark density alone, we can solve for a mass if the entire mass also comes from the Higgs.</p>
+<label for="temp">Maximum temperature used</label><output id="T"></output>
+<input id="temp" type="range" min="25" max="150" value="150" step="1">
+<label for="gstar">Effective relativistic degrees of freedom</label>
+<select id="gstar"><option>80</option><option>90</option><option selected>106.75</option></select>
+<div class="row stats"><div>Fitted dark mass<b id="mf"></b></div><div>Required coupling<b id="lf"></b></div></div>
+<p>One GeV equals 1,000 MeV. This alternative creates equal numbers of particles and antiparticles. It cannot explain the shared excess by itself.</p>
+<p class="sub">The calculation uses constant degrees of freedom, vacuum masses and only Higgs decays. Thermal effects and scattering can change the estimate. These controls are independent of the first two panels.</p>
+</section>
+</main>
+<script>
+const fits=@FIT@;
+const el=id=>document.getElementById(id),put=(id,x)=>el(id).textContent=x;
+const M=2.435e18,mp=.938272,m=mp*.120/.0224,N=2.7235298875278727e78;
+const l0=2*(m/246)**2;
+let fitted=true,exact=true;
+const sci=x=>x.toExponential(3).replace('e+','e');
+function test(l){
+ const w=l*l*246**2*Math.sqrt(1-4*m*m/125**2)/(16*Math.PI*125);
+ const sig=l*l*.308**2*mp**4*.38937937e-27/(4*Math.PI*125**4*(mp+m)**2);
+ return [w/(w+.00407),sig,13.045185107246459*(l/l0)**2]
+}
+function scale(r,fit){
+ const L=fit?2*M*r/m:1000;
+ return [2*M/L,3*Math.PI**2*Math.sqrt(26)*(1+(2.5/26)**2)*L*L]
+}
+function render(){
+ const r=10**(el('ratio').value/10), [mass,ceiling]=scale(r,fitted);
+ put('number',+r.toPrecision(3));put('goal',+(m/r).toPrecision(4)+' GeV');
+ put('choice',fitted?'Radius adjusted to fit the selected mass.':'Original radius, with no adjustment.');
+ put('mass',(mass>1000?sci(mass):+mass.toPrecision(4))+' GeV');
+ put('budget',sci(ceiling));
+ put('shortfall','Even at that ceiling, the particle count falls short by a factor of '+sci(r*N/ceiling)+'.');
+ const l=exact?l0:10**(+el('lam').value);
+ const [br,sig,events]=test(l);
+ put('lambda',sci(l));put('br',+(br*100).toPrecision(4)+'%');put('cross',sci(sig)+' cm²');
+ put('events',+events.toPrecision(4));
+ put('exclude',(br>.107?'Above the ATLAS limit. ':'Below the ATLAS limit. ')+(sig<5e-45?'Below the approximate PandaX-4T limit.':sig>2e-44?'Above the approximate PandaX-4T limit.':'Close to the PandaX-4T curve. This visual comparison is inconclusive.'));
+ const T=+el('temp').value,g=+el('gstar').value;
+ const row=fits.find(a=>a[0]===T&&a[1]===g);
+ put('T',T+' GeV');put('mf',(1000*row[2]).toFixed(3)+' MeV');put('lf',sci(row[3]));
+}
+el('old').onclick=()=>{fitted=false;render()};el('new').onclick=()=>{fitted=true;render()};
+el('min').onclick=()=>{exact=true;el('lam').value=Math.log10(l0);render()};
+el('high').onclick=()=>{exact=false;el('lam').value=-1.699;render()};
+el('lam').oninput=()=>{exact=false;render()};
+for(const id of ['ratio','temp','gstar'])el(id).oninput=render;
+render();
+</script></html>

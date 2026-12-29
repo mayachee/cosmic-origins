@@ -1,0 +1,15 @@
+mu, determinant/2 imaginary part, product, relative mismatch 1000.0 4.715192790353758e-25 4.715192790353759e-25 -2.220446049250313e-16
+mu, determinant/2 imaginary part, product, relative mismatch 10000000.0 9.619737866617947e-27 9.619737866617945e-27 2.220446049250313e-16
+mu, determinant/2 imaginary part, product, relative mismatch 1000000000.0 2.4915594716491537e-27 2.491559471649152e-27 6.661338147750939e-16
+mu, determinant/2 imaginary part, product, relative mismatch 1000000000000.0 4.64472329697318e-28 4.644723296973179e-28 2.220446049250313e-16
+mu, determinant/2 imaginary part, product, relative mismatch 1e+16 7.318800109790635e-29 7.318800109790635e-29 0.0
+Unitarity, basis rotation, CP reversal, mass degeneracy checks passed
+Reference hill curvature, pcrit, p to reach old 95% for q=1 4.445339948898509 1.0084920396527114e-07 0.00012546819185390155
+Ratio of extra curvature to original for naive p at q=1 1547826.6844342772
+Fraction of original curvature, p, xi equiv, updated sigma, shift, positive-point probability, q for old xi95 0 0.0 0.0 0.09508584971725353 0.0 0.5 none
+Fraction of original curvature, p, xi equiv, updated sigma, shift, positive-point probability, q for old xi95 0.01 1.0084920396527114e-08 6.958628114282206e-22 0.09520631140300007 0.00015244071534335977 0.5000608150463696 12441.168290937458
+Fraction of original curvature, p, xi equiv, updated sigma, shift, positive-point probability, q for old xi95 0.1 3.1891318474514123e-08 2.2005114231214233e-21 0.09628105476465158 0.0004336020791173421 0.5001729821968095 3934.2428552826746
+Fraction of original curvature, p, xi equiv, updated sigma, shift, positive-point probability, q for old xi95 1.0 1.0084920396527114e-07 6.958628114282205e-21 0.10580694990844451 0.0006463287400404182 0.5002578478434885 1244.116829093746
+Max tested positive point probability with q=1 on 151-point grid up to equal curvature 0.5002652198195352
+Small-shift signed yield (old fit and unit curvature factor) 7.149168841814616e-21
+Reference simulations reproduced. PASS

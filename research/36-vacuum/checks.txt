@@ -1,0 +1,6 @@
+Tc, weighted sum, direct integration, absolute difference 500000.0 0.062056288924532535 0.06205674201603653 4.530915039963057e-07
+Tc, weighted sum, direct integration, absolute difference 1000000.0 0.5480407453291416 0.5480401833531875 5.619759541053426e-07
+Tc, weighted sum, direct integration, absolute difference 2000000.0 0.8855144919425281 0.8855144969364106 4.993882529724658e-09
+Tc, weighted sum, direct integration, absolute difference 10000000.0 0.9957707420545436 0.9957707419238966 1.3064704873499977e-10
+Critical temperature from scale-factor ODE 1315617.0633407712
+PASS. Consistency of two solvers with the same physical assumptions.

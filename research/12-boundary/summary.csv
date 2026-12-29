@@ -1,0 +1,4 @@
+eps,histories,three,contracts,unclassified,pairs_one_success,pairs_both_success,changes,max_error
+0.001,2000,1000,1000,0,1000,0,0,8.60415072523e-08
+0.01,2000,995,1005,0,995,0,0,8.64626912289e-08
+0.1,2000,963,1037,0,963,0,0,1.22559863591e-07

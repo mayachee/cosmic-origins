@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 23 | Radiation and gravity</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<small>COSMIC ORIGINS　 /　23</small>
+<h1>Did gravity prepare the memory?</h1>
+<p>We store one fair binary answer in nine bits. To store 0, leave the bits alone. To store 1, flip them all. If the starting pattern is random, reading the bits gives no clue about the answer.</p>
+<section>
+<h2>1 · Change the starting probabilities</h2>
+<p>Each initial one costs 16 energy units. A larger β makes high energies less likely. Compare counting the energy of all three components with counting only radiation and gravitational waves.</p>
+<label for="beta">Energy penalty β <output id="now"></output></label>
+<input type="range" id="beta" min="1" max="200" step="1" value="100">
+<div class="row"><button id="weak">Weak penalty</button><button id="target">99% target</button><button id="reset">Example</button></div>
+<svg id="plot" viewBox="0 0 710 299" role="img" aria-label="Accuracy versus energy penalty with and without the memory energy"></svg>
+<div class="stats row" aria-live="polite"><div>Including memory<b id="all"></b></div><div>Excluding memory<b class="orange">50.000%</b></div></div>
+<p id="blank"></p>
+<p class="sub">The graph starts at the limit as β approaches zero. At zero the unlimited state weights cannot be normalized. This panel has no size filter.</p>
+</section>
+<section>
+<h2>2 · Replace the penalty with a cutoff</h2>
+<p>Now give configurations a maximum allowed energy instead. Both rules use the same numeric limit. Including the memory leaves less room for radiation and waves whenever a bit is one.</p>
+<label for="mode">Radiation states per energy interval</label>
+<select id="mode"><option value="photon">Photon gas approximation</option><option value="flat">Constant density</option><option value="power">Density proportional to energy cubed</option></select>
+<label for="cap">Maximum share of radiation and wave energy in waves</label>
+<select id="cap"><option value="0.01">1% · small wave energy</option><option value="0">No excited waves</option><option value="0.1">10% · sensitivity test</option><option value="1">Unrestricted · formal test only</option></select>
+<label for="boundary">Boundary at zero size</label>
+<select id="boundary"><option value="0">Neumann · zero slope</option><option value="1">Dirichlet · zero value</option></select>
+<label for="Q">Selection by size before writing</label>
+<select id="Q"><option value="any">All sizes</option><option value="0.08">Up to 0.08 oscillator units</option><option value="1.0">Up to 1 oscillator unit</option></select>
+<label for="J">Maximum level J</label>
+<select id="J"><option>76</option><option>128</option><option>168</option><option>256</option><option>512</option><option>1024</option><option>2048</option><option selected>4096</option></select>
+<div class="stats row" aria-live="polite"><div>Including memory<b id="total"></b></div><div>Excluding memory<b class="orange" id="bath"></b></div></div>
+<p id="detail"></p><p id="warning" class="sub"></p>
+<p class="sub">These numbers give the best accuracy from reading the nine bits, for the same flip rule. If a result rounds to 100%, errors may still be possible. This panel uses 576 precomputed cases and is independent of the slider above.</p>
+</section>
+<section>
+<h2>What the controls reveal</h2>
+<p><b>Remove the waves.</b> With the photon approximation and level 4,096, the answer hardly changes. The large preference for zeros is mainly due to how we count configurations.</p>
+<p><b>Change the radiation density.</b> Constant density gives each energy interval equal weight. At the same 1% wave limit and level 4,096 the green score falls to about 56.35% without a size filter.</p>
+<p><b>Look at small sizes.</b> Selecting only sizes below a threshold changes the balance slightly in the default high-level example. It introduces another condition on the starting state.</p>
+<details><summary>What is a level?</summary><p>The model treats the size of a closed space as a quantum oscillator. The gravitational energy magnitude is 2j plus an offset of 0.5 or 1.5. One occupied memory bit uses eight levels. Both cutoff rules apply to the preparation. During writing the gravitational level shifts to preserve the energy constraint.</p></details>
+<details><summary>Why does the starting rule matter?</summary><p>The constraint balances energies but gives no probability to each allowed configuration. The green rule favors zeros because they cost less. The orange rule leaves the radiation and wave budget unchanged when a bit changes. Without a size filter, all memory patterns then have the same probability.</p></details>
+<p class="sub">This is a model of one record. The wave modes are linear approximations and the energy measure is assumed. The model does not establish the entropy or the initial state of the actual universe.</p>
+</section>
+<script>
+const data=@DATA@;
+const el=k=>document.getElementById(k);
+const pct=x=>(100*x).toFixed(3)+'%';
+const score=b=>{let p=1/(1+Math.exp(16*b)),q=1-p;return q**9+9*p*q**8+36*p**2*q**7+84*p**3*q**6+126*p**4*q**5};
+function draw(){
+ const t=Number(el('beta').value),b=t/1000;
+ el('now').textContent=b.toFixed(3);
+ el('all').textContent=pct(score(b));
+ const z=1/(1+Math.exp(-16*b));
+ el('blank').textContent='With memory energy included, each bit starts at zero with probability '+pct(z)+'. All nine are zero in '+pct(z**9)+' of preparations. A majority vote needs only five zeros.';
+ const X=i=>84+2.94*i,Y=v=>239-404*(v-.5);
+ const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+v+'</text>';
+ const line=(s,c,w)=>'<path d="'+s+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+ let g='',pts=[];
+ for(let i=0;i<=5;i++)g+=label(42,Y(.5+i/10)+7,(50+i*10)+'%')+line('M84 '+Y(.5+i/10)+'H672','#d5e0e4',1);
+ for(let i=0;i<=200;i++){if(i%50===0)g+=label(X(i),267,(i/1000).toFixed(2));pts.push(X(i)+','+Y(score(i/1000)))}
+ g+=label(377,295,'Energy penalty β')+line('M'+X(t)+' 15V245','#748f98',1.5)+line('M84 239H672','#ac4618',3)+line('M'+pts.join('L'),'#00695f',4);
+ for(const [v,c] of [[.5,'#ac4618'],[score(b),'#00695f']])g+='<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="6" fill="'+c+'" stroke="white" stroke-width="2"/>';
+ el('plot').innerHTML=g;
+}
+function refresh(){
+ const r=data[['mode','cap','boundary','Q','J'].map(k=>el(k).value).join('/')];
+ el('total').textContent=pct(r[0]);el('bath').textContent=pct(r[1]);
+ el('detail').textContent='The probability of starting with nine zeros is '+pct(r[2])+' when the limit includes memory energy and '+pct(r[3])+' when it excludes memory energy.';
+ el('warning').textContent=+el('cap').value>=.1?'Large gravitational wave energies can invalidate the linear approximation. Treat this option as a diagnostic.':'A low wave energy share is an imposed check. It cannot establish the stability of the full geometry.';
+}
+for(const k of ['mode','cap','boundary','Q','J'])el(k).onchange=refresh;
+el('beta').oninput=draw;
+for(const [k,v] of [['weak',1],['target',99],['reset',100]])el(k).onclick=()=>{el('beta').value=v;draw()};
+refresh();draw();
+</script></html>

@@ -1,0 +1,1 @@
+Upper bound, rounded UP to 6 decimal places: 0.35264 grid cell 9918

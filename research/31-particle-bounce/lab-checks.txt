@@ -1,0 +1,1 @@
+PASS in simulated document, all 45 settings and three presets.

@@ -1,0 +1,4 @@
+Three bodies, exact slope of shape factor sqrt(5 + 4*sqrt(5))*(-5*sqrt(15) + 8*sqrt(3))/75 -0.2742652730380329
+Max energy residual 1.6973089600469393e-12 shape at t=-.1,0,+.1 (interpolated) [3.05754262 3.01230702 3.0000669 ]
+PASS closed radiation solution, conservation and pressure derivatives.
+PASS all 486 roots, caps, normalization and signs. Largest relative root discrepancy 6.5503158452884236e-15

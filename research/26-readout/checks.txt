@@ -1,0 +1,2 @@
+135 parameter sets, two signs and 64 pointer outcomes each. Max absolute bias or marks error 1.3322676295501878e-15
+PASS. Energy commutators, unitarity, optimal reference spectra d=1..64, L=2 echo, time reversal, L=128 vs half-line, copy thresholds.

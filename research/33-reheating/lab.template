@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 33 | Reheating and the mass limit</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 33 &nbsp; • &nbsp; MODEL LAB</small>
+<h1>Can a shared source make the right amount of matter?</h1>
+<p>Imagine a field filling space. After rapid expansion it decays, heating the universe and leaving a tiny excess of particles over antiparticles. Here you can test three parts of that idea separately.</p>
+<section>
+<h2>1 &nbsp; How much matter can reheating make?</h2>
+<p>Move the first slider to change how fast the field decays. The second changes the amount of expansion before decay. One extra e-fold multiplies volume by about 20.</p>
+<label for="tr">Decay scale in GeV</label><output id="trv"></output>
+<input type="range" id="tr" min="40" max="80" step="1" value="60">
+<label for="n">Expansion in e-folds</label><output id="nv"></output>
+<input type="range" id="n" min="45" max="55" step=".001" value="46.558">
+<div class="row"><button id="fit">Set |Ωₖ| to 0.001</button><button id="reset">Restore example</button></div>
+<div class="stats row" aria-live="polite"><div>Required bias ε<b id="eps"></b></div><div>Total entropy / kᵦ<b id="entropy"></b></div><div>Net baryons<b id="nb"></b></div></div>
+<p id="temper"></p>
+<p id="keep"></p>
+<details><summary>Which values are fitted?</summary>
+<p>ε is the mean net B − L charge per decay needed to reproduce the observed baryon abundance. B counts baryons minus antibaryons. L counts leptons minus antileptons. Hot reactions redistribute these charges. We assume 28/79 of B − L ends up in B.</p>
+<p>The totals refer to an entire hypothetical closed universe. Its size depends on the chosen expansion. The absolute curvature parameter |Ωₖ| of 0.001 is an example. We use today's temperature and entropy density as inputs. The decay scale labels the decay rate and differs from the actual bath temperature.</p></details>
+</section>
+<section>
+<h2>2 &nbsp; How heavy can the dark particle be?</h2>
+<p>Removing a dark particle and its antiparticle together leaves their difference unchanged. That difference sets the smallest possible mass density.</p>
+<label for="mass">Particle mass in GeV</label><output id="mv"></output>
+<input type="range" id="mass" min=".1" max="6" step=".001" value="5.026">
+<label for="charge">Surviving dark charge per unit of B − L</label>
+<select id="charge"><option value="1">1 — Equal surviving charges</option><option value="0.35443037974683544">28/79 — One dark particle per baryon</option><option value=".25">1/4 — Smaller dark excess</option></select>
+<div class="row"><button id="light">Try 1.78 GeV</button><button id="old">Try 5.026 GeV</button></div>
+<div class="stats row"><div>Mass ceiling<b id="cap"></b></div><div>Minimum ratio<b id="floor"></b></div><div>Observed ratio<b>5.357</b></div></div>
+<p id="decision" aria-live="polite"></p>
+<p class="sub">Mass ceiling = (28/79) × 5.02646 GeV ÷ charge ratio. The old mass is displayed to three decimals. A mass below the ceiling still requires a mechanism to leave exactly the right number of pairs.</p>
+</section>
+<section>
+<h2>3 &nbsp; Would leftover pairs heat the early gas too much?</h2>
+<p>This separate test always uses equal surviving charges. Each example fits the dark density by adjusting the annihilation rate. The cosmic microwave background limits how much energy those reactions can deposit.</p>
+<div class="row"><div><label for="candidate">Mass (GeV)</label><select id="candidate"><option>1</option><option>1.5</option><option>1.7</option><option>1.75</option><option>1.76</option><option>1.77</option><option>1.775</option><option selected>1.78</option><option>1.781</option></select></div>
+<div><label for="mid">Bath midpoint (GeV)</label><select id="mid"><option>0.14</option><option selected>0.17</option><option>0.20</option></select></div></div>
+<label for="eff">Energy deposition efficiency</label><output id="effv"></output>
+<input id="eff" type="range" min="0" max="1" step=".01" value=".30">
+<div class="stats row"><div>Mass in pairs<b id="pairs"></b></div><div>Rate (cm³/s)<b id="rate"></b></div><div>Share of limit<b id="share"></b></div></div>
+<p id="verdict" aria-live="polite"></p>
+<p class="sub">Try 1.75 GeV and 1.78 GeV with 30% efficiency. The bath midpoint changes the assumed pressure near the quark–hadron transition. Actual rates depend on particle physics. These close masses illustrate sensitivity, well beyond the precision of this model.</p>
+</section>
+<p class="sub">Offline calculator with 41 reheating histories and 27 abundance fits. Inputs from <a href="https://arxiv.org/abs/1807.06209">Planck 2018</a>, including Eq. 89c, and the <a href="https://arxiv.org/pdf/2111.08034#page=13">equilibrium conversion factor</a>. No particle detection or proof of a cosmic bounce is implied.</p>
+</main>
+<script>
+const A=@DATA@,B=@FITS@;
+const el=k=>document.getElementById(k),v=k=>+el(k).value,set=(k,t)=>el(k).textContent=t,fmt=x=>x.toExponential(3);
+function draw(){
+ const a=A[v('tr')-40],n=v('n'),s=a[9]*Math.exp(3*(n-50)),K=a[8]*Math.exp(2*(50-n));
+ set('trv',fmt(a[0]));set('nv',n.toFixed(3));set('eps',fmt(a[6]));set('entropy',fmt(s));set('nb',fmt(8.69817676513e-11*s));
+ set('temper','The bath peaks at '+fmt(a[2])+' GeV. Radiation and the decaying field have equal densities at '+fmt(a[3])+' GeV. The implied |Ωₖ| is '+fmt(K)+'.');
+ set('keep','If ε stays fixed at the reference value of 0.0003484, the net baryon yield is '+(A[20][6]/a[6]).toPrecision(4)+' times the target.');
+ const R=.120/.0224,cap=R*.938272*28/79/v('charge'),q=v('mass')/cap;
+ set('mv',v('mass').toFixed(3));set('cap',cap.toFixed(4)+' GeV');set('floor',(R*q).toFixed(4));
+ set('decision',q>1?'Too heavy. The excess alone supplies '+q.toFixed(4)+' times the observed dark density.':'Allowed by charge counting. Pairs must supply '+((1-q)*100).toFixed(3)+'% of the dark mass.');
+ el('decision').className=q>1?'orange':'';
+ const b=B.find(row=>row[0]===v('candidate')&&row[1]===v('mid')),p=b[8]*v('eff'),share=p/3.2e-28;
+ set('effv',Math.round(v('eff')*100)+'%');set('pairs',(b[6]*100).toPrecision(4)+'%');set('rate',fmt(b[3]));set('share',(100*share).toPrecision(4)+'%');
+ el('verdict').className=share>=1?'orange':'';
+ set('verdict',(share>=1?'At or above':'Below')+' the Planck 95% limit. The calculated energy injection parameter is '+fmt(p)+' compared with 3.2e-28 cm³/s/GeV.');
+}
+for (const key of ['tr','n','mass','charge','candidate','mid','eff']) el(key).oninput=draw;
+el('fit').onclick=()=>{el('n').value=A[v('tr')-40][7].toFixed(3);draw()};
+el('reset').onclick=()=>{el('tr').value=60;el('fit').onclick()};
+el('light').onclick=()=>{el('mass').value=1.78;draw()};
+el('old').onclick=()=>{el('mass').value=5.026;draw()};
+draw();
+</script></html>

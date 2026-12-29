@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 27 | A local test of gravity</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 27 &nbsp; · &nbsp; MODEL EXPERIMENT</small>
+<h1>What can a small detector feel?</h1>
+<p>Gravity can pull an entire laboratory in the same direction. A tidal detector looks for differences in that pull across the lab. It averages the result over a ball of radius R, giving the center more weight.</p>
+<section>
+<h2>1 &nbsp; Change the wavelength</h2>
+<div class="row"><button id="long">Long wave</button><button id="peak">First peak</button><button id="zero">Cancellation</button></div>
+<p class="sub">Shading shows the local tide along the wave direction. <b>Teal</b> and <b class="orange">orange</b> pull in opposite senses. Each image uses its own color scale.</p>
+<svg viewBox="0 0 640 208" role="img" aria-label="A cross section of the spherical sensor centered on a wave crest">
+<defs><clipPath id="ball"><circle cx="320" cy="102" r="96"/></clipPath></defs>
+<g id="bands" clip-path="url(#ball)"></g><circle cx="320" cy="102" r="96" fill="none" stroke="#132d43" stroke-width="2"/>
+<path d="M320 102H416" stroke="#132d43" stroke-width="2"/><text x="430" y="110">R</text>
+</svg>
+<label for="size">Initial y = 2πR / wavelength</label><output id="y"></output>
+<input id="size" type="range" min="0" max="1200" value="334">
+<p id="wave"></p>
+<label for="span">Average the signal over expansion</label>
+<select id="span"><option value="1">One instant</option><option value="1.5">Scale factor grows by 50%</option><option value="2">Scale factor doubles</option><option value="4">Scale factor quadruples</option></select>
+<div class="stats row"><div>Initial response<b id="initial"></b></div><div>Selected response<b id="g"></b></div></div>
+<p id="comment"></p>
+<p class="sub">Response is signed, in units set by the wave amplitude and detector radius. The diagram shows the initial instant. Try “Cancellation” and then “Scale factor doubles”.</p>
+</section>
+<section><h2>2 &nbsp; Add noise to one channel</h2>
+<p>Suppose two other wave measurements are ideal. How much of their original normalized three-way correlation survives when we replace the first measurement with this detector?</p>
+<label for="noise">Noise standard deviation</label>
+<select id="noise"><option value=".001">0.001</option><option value=".01" selected>0.01</option><option value=".1">0.1</option><option value="1">1</option></select>
+<div class="stats row"><div>Signed fraction of the original correlation<b id="keep"></b></div></div>
+<p class="sub">Negative means a sign reversal. This percentage measures a correlation ratio, not the probability of guessing a sign. Noise is illustrative and independent of all three signals.</p>
+<details><summary>Assumptions and equations</summary><p>One linear scalar wave in a matter-dominated universe. The detector is much smaller than the Hubble radius and aligned with the wave. Its radial weight is proportional to 1 − r²/R² inside the ball. The response is G = 15 j₂(y) using the spherical Bessel function. For long waves G approaches y².</p><p>We average G in proper time at fixed physical R. For a unit-variance input and final noise σ the signed fraction is Ḡ / √(Ḡ² + σ²). This test covers one channel. It leaves the physical construction of all three detectors open.</p></details>
+</section></main>
+<script>
+const rows=@TABLE@, by=id=>document.getElementById(id);
+let i=334;
+function render(){
+ const [y,...v]=rows[i],g=v[[1,1.5,2,4].indexOf(+by('span').value)],n=+by('noise').value;
+ const put=(id,t)=>by(id).textContent=t,fmt=x=>Math.abs(x)<1e-12?'0':x.toPrecision(5);
+ put('y',fmt(y));put('wave',y===0?'Constant potential across the lab.':'Initial wavelength ≈ '+(2*Math.PI/y).toFixed(3)+' × R');
+ put('initial',fmt(v[0]));put('g',fmt(g));
+ put('keep',(100*g/Math.hypot(n,g)).toFixed(3)+'%');
+ put('comment',y===0?'No tidal difference.':y<.2?'At long wavelengths, doubling the wavelength reduces the response by about four.':Math.abs(g)<1e-12?'Positive and negative regions cancel in the weighted average.':Math.abs(v[0])<1e-12?'The wave stretches during expansion. The cancellation only held at the start.':g<0?'The weighted average has reversed sign.':'The weighted average has the same sign as the central tide.');
+ by('bands').innerHTML=Array.from({length:192},(_,j)=>{const a=Math.cos(y*(j-95.5)/96);return '<rect x="'+(224+j)+'" y="4" width="1.05" height="196" fill="'+(a>0?'#00766c':'#b94b1a')+'" opacity="'+Math.abs(a)+'"/>'}).join('');
+}
+function preset(k){i=k;by('size').value=Math.round(rows[k][0]*100);by('span').value=1;render()}
+by('long').onclick=()=>preset(1201);by('peak').onclick=()=>preset(1202);by('zero').onclick=()=>preset(1203);
+by('size').oninput=()=>{i=+by('size').value;render()};
+by('span').oninput=by('noise').oninput=render;
+render();
+</script></html>

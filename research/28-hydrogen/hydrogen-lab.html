@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 28 | Hydrogen memory</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 28 &nbsp; · &nbsp; MODEL EXPERIMENT</small>
+<h1>Can hydrogen remember light?</h1>
+<p>Imagine a cloud of neutral hydrogen. Radio light is slightly brighter from one pair of opposite directions. This gives two internal spin states slightly different chances of being occupied. Across many atoms, that difference can reveal which direction was brighter.</p>
+<div class="row"><button id="reset">Reference case</button><button id="reverse">Reverse time</button><button id="off">Uniform light</button></div>
+<section>
+<h2>1 &nbsp; Change the environment</h2>
+<label for="z">Redshift of the cloud</label>
+<select id="z"><option>30</option><option selected>50</option><option>75</option><option>100</option></select>
+<p class="sub">A higher redshift means an earlier epoch with a hotter radiation background.</p>
+<label for="mix">Extra randomization of spin states</label>
+<select id="mix"><option value="0">None · radiation only</option><option value="1">Equal to the radiation rate</option><option value="4">Four times the radiation rate</option></select>
+<label for="T">How long the light pattern stays correlated</label>
+<select id="T"><option value="1000">1,000 years</option><option value="5000">5,000 years</option><option value="10000" selected>10,000 years</option><option value="50000">50,000 years</option></select>
+<div class="stats row"><div>Alignment half-life<b id="half"></b></div><div>Background temperature<b id="temp"></b></div></div>
+<p class="sub">The half-life describes how fast an existing spin imbalance fades after illumination becomes uniform. It does not describe how long a hydrogen atom lives.</p>
+</section>
+<section>
+<h2>2 &nbsp; Compare earlier and later light</h2>
+<p id="mode"></p>
+<p class="sub">Mean excess of one spin state over the other per billion atoms, given the same directional pattern at the selected time.</p>
+<div><b>Earlier light</b> &nbsp; · &nbsp; <b class="orange">Later light (dashed)</b></div>
+<svg viewBox="0 0 680 265" role="img" aria-label="Conditional spin imbalance in response to light at different time separations">
+<path d="M105 32H644 M105 120H644 M105 208H644" fill="none" stroke="#d6e4ec"/>
+<g text-anchor="end"><text id="max" x="98" y="39"></text><text x="98" y="215">0</text></g>
+<g text-anchor="middle"><text x="105" y="244">0</text><text x="285" y="244">10</text><text x="464" y="244">20</text><text x="644" y="244">30</text></g>
+<path id="past" fill="none" stroke="#00766c" stroke-width="4"/><path id="future" fill="none" stroke="#b94b1a" stroke-width="4" stroke-dasharray="9 7"/>
+<path id="marker" stroke="#132d43" stroke-dasharray="4 5" stroke-width="2"/>
+<circle id="p" r="6" fill="#00766c"/><circle id="f" r="6" fill="#b94b1a"/></svg>
+<p class="sub" style="text-align:center">Thousands of years from the spin reading · vertical scale adjusts</p>
+<label for="lag">Time separation</label><output id="time"></output>
+<input id="lag" type="range" min="0" max="30000" step="250" value="5000">
+<div class="stats row" aria-live="polite"><div>Earlier<b id="left"></b></div><div>Later<b id="right" class="orange"></b></div><div>Earlier / later<b id="ratio"></b></div></div>
+<p id="explain"></p>
+<p class="sub">These are expected differences in large collections of atoms. A value of 0.35 per billion is far too small to read reliably from just one billion atoms.</p>
+</section>
+<section><h2>3 &nbsp; Where did the direction of time enter?</h2>
+<p>The light changes at random and drives the atoms. In the forward model the atoms have no influence on the light source. Reversing the entire stationary process changes that assumption and swaps the curves.</p>
+<details><summary>Equations and limits</summary>
+<p>The two light patterns have opposite signs s = ±1. Their fractional strength is 10⁻⁵. The mean spin imbalance D satisfies dD/dt = (s D₀ − D)/τ to first order. It tracks an exponentially weighted history of the illumination. The model uses standard 21 cm transition rates and an optional extra mixing rate.</p>
+<p>This is a prescribed, fluctuating radiation field in a small cloud at fixed redshift. The model leaves out magnetic precession, transport and detailed gas evolution. It demonstrates a short-lived directional record. It does not establish a preserved primordial phase or the origin of time.</p>
+</details></section></main>
+<script>
+const el=id=>document.getElementById(id);
+let rev=false,on=true;
+function model(z,m,T){
+ const A=2.85e-15*31557600,n=1/Math.expm1(.068/(2.725*(1+z)));
+ const tau=1/(A*(1+n)*(1+m)),q=tau/T,D=2*A*n*1e-5*tau/(5*(1+4*n))*1e9;
+ function pair(h){
+  const u=h/tau,v=Math.exp(-u),w=Math.exp(-q*u);
+  const b=q===1?u*v:(q<1?w:v)*(-Math.expm1(-Math.abs(q-1)*u))/Math.abs(q-1);
+  return [D*(b+v/(1+q)),D*w/(1+q)]
+ }
+ return {tau,D,pair}
+}
+const years=t=>Math.round(t).toLocaleString('en-US')+' yr';
+function render(){
+ const z=+el('z').value,m=+el('mix').value,T=+el('T').value,h=+el('lag').value;
+ const {tau,D,pair}=model(z,m,T);
+ function values(t){const a=on?pair(t):[0,0];return rev?a.reverse():a}
+ const put=(id,v)=>el(id).textContent=v;
+ put('half',years(tau*Math.LN2));put('temp',(2.725*(1+z)).toFixed(1)+' K');
+ put('mode',!on?'All directions are equally bright throughout this test.':rev?'Reversed stationary process. The time order of the original histories is reversed.':'Forward process. Illumination varies continuously in time and drives the atoms.');
+ put('time',years(h));
+ const arr=Array.from({length:301},(_,i)=>values(i*100));
+ const top=on?Math.max(...arr.flat())*1.08:D;
+ const X=t=>105+539*t/30000,Y=a=>208-176*a/top;
+ put('max',top.toFixed(3));
+ const v=values(h);
+ for(let j=0;j<2;j++){
+  el(j?'future':'past').setAttribute('d',arr.map((a,i)=>(i?'L':'M')+X(i*100).toFixed(2)+' '+Y(a[j]).toFixed(3)).join(''));
+  const c=el(j?'f':'p');c.setAttribute('cx',X(h));c.setAttribute('cy',Y(v[j]));
+ }
+ el('marker').setAttribute('d','M'+X(h)+' 32V208');
+ put('left',v[0].toPrecision(4));put('right',v[1].toPrecision(4));put('ratio',on?(v[0]/v[1]).toPrecision(3)+'×':'—');
+ put('explain',!on?'With no directional contrast there is no information about a preferred direction.':h===0?'At zero separation both comparisons use the present.':rev?'In these reversed histories, alignment correlates more strongly with later light. This mathematical control is not a way to see the future.':'The atoms retain more information about earlier light. Later light is partly predictable because the source tends to keep its previous pattern.');
+ el('off').textContent=on?'Uniform light':'Restore pattern';el('reverse').textContent=rev?'Forward time':'Reverse time';
+}
+el('reset').onclick=()=>{rev=false;on=true;for(const [k,v] of Object.entries({z:50,mix:0,T:10000,lag:5000}))el(k).value=v;render()};
+el('reverse').onclick=()=>{rev=!rev;on=true;render()};
+el('off').onclick=()=>{on=!on;render()};
+for(const k of ['z','mix','T','lag']) el(k).oninput=render;
+render();
+</script></html>

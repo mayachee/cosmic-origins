@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two quantum readings | Cosmic Origins 16</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:840px;font:16px/1.5 system-ui;background:#f4f7fb;padding:21px;color:#142e45}h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:16px 0}h2{font-size:21px;margin:0 0 12px}small,b{color:#006c66}small{font-weight:700;letter-spacing:1px}
+section{background:#fff;border:1px solid #d6e1ea;padding:clamp(14px,3vw,23px);border-radius:18px;margin-top:18px}label{display:block;font-weight:650}select,input{display:block;width:100%;accent-color:#00776e;margin:12px 0}select,button{background:#e9f2f7;border:none;border-radius:9px;font:inherit;padding:10px;color:inherit}button{cursor:pointer;margin:3px}button:hover{background:#ccece7}output{float:right;color:#006c66}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.note{font-size:14px;color:#47627b}strong{font-size:22px}
+.result{background:#edf5f7;padding:16px;border-radius:13px;margin:14px 0}i{display:inline-block;width:17px;height:17px;background:#00776e;margin-right:5px;border-radius:50%}.finite{background:white;border:2px solid #93a3b3}.c{color:#934415}.flex{display:flex;align-items:center;flex-wrap:wrap;gap:12px}svg{max-width:160px}.flex>div{flex:1;min-width:185px}
+</style>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 16 &nbsp; · &nbsp; OFFLINE LAB</small>
+<h1>Does the second oscillator matter?</h1>
+<p>Imagine two linked quantum oscillators. A reading on the second tells you how the field and momentum of the first fluctuate together. What happens if you keep only one sign of the reading?</p>
+<section>
+<div class="grid"><label>Momentum reading<select id="sign"><option value="positive">Positive</option><option value="negative">Negative</option><option value="ignore">Ignore the reading</option></select></label>
+<label>Starting geometry <output id="number"></output><input type="range" id="rank" value="1" min="1" max="118"></label></div>
+<div class="flex"><svg viewBox="0 0 160 160" role="img" aria-label="Field and momentum covariance ellipse">
+<path stroke="#9ab0c1" d="M6 80H154M80 6V154"/><text x="144" y="74" fill="#385570">Q</text><text x="85" y="16" fill="#385570">P</text><ellipse id="shape" transform="rotate(-45 80 80)" cx="80" cy="80" rx="50" ry="50" stroke-width="2.5" stroke="#006c66" fill="#006c661f"/></svg>
+<div id="metrics"></div></div>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="note">Filled dots count growing spatial directions. The fluxes determine the starting geometry together with the radius branch. Rank orders internal volume from largest to smallest. Both signs have probability ½ in the prepared state. Ignoring the reading uses a single averaged stress as the source of gravity.</p>
+<button onclick="pick(1)">First geometry</button><button onclick="pick(9)">Five growing</button><button onclick="pick(118)">Nine growing</button>
+</section>
+<section><h2>What if some signs are recorded incorrectly?</h2>
+<p>This separate test uses the largest-volume geometry and a reported positive sign. Move from 20.1% to 20.2% to see the change.</p>
+<label>Sign error rate <output id="pct"></output><input type="range" id="error" min="0" max="13" value="6"></label>
+<div class="result" id="sensitivity" aria-live="polite"></div>
+<p class="note">The slider steps through 14 simulated rates. A fixed-geometry calculation predicts a sign change near 20.17%. This value depends on the model parameters.</p></section>
+<section><h2>How certain is the prediction?</h2>
+<p>For rank 1 and an accurate positive sign, the average weighted stress is −0.01672. Its quantum standard deviation is 0.20860. The geometry simulations use only the average. The spread is large enough that we cannot rely on the average alone to predict the physical outcome.</p>
+<p class="note">The oscillator state and the geometry are separate calculations joined by a chosen preparation rule. A stationary state does not explain why a particular record exists or why time seems to run in one direction.</p></section>
+<script>
+const data=@data@,get=id=>document.getElementById(id),noise=data.tests.filter(r=>r.method==='DOP853'&&Math.abs(+r.g-1/3)<1e-10&&r.M==='32').slice(0,14)
+function outcome(r){if(r.outcome==='contract')return '<strong class="c">Rapid contraction</strong><br>Total expansion rate reached −2 at model time '+Number(r.end).toFixed(2)+'.'
+ return '<strong>'+r.outcome+' growing dimensions</strong><p>'+Array.from({length:9},(_,i)=>'<i class="'+(i<r.outcome?'':'finite')+'"></i>').join('')+'</p>'+(9-r.outcome)+' dimensions approached finite sizes.'}
+function pick(i){get('rank').value=i;get('sign').value='positive';draw()}
+function draw(){
+ const k=+get('rank').value,s=get('sign').value,cat=data.catalogue[k-1],t=data.thresholds[k-1],r=data.gravity.find(v=>v.kind===s&&+v.rank===k)
+ const c=s==='positive'?.2229515977:s==='negative'?-.2229515977:0
+ get('number').textContent=k+' / 118'
+ get('shape').setAttribute('rx',51*Math.sqrt(1.060384755+c));get('shape').setAttribute('ry',51*Math.sqrt(1.060384755-c))
+ get('metrics').innerHTML='Magnetic fluxes <b>'+cat.flux.split(' ').join(' · ')+'</b><br>Field–momentum covariance <b>'+c.toFixed(4)+'</b><br>Weighted stress <b>'+Number(t[s]).toFixed(5)+'</b>'
+ get('result').innerHTML=outcome(r)
+ const p=noise[+get('error').value]
+ get('pct').textContent=(p.noise*100).toFixed(1)+'%'
+ get('sensitivity').innerHTML='Weighted stress '+Number(p.integral).toFixed(6)+'<br>'+outcome(p)
+}
+for(let id of ['rank','sign','error'])get(id).oninput=draw
+draw()
+</script></html>

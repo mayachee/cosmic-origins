@@ -1,0 +1,5 @@
+rule,n,diff_3,diff_4,diff_9,diff_free_mask,max_error
+baseline,500,0,0,0,0,1.86042789e-07
+mixed,500,0,0,0,0,1.86042789e-07
+aligned,500,0,0,0,0,1.86042789e-07
+cutoff,500,0,0,0,0,1.86042789e-07

@@ -1,0 +1,16 @@
+Limits at x=1e-4 K=.001 (2.1164021164021165e-07, 5.271450424568866e-06)
+Matter shortfall factor 4725000.0
+Photon-only minimum x if adiabatic 0.3301514803843836
+Simple pure radiation bounce, q=.6, scaled radius at bounce 0.8944271909999159
+Synthetic model reference values
+K 0.001
+transition_r 1e-06
+x_b 3.291272666057229e-12
+ln_r_over_xb 12.62423623939706
+dotH_over_K_H0sq_xb_minus2 1.0
+f_m 1.2711101244823159e-33
+S_gamma_ratio 1.2711101244823164e-33
+matter_cap 6.965656436099956e-15
+entropy_cap 3.14757379552961e-17
+ca2_dust_sector -2.0
+ca2_radiation_sector -2.333333333333333

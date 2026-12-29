@@ -1,0 +1,13 @@
+Graphs checked, degree-only, rings: 32768 70 60
+Joint basis dimension on rings, nonzero terms: 4320 720
+Norm, constraint residual: 0.9999999999999998 0.0
+Coherent shift expectation, fully dephased expectation: 1.0 0
+Shift projector, coherent and dephased probabilities: 0.9999999999999996 0.16666666666666666
+Distances: [0, 1, 2, 3, 2, 1]
+6 nodes, connected fraction 100.000000%
+8 nodes, connected fraction 88.888889%
+12 nodes, connected fraction 68.961979%
+20 nodes, connected fraction 51.817849%
+50 nodes, connected fraction 31.902524%
+100 nodes, connected fraction 22.359607%
+200 nodes, connected fraction 15.741180%

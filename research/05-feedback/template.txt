@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins | Fourth release</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1728;color:white;font:16px/1.5 system-ui,sans-serif}main{max-width:790px;margin:auto;padding:30px 20px}header{color:#83e1ce;font-weight:bold;font-size:12px;letter-spacing:2px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-1px;margin:12px 0}p{color:#c1d3e6}h2{font-size:20px;margin:8px 0 14px}section{padding:18px;background:#152d46;border-radius:14px;margin:18px 0}
+select{width:100%;display:block;padding:9px 7px;margin-top:6px;border-radius:7px;border:1px solid #6083a1;background:#203950;color:#fff;font:inherit}.grid{display:grid;grid-template-columns:1fr 2fr;gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}strong{color:#89ead8}output{display:block;color:#ffca82;font-weight:bold;font-size:27px}small{font-size:14px;color:#bdcee0}.bar{display:flex;overflow:hidden;border-radius:5px;height:20px;background:#55728e;margin:12px 0}.bar i{display:block;background:#78e2cb}.key{display:flex;justify-content:space-between;gap:8px;font-size:14px}.key span:last-child{text-align:right}a{color:#8adbce}details{margin:18px 0}summary{color:#ffca82;cursor:pointer}@media(max-width:530px){main{padding:22px 12px}.grid{grid-template-columns:1fr}section{padding:14px}label,small,.key{font-size:14px}output{font-size:23px}}
+</style></head><body><main>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; WINDING AND EXPANSION</header>
+<h1>Can expansion stop a fourth direction?</h1>
+<p>Imagine nine tiny circular directions. Each holds an oppositely wound pair of strings. When a pair disappears, its direction is free to grow. Compare the same 12,000 simulated histories under different interaction rules.</p>
+<div class="grid">
+<label>Interaction strength<select id="a"><option>0.2</option><option>0.45</option><option selected>0.6</option><option>0.8</option><option>1.0</option><option>1.5</option><option>2.0</option></select></label>
+<label>How separations affect encounters<select id="law"><option value="0">Baseline · averaged rate</option><option value="1">Fixed positions · wide range</option><option value="2" selected>Fixed positions · narrow range</option><option value="3">Reshuffled positions · narrow range</option><option value="4">Suppression only · narrow range</option></select></label>
+</div>
+<p id="explain"></p>
+<section aria-live="polite"><h2>How often did exactly three release?</h2><div class="pair"><div>Baseline<output id="base"></output></div><div>Selected rule<output id="selected"></output></div></div>
+<p id="change"></p>
+<div id="stack" class="bar"></div>
+<div class="key"><span id="low"></span><strong id="three"></strong><span id="four"></span></div>
+<p id="doubled"></p>
+<small>All percentages here use all 12,000 histories at a fixed model time. Values are rounded.</small></section>
+<section><h2>How early did the fourth release happen?</h2>
+<p id="denom"></p>
+<output id="early"></output>
+<div class="bar"><i id="scale"></i></div>
+<p id="timing"></p>
+<small>The comparison uses the instant of the fourth release. A direction that has just lost its winding may still be tiny.</small></section>
+<details><summary>Why compare several rules?</summary>
+<p>The baseline already accounts for expansion. The normalized rules additionally favor pairs that stay close and suppress pairs that move apart. The suppression-only version removes the bonus for close pairs. It can prevent early releases along with later ones. None of the interaction rules counts to three before switching on.</p>
+<p>Width is a model parameter. Wide is 1 and narrow is 0.3. Reshuffling redraws fractional separations once per unit decrease of the shifted dilaton. The endpoint is u = 14. These are tabulated calculations for a hypothetical system. They provide no odds for our universe.</p></details>
+<small>Research background &nbsp; <a href="https://arxiv.org/abs/0908.0955">Dilute winding strings</a> · <a href="https://arxiv.org/abs/1212.2115">Anisotropic expansion</a></small>
+</main><script>
+const rows=DATAHERE;
+const $=k=>document.getElementById(k),pct=x=>(100*x).toFixed(1)+'%';
+function draw(){
+const m=+$('law').value,list=rows.filter(r=>Number(r.a)===Number($('a').value)),r=list[m],b=list[0];
+$('explain').textContent=['The baseline uses an averaged interaction rate that changes with the gravitational fields.','Relative positions stay fixed as a share of each circle. The interaction is sensitive to large separations.','Relative positions stay fixed as a share of each circle. Even small growth can make encounters harder for distant pairs and easier for nearby ones.','The relative positions are redrawn periodically, so distant pairs can get another chance.','Separation can slow reactions, but close pairs receive no compensating increase.'][m];
+$('base').textContent=pct(b.exact3);$('selected').textContent=pct(r.exact3);
+$('change').textContent=m?('Change from baseline  '+(r.delta3>0?'+':'')+(100*r.delta3).toFixed(2)+' percentage points. Paired sampling error (one standard error)  '+(100*r.se3).toFixed(2)+' points.'):'Choose another rule to compare with the baseline.';
+$('stack').innerHTML=[1-r.at_least3,+r.exact3,+r.at_least4].map((v,i)=>'<i style="width:'+100*v+'%;background:'+['#92a8be','#78e2cb','#ffca82'][i]+'"></i>').join('');
+$('low').textContent='0–2  ·  '+pct(1-r.at_least3);$('three').textContent='3  ·  '+pct(r.exact3);$('four').textContent='4+  ·  '+pct(r.at_least4);
+$('doubled').textContent='Exactly three radii had more than doubled in '+pct(r.exactly_three_doubled)+' of histories.';
+$('denom').textContent='Among the '+Number(r.n4).toLocaleString('en-US')+' histories with four or more releases, this share reached the fourth before any radius doubled.';
+$('early').textContent=pct(r.before_any_doubles);$('scale').style.width=(100*r.before_any_doubles)+'%';
+$('timing').textContent='At that event the median largest radius was '+Number(r.median_max_at_fourth).toFixed(3)+' times its initial size.';
+}
+$('law').onchange=draw;$('a').onchange=draw;draw();
+</script></body></html>

@@ -1,0 +1,13 @@
+Determinant and eigenvalue potentials agree at 5 angles and 3 subtraction scales.
+Delta V from 0 to pi/4, GeV^4 8.137557016086416e+33
+Global angle, root and independent minimization in degrees 0.0 1.8463320072359433e-07
+Global angle, root and independent minimization in degrees 0.0 2.45929323865772e-09
+Global angle, root and independent minimization in degrees 7.295495293864367 7.295494556958608
+Global angle, root and independent minimization in degrees 27.420103095083384 27.42010291823223
+Global angle, root and independent minimization in degrees 41.773643023433564 41.77364302218131
+Joint two-body fit F, X, angle in degrees 4.783215913943054e+16 589870.6259145341 24.638107855070277
+Source ratio and relative coupling (1.0, 1.0)
+Loop mass at origin, GeV 3.7334330562956066
+Angular displacement in GeV, F / reduced Planck 2.056859869668219e+16 0.019643597182517677
+PASS
+Local mass and quartic to leading harmonic accuracy 2.913069148785621 6.34361482471203e-33

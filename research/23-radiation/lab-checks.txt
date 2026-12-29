@@ -1,0 +1,1 @@
+Mock document checks passed for 576 selections, 200 slider values and three buttons.

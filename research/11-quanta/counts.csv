@@ -1,0 +1,5 @@
+label,m,flux,runs,d3,d5,d7,d9,contracting,unmatched,changed_tight,changed_at_100,max_constraint_error
+permutations,3,2 4 6 8,24,1,7,10,6,0,0,0,0,2.417286149025699e-09
+reference,3,3 3 3 3,2000,46,0,0,1954,0,0,0,0,1.721321529757347e-09
+mixed,3,2 4 6 8,2000,5,418,747,830,0,0,0,0,4.034769740535182e-09
+neighbor,10,9 10 11 10,2000,37,0,0,1902,61,0,0,8,4.82672139923146e-07

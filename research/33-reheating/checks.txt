@@ -1,0 +1,3 @@
+Alternate integration in scale factor versus time. Largest entropy relative error 7.791545186819349e-13
+Largest absolute pair-fraction error, independent abundance solver 1.085451095672596e-08
+PASS 41 thermal histories read, 27 density fits, 168 freeze-out rows checked against lower bound.

@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 19 | Quantum volume</title>
+<style>
+*{box-sizing:border-box}body{max-width:820px;margin:auto;padding:22px;color:#122d45;background:#f5f9fb;font:16px/1.48 system-ui}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;letter-spacing:-.04em;margin:.35em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output{color:#00695f;font-weight:700}small{letter-spacing:1.4px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:8px 0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:82px}output{float:right}
+svg{width:100%;display:block;margin-top:6px}svg text{font:19px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding-top:15px;border-top:1px solid #dbe7ec;margin-top:18px;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}#legend{min-height:24px;font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
+td,th{text-align:right;border-bottom:1px solid #dae6eb;padding:6px 2px}td:first-child,th:first-child{text-align:left}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}a{color:#00695f}
+@media(max-width:490px){body{padding:12px}button{font-size:14px;padding:9px 5px}svg text{font-size:24px}table{font-size:14px}}
+</style>
+<small>COSMIC ORIGINS　 /　19</small>
+<h1>Can space expand and contract in the same quantum state?</h1>
+<p>Move the clock from zero to the right. One narrow range of possible volumes splits into two. Change the matter to see when the split disappears.</p>
+<section>
+<label for="kind">Matter and geometry</label>
+<select id="kind">
+<option value="split">Two matter states · equal weights</option>
+<option value="average">Replace matter by its mean first</option>
+<option value="unequal">Two matter states · 80% and 20%</option>
+<option value="weak">Smaller cosmological term · λ = 0.95</option>
+<option value="strong">Larger cosmological term · λ = 1.60</option>
+<option value="smooth">Seven matter states</option>
+<option value="low">Low momentum only</option>
+<option value="high">High momentum only</option>
+<option value="memory36">Added memory · μ = 0.36</option>
+<option value="memory50">Added memory · μ = 0.50</option>
+<option value="memory64">Added memory · μ = 0.64</option>
+</select>
+<p id="note" class="sub"></p>
+<label for="time">Clock reading <output id="now"></output></label>
+<input type="range" min="-70" max="70" step="1" value="70" id="time">
+<div class="row"><button id="zero">Start at 0</button><button id="flip">Reverse sign</button><button id="end">Final reading</button></div>
+<p class="sub">Probability density per unit of relative volume</p>
+<svg id="plot" viewBox="0 0 720 310" role="img" aria-label="Volume probability distribution, with a dashed line at the reference volume"></svg>
+<div id="legend"></div>
+<div class="row stats" aria-live="polite"><div>Above reference<b id="big"></b></div><div>Expanding<b id="exp"></b></div><div>Entanglement<b id="bits"></b></div></div>
+<p class="sub">The dashed line marks volume 1. The curve shows a limited range and rescales vertically. The numbers use the entire grid. Size and motion are separate quantum measurements.</p>
+</section>
+<section>
+<h2>Three experiments to try</h2>
+<p><b>1 · Hide the split.</b> Compare the two equal weights at +0.70 with the mean matter setting. The two averages are close to 1, yet the second graph has only one peak.</p>
+<p><b>2 · Reverse the clock.</b> Choose low momentum only and switch from +0.70 to −0.70. The volume distribution stays the same. The motion reverses.</p>
+<p><b>3 · Give the memory energy.</b> Choose one of the memory settings. Each matter state has its own distinct stored record. Both records contribute the same extra energy term μ/(2x²), where x is the square root of relative volume.</p>
+<table><thead><tr><th>Memory μ</th><th>Expanding at +0.50</th></tr></thead><tbody>
+<tr><td>None</td><td>50.00%</td></tr><tr><td>0.36</td><td>48.38%</td></tr><tr><td>0.50</td><td>24.95%</td></tr><tr><td>0.64</td><td>2.37%</td></tr></tbody></table>
+<p>The records remain distinguishable even as expansion becomes unlikely. These are probabilities for chosen states of a model. They cannot tell us the odds that our universe would expand.</p>
+</section>
+<section><h2>What the test assumes</h2>
+<p>Space is homogeneous, isotropic and positively curved. Its volume is quantum. Pressureless matter supplies the clock. Zero is a chosen reading at finite volume. All units are internal to the model.</p>
+<details><summary>How to read the numbers</summary>
+<p>The matter label s is squared scalar momentum. Each component evolves under H = −p²/2 + λx² − 3x<sup>2/3</sup> + (s + μ)/(2x²). The velocity is −p. The expanding fraction counts negative momentum and half of the zero bin. Entanglement is the entropy in bits of geometry after tracing out matter, assuming a pure joint state.</p>
+<p>The filled regions stack the weighted contributions. At zero they have identical shapes. Where they overlap, the outline gives the total density. Negative readings use time reversal of real initial wave functions. Memory runs stop at ±0.50 to stay clear of the numerical boundary.</p></details>
+<details><summary>Can we call these histories?</summary>
+<p>For the equal-weight baseline we sorted motion into two directions at +0.50, +0.60 and +0.70. Across all groups of the eight possible sequences, the largest absolute error from adding their weights was about 1.4 × 10⁻⁸. For size at +0.05, +0.15 and +0.25 the error reached 0.057. Interference depends on what is asked and when.</p>
+<p>The records in this test start prepared. The calculation does not simulate writing them, settle the origin of time or establish a cosmic bounce.</p></details>
+<p class="sub">Methods and background · <a href="https://arxiv.org/abs/1306.4995">Dust time</a> · <a href="https://arxiv.org/abs/1006.3837">Quantum histories</a>. All plotted results are local simulations.</p></section>
+<script>
+const runs=@DATA@;
+const el=id=>document.getElementById(id),clock=el('time'),kind=el('kind');
+const notes={split:'Two components start with identical volume distributions and different squared momenta, 0 and 1.',average:'A single effective potential uses s = 0.50 before evolution. This discards the fluctuations.',unequal:'The low momentum component now carries 80% of the weight.',weak:'Both components initially favor contraction for positive clock readings.',strong:'Both initially favor expansion for positive clock readings.',smooth:'Seven momentum magnitudes from 0 to 1.2 have smoothly decreasing weights apart from the zero-mode multiplicity.',low:'Only the s = 0 component is present.',high:'Only the s = 1 component is present.'};
+const pct=x=>(100*Math.max(0,Math.min(1,x))).toFixed(2)+'%';
+function draw(){
+ const key=kind.value,mem=key.startsWith('memory'),limit=mem?50:70;
+ const n=Math.min(limit,Math.max(-limit,Number(clock.value)));
+ clock.min=-limit;clock.max=limit;clock.value=n;
+ const r=runs[key][Math.abs(n)],a=r.density;
+ el('note').textContent=notes[key]||'A second scalar stores an orthogonal record of each component. Results are limited to ±0.50.';
+ el('now').textContent=(n>0?'+':'')+(n/100).toFixed(2);
+ el('big').textContent=pct(r.large);el('exp').textContent=pct(n<0?1-r.out:r.out);el('bits').textContent=Math.max(0,r.entropy).toFixed(3)+' bits';
+ const teal='#00695f',rust='#aa4615',navy='#122d45';
+ let colors=[teal,rust],names=['Low momentum','High momentum'];
+ if(a.length===1){colors=[key==='low'?teal:key==='high'?rust:navy];names=[key==='average'?'Mean source':names[+(key==='high')]]}
+ if(a.length===7){colors=[teal,'#306e92','#535c99','#79518a','#95405e',rust,'#764312'];names=colors.map((c,j)=>'|pφ| = '+(j*.2).toFixed(1))}
+ const X=v=>60+316*(v-.25),x=Array.from({length:256},(_,k)=>.5+(k+.5)/256);
+ let sums=x.map(()=>0),layers=[sums];
+ for(const row of a){sums=sums.map((s,k)=>s+row[k]/(2*x[k]));layers.push(sums)}
+ let top=Math.ceil(Math.max(...sums)),Y=y=>247-220*y/top;
+ const line=(x,y,w,z,d='')=>'<path d="M'+x+' '+y+'L'+w+' '+z+'" stroke="#9cb4c1" stroke-dasharray="'+d+'"/>';
+ const label=(x,y,s,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+ let g='';
+ for(const v of [0,top/2,top])g+=line(60,Y(v),692,Y(v))+label(50,Y(v)+7,v,'end');
+ for(const v of [.25,.5,1,1.5,2,2.25])g+=label(X(v),276,v);
+ g+=label(376,306,'Volume relative to reference');
+ const pts=row=>row.map((v,k)=>X(x[k]**2).toFixed(2)+','+Y(v).toFixed(2));
+ for(let j=0;j<a.length;j++)g+='<path fill="'+colors[j]+'" opacity=".79" d="M'+pts(layers[j+1]).concat(pts(layers[j]).reverse()).join('L')+'Z"/>';
+ g+='<path d="M'+pts(sums).join('L')+'" fill="none" stroke="'+navy+'" stroke-width="2.5"/>'+line(X(1),12,X(1),248,'6 4');
+ el('plot').innerHTML=g;
+ el('legend').innerHTML=names.map((v,j)=>'<b style="color:'+colors[j]+'">● '+v+'</b>').join('');
+}
+kind.onchange=clock.oninput=draw;
+el('zero').onclick=()=>{clock.value=0;draw()};
+el('flip').onclick=()=>{clock.value=-clock.value;draw()};
+el('end').onclick=()=>{clock.value=clock.max;draw()};
+draw();
+</script></html>

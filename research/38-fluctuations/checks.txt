@@ -1,0 +1,7 @@
+Branch factor 2 max relative grid change 3.824718319833664e-12
+Branch factor 8 max relative grid change 1.4512835377900046e-12
+PASS independent quadrature, bivariate Gaussian result and fully random signs up to 512 cells.
+8 cells, all matter / all antimatter / trials 27221 27798 120000 uniform either 0.4584916666666667 expected 0.458435910521384
+64 cells, all matter / all antimatter / trials 6645 6794 120000 uniform either 0.11199166666666667 expected 0.11212753358510189
+512 cells, all matter / all antimatter / trials 742 797 120000 uniform either 0.012825 expected 0.012769427755277616
+PASS direct sampling for each sign. Probabilities describe the toy model only.

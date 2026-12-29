@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+.DS_Store
+/research/06-reversible/draws
+/research/08-escape/gas
+/research/09-collisions/gas
+/research/12-boundary/ensemble

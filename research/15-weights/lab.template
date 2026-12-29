@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which starting geometry ranks first? | Cosmic Origins</title>
+<style>
+*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:20px;background:#f4f8fa;color:#142d48;font:16px/1.52 system-ui}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.15;margin:14px 0}h2{font-size:21px;margin:0 0 10px}
+small,b{color:#00695f}small{font-weight:750;letter-spacing:1px}section{background:white;border:1px solid #dce5ee;border-radius:16px;padding:clamp(15px,3vw,25px);margin:17px 0}
+label{display:block;font-weight:650}input,select{width:100%;accent-color:#007469;margin:9px 0}select,button{background:#ebf2f6;border:none;border-radius:9px;font:inherit;padding:10px;color:inherit}button{cursor:pointer;margin:3px}button:hover{background:#cbece8}output{color:#00736b;float:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+#result{padding:18px;background:#eff5f8;border-radius:12px;margin-top:16px}strong{font-size:22px}
+i{display:inline-block;width:18px;height:18px;margin:0 4px 0 0;background:#006c66;border-radius:50%}.off{background:white;border:2px solid #8296a9}.note{font-size:14px;color:#486178}p{margin:12px 0}
+</style>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 15 &nbsp; · &nbsp; OFFLINE LAB</small>
+<h1>Which starting geometry ranks first?</h1>
+<p>Change the cosmological constant or the rule for ranking the starting shapes. The computer first ranks the shapes, then looks up how each evolved under the same imposed quantum pulse.</p>
+<section><label>Model constant λ <output id="lam"></output><input type="range" id="slider" min="770" max="780" step="1" value="775"></label>
+<div class="grid"><label>Rank first by<select id="sign"><option value="+">Largest internal volume</option><option value="-">Smallest internal volume</option></select></label>
+<label>Magnetic flux through each sphere<select id="flux"><option value="inclusive">Zero allowed</option><option value="positive">Nonzero required</option></select></label></div>
+<div id="result" aria-live="polite"></div>
+<p class="note">Filled dots count growing directions. The circle contributes one and each growing sphere adds two. The model groups directions into pairs from the start.</p>
+<button onclick="preset(775,'+')">Original setting</button><button onclick="preset(777,'+')">Try 0.777</button><button onclick="preset(779,'+')">Try 0.779</button><button onclick="preset(775,'-')">Reverse ranking</button></section>
+<section><h2>Inspect all 118 starts at λ = 0.775</h2>
+<p>Here the order always runs from largest to smallest internal volume, including zero flux. The four magnetic fluxes can stay the same while sphere sizes differ.</p>
+<label>Rank <output id="rankout"></output><input type="range" id="rank" min="1" max="118" value="1"></label>
+<label>Field preparation<select id="phase"><option value="plus">+90° pulse</option><option value="minus">−90° pulse</option><option value="none">Unmodified product solution</option></select></label><div id="detail" aria-live="polite"></div>
+<p class="note">Try changing the phase while leaving rank fixed. A reversed pulse reached the rapid contraction cutoff for all 118 starts. With the reference geometry alone, the circle grows and all four sphere sizes stay fixed.</p></section>
+<p class="note">The results are precomputed for a homogeneous Einstein–Maxwell model. Volumes omit a common geometric factor. A formal action ranking gives neither a normalized probability nor a preparation mechanism for the pulse. See the archive for the equations and checks.</p>
+<script>
+const [S,D]=@data@, el=id=>document.getElementById(id)
+function dots(n){return '<p>'+Array.from({length:9},(_,k)=>'<i class="'+(k<n?'':'off')+'"></i>').join('')+'</p>'}
+function info(r){return '<p>Fluxes <b>'+r.flux.split(' ').join(' · ')+'</b> &nbsp; / &nbsp; Internal volume <b>'+Number(r.volume).toFixed(2)+'</b></p>'}
+function draw(){
+const l=+el('slider').value,s=el('sign').value,f=el('flux').value,r=S.find(z=>Math.round(z.cosmological_constant*1000)===l&&z.flux_rule===f&&z.sign===s)
+el('lam').textContent=(l/1000).toFixed(3)
+el('result').innerHTML='<strong>'+r.outcome+' growing dimensions</strong>'+dots(r.outcome)+info(r)+'First among '+r.count+' starting geometries with a +90° pulse.'
+const k=+el('rank').value,p=el('phase').value,a=D[k-1];el('rankout').textContent=k+' / 118'
+const n=p==='plus'?a.outcome:p==='none'?1:0
+el('detail').innerHTML=info(a)+'<p>Initial reference radii &nbsp; '+[1,2,3,4].map(i=>(1/Math.sqrt(a['x'+i])).toFixed(3)).join(' · ')+'</p>'+(n?'<b>'+n+' growing, '+(9-n)+' finite</b>'+dots(n):'<b>Rapid contraction</b> · total expansion rate reached −2.')
+}
+function preset(l,s){el('slider').value=l;el('sign').value=s;el('flux').value='inclusive';draw()}
+for(let id of ['slider','sign','flux','rank','phase'])el(id).oninput=draw;draw()
+</script></html>

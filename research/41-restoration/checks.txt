@@ -1,0 +1,11 @@
+Thermal ratio, absolute integration discrepancy 5.339790871690302e-06 1.5130063868440402e-10
+Thermal ratio, absolute integration discrepancy 1e-05 1.7061874135748667e-10
+Thermal ratio, absolute integration discrepancy 6.021910667193316e-05 1.0496089397626918e-07
+Thermal ratio, absolute integration discrepancy 0.0001 2.629200912540597e-07
+Independent limiting temperature ratio 6.0219094883014044e-05
+Before u=.01 or after 50, maximal fraction of target 0.01363618679556056
+Upper estimates on absolute net yields, B then D 1.1860996315013379e-12 3.346495388878775e-12
+Hankel vs integrated late-field RMS (GeV) 0.01357106073458999 0.013571061450791495
+PASS. These checks validate the equations used, not thermal equilibrium or a quantum-to-classical transition.
+Inverse slope f/k (GeV), k M1/f, k M2/f 140.05181196621785 7140214653.140024 71402146531.40024
+Counts with all sites favoring baryons, all opposite, or mixed 47 44 69

@@ -1,0 +1,6 @@
+Phase integral, mean E_S/M1, mean M1/E_S 0.3333333333333333 0.3125 4.500000000000001
+f0 cap, fixed yield and corrected entropy 1.1815900400763298e-09 1.3553896181552662e-09
+f crossing, fixed and corrected 49028721960.62763 42823888081.352844
+large f fit, fixed and corrected 0.9999999999999999 1.0000782675223687
+J peak direct and early matter-dominated estimate 11856951.518963518 11856964.45331178
+PASS. Phase space, source normalization, extrema and radiation moments.

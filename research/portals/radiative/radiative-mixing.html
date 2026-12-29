@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic Origins · Quantum corrections to photon mixing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1726;color:#f5f8fe;font:16px/1.48 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 24px}header{color:#7be2d8;letter-spacing:2px;font-size:12px;font-weight:700}
+h1{font-size:clamp(27px,4.4vw,39px);letter-spacing:-1.1px;line-height:1.13;margin:12px 0}
+p{color:#bdcce0;margin:10px 0 19px}fieldset{border:0;padding:0;margin:0;min-width:0}
+.controls,.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.controls{border-top:1px solid #40536b;padding:18px 0 12px}input[type=range]{width:100%;margin:18px 0 5px;accent-color:#72e2ce}
+output{float:right;color:#72e2ce;font-weight:700}button{font:inherit;font-size:14px;border:1px solid #54718c;border-radius:7px;color:#fff;background:#203b55;padding:8px 12px;cursor:pointer}
+button:hover{background:#305878}button:disabled{opacity:.5;cursor:default}label{cursor:pointer}
+.choices{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:18px;font-size:14px}
+section{background:#162d45;padding:13px 17px;border-radius:8px;font-size:14px;color:#cbdaec}
+strong{font-size:clamp(22px,4vw,30px);display:block;color:white;font-variant-numeric:tabular-nums}#net{color:#80ead9}
+small,footer{color:#acbfd6;font-size:13px}footer{border-top:1px solid #40536b;padding:13px 0}#note{color:white;min-height:2.9em;margin:13px 0}
+svg{width:100%;display:block}h2{font-size:18px;margin:16px 0 4px}a{color:#83dfd0}
+@media(max-width:600px){main{padding:19px 15px}.controls{grid-template-columns:1fr;gap:9px}.nums{gap:8px}section{padding:11px;font-size:13px}#note{font-size:15px}strong{font-size:20px}.choices{gap:8px}}
+</style></head><body><main>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; QUANTUM CORRECTIONS</header>
+<h1>How can two equal masses drift apart?</h1>
+<p>Start two heavy particles at the same mass. Give only one of them an extra interaction. Change its strength or the energy where the masses start equal.</p>
+<div class="controls">
+<fieldset><label for="y">Interaction strength <i>y</i> <output id="yo"></output></label>
+<input id="y" type="range" min="0" max=".6" step=".000001" value=".4"><small>From 0 to 0.6</small></fieldset>
+<fieldset><label for="scale">Starting energy <output id="so"></output></label>
+<input id="scale" type="range" min="1" max="4" step=".01" value="2"><small>From 20 to 20,000 TeV on a log scale</small></fieldset>
+</div>
+<div class="choices"><button id="fit">Fit earlier assumption</button><button id="reset">Reset</button>
+<label><input type="checkbox" id="sym"> Give both particles the same interaction</label></div>
+<div class="nums" aria-live="polite"><section>Running mass gap at 2 TeV<strong id="gap"></strong></section>
+<section>Net photon mixing ε<strong id="net"></strong></section></div>
+<h2>Two contributions to photon mixing</h2>
+<small>Each unit on this chart is one part per million. The axis adjusts to the inputs.</small>
+<svg id="plot" role="img" aria-label="Signed contributions to photon mixing in parts per million"></svg>
+<p id="note"></p>
+<footer>This leading-log calculation keeps the terms enhanced by the logarithm of the energy ratio. It assumes zero initial mixing, three equal 2 TeV mass parameters and one extra scalar interaction. A running mass is a parameter in the theory. A physical mass measurement would require additional corrections. The comparison value 3.60 × 10⁻⁶ is hypothetical.
+<br><a href="https://arxiv.org/pdf/1809.06797#page=12">Mass equation</a> · <a href="https://arxiv.org/pdf/hep-ph/0212152#page=3">Mixing equation</a></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s), K=16*Math.PI**2, C=Math.sqrt(4*Math.PI/137.036)*.11558491370940188/(6*Math.PI**2),target=3.6e-6;
+function draw(){
+ const y=+$('y').value, L=Math.log(10)*Number($('scale').value),sym=$('sym').checked;
+ const t=sym?0:y*y*L/K,gap=6000*t,a=3*C*t*1e6,b=-a/2,net=a+b;
+ $('yo').value=y.toFixed(4); $('so').value=(2*Math.exp(L)).toLocaleString('en-US',{maximumFractionDigits:1})+' TeV';
+ $('fit').disabled=sym; $('gap').textContent=gap.toFixed(2)+' GeV';
+ $('net').textContent=net?net.toFixed(3)+' × 10⁻⁶':'0';
+ $('note').textContent=sym?'Both particles receive symmetric corrections. Their difference and the two mixing contributions vanish at this order.':!y?'The extra interaction is off. Neither correction generates mixing.':(Math.abs(net-3.6)<.00005?'The chosen coupling fits the earlier assumption.':(net/3.6).toFixed(2)+' times the earlier assumption.')+' The direct correction cancels half the contribution from the mass gap.';
+ const svg=$('plot'),W=svg.clientWidth,H=228,span=Math.max(4,a)*1.1,X=v=>10+(W-20)*(.36+.64*v/span);
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ let s='<g font-family="system-ui" font-size="13"><path stroke="#68809b" d="M'+X(0)+' 23V222"/>';
+ [['Mass gap alone',a,'#8db8fb'],['Direct correction',b,'#ffc17d'],['Total',net,'#72e2ce'],['Earlier assumption',3.6,'#d3c3eb']].forEach(([name,val,color],i)=>{
+ let top=16+56*i;
+ s+='<text x="0" y="'+top+'" fill="#dee8f4">'+name+'</text><text x="'+(W-2)+'" y="'+top+'" text-anchor="end" fill="'+color+'">'+(val>0?'+':'')+val.toFixed(3)+'</text>';
+ s+='<rect x="'+Math.min(X(0),X(val))+'" y="'+(top+9)+'" width="'+Math.abs(X(val)-X(0))+'" height="15" rx="3" fill="'+color+'"/>';
+ });
+ svg.innerHTML=s+'</g>';
+}
+$('fit').onclick=()=>{$('y').value=Math.sqrt(target*K/(1.5*C*Math.LN10*Number($('scale').value)));draw()};
+$('reset').onclick=()=>{$('sym').checked=false;$('y').value=.4;$('scale').value=2;draw()};
+for(const id of ['scale','y','sym'])$(id).oninput=draw;
+window.onresize=draw;draw();
+</script></body></html>

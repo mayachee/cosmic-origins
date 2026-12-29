@@ -1,0 +1,2 @@
+Early, standard, late: uniform counts out of 64 [32 33 33]
+Changes from standard [1 0 0]

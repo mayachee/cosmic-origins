@@ -1,0 +1,6 @@
+3D outcomes by contracting sphere count [{'spheres_initially_contracting': 0, 'number': 0, 'three_expanding': 0}, {'spheres_initially_contracting': 1, 'number': 835, 'three_expanding': 0}, {'spheres_initially_contracting': 2, 'number': 1102, 'three_expanding': 19}, {'spheres_initially_contracting': 3, 'number': 63, 'three_expanding': 27}, {'spheres_initially_contracting': 4, 'number': 0, 'three_expanding': 0}]
+Index of expanding sphere in 3D outcomes, histogram [11  6 18 11]
+Initially fastest sphere later expanded 46
+inverse radius squared, radius, H, collective and differential coefficients 0.4707106781186548 1.4575483655591546 0.09587073437500289 0.1664213562373096 0.8311269837220812
+DOP853 in log radii agreed on all 12 final states.
+Halved-step max constraint residual 3.485566280048147e-10 classification differences 0

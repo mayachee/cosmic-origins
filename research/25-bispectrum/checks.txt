@@ -1,0 +1,9 @@
+75 in-in integral comparisons, maximum absolute moment error 1.3234889800848443e-23
+Squeezed response relative error 10000 5.000999937543327e-05
+Squeezed response relative error 100000 5.000099998930807e-06
+Squeezed response relative error 1000000 5.000010002698119e-07
+Three sign coefficient by quadrature 0.5079490874739281
+101 coherent and dephased basis-change comparisons passed.
+24 general mixed states checked with a fair memory.
+101 dynamical sign-reversal checks passed.
+9-copy ideal sign readout excess 2.84540512561083436e-9

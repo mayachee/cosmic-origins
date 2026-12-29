@@ -1,0 +1,7 @@
+Exchange invariance, four minima, Hessians and scalar derivative verified.
+Rows in branches.csv: 40
+Benchmark f, v, tree |coefficient|: 200000.0 8.651648107936929 37.425507491784316
+Heavy contributions in GeV^2 and ratio: (-253302959.10584444, -253302959.1058445, 13536380.7243736)
+For y=.4, gap, mass term, direct term, net: (27.9960776471231, 8.27379862364855e-06, -4.136899311824275e-06, 4.136899311824275e-06)
+Fitted y, gap, mass term, direct term, net: 0.3731416832866929 24.36266196800399 7.199999999999999e-06 -3.599999999999999e-06 3.6e-06
+Scale where S term alone matches tree at leading order in v/f, GeV: 76.87651953140617

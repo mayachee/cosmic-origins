@@ -1,0 +1,32 @@
+Independent peak index, alternative, original 6 2.0335860281515082e-17 2.0335860795116813e-17
+Independent peak index, alternative, original 7 1.326934153673593e-12 1.3269341554917456e-12
+Independent peak index, alternative, original 8 1.0417198030188523e-14 1.041719508437662e-14
+Gravity bound whenever T <= Lambda 1.3552175782549926e-31 1.5580478700866577e-21
+Rolling bound monotone after u=50 for all-energy envelope with fixed relativistic degrees of freedom
+Rate multiplier, envelope, final/peak 0.1 6 0.0011791492463145944
+Rate multiplier, envelope, final/peak 0.1 7 0.09563610973821958
+Rate multiplier, envelope, final/peak 0.1 8 0.01937563930764037
+Rate multiplier, envelope, final/peak 1 6 0.0020667268834369044
+Rate multiplier, envelope, final/peak 1 7 0.5418630203571843
+Rate multiplier, envelope, final/peak 1 8 0.15995674142368624
+Rate multiplier, envelope, final/peak 10 6 6.220884441206772e-10
+Rate multiplier, envelope, final/peak 10 7 0.42062025997353103
+Rate multiplier, envelope, final/peak 10 8 0.5949570459992098
+Rate multiplier, envelope, final/peak 100 6 3.7350798039481593e-19
+Rate multiplier, envelope, final/peak 100 7 0.2367611084621345
+Rate multiplier, envelope, final/peak 100 8 0.9158866779884476
+Kmax and continuum results (fixed shift in sigma units) 128 0.0012870160811715948 0.056901814334775584 0.9576222260996288 0.9867166413076024
+Kmax and continuum results (fixed shift in sigma units) 256 0.001287413600638913 0.05690240956652467 0.9576217297240206 0.9867166413076024
+Kmax and continuum results (fixed shift in sigma units) 512 0.0012875109562664872 0.05690255237900137 0.9576216096399685 0.9867166413076024
+Force delay, shift, fraction positive 0 2.2178257250064504 0.9730224609375
+Force delay, shift, fraction positive 0.25 1.0438326820234949 0.763916015625
+Force delay, shift, fraction positive 0.5 0.49128597246169725 0.5694580078125
+Force delay, shift, fraction positive 1.0 0.10882816626041865 0.4195556640625
+Force delay, shift, fraction positive 2.0 0.0053401715193698894 0.3785400390625
+Pre-equilibrated homogeneous mean with pre-mass H, shift in sigma 42.42882983354929
+Nonlinear final angles (degrees), sign -1.0 [-24.6381 -24.6381 -24.6381 -24.6381 -24.6381 -24.6381 -24.6381  24.6381
+  24.6381]
+Nonlinear final angles (degrees), sign 1.0 [-24.6381 -24.6381  24.6381  24.6381  24.6381  24.6381  24.6381  24.6381
+  24.6381]
+Maximum extra work in barrier units for monotone R loss 2.907949703225762e-16
+PASS

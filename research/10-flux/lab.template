@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 10 · Flux and curvature</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:790px;padding:clamp(14px,4vw,40px);color:#f5f9ff;background:#091626;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{color:#71dfca;letter-spacing:.16em;font-weight:750;font-size:13px}section{margin:20px 0;padding:clamp(14px,3vw,24px);border-radius:15px;background:#102438;border:1px solid #324f66}h1,h2{letter-spacing:-.035em;line-height:1.15;margin:.5em 0}h1{font-size:clamp(31px,5vw,42px)}h2{margin-top:0;font-size:23px}p,small{color:#c5d6e6}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:.8em 0;flex-wrap:wrap}select{background:#1a334a;color:white;border:1px solid #587891;border-radius:8px;padding:7px;font:inherit;max-width:100%}small{display:block;margin-top:.8em}.line{display:grid;grid-template-columns:80px auto minmax(72px,auto);gap:9px;align-items:center;font-size:14px;margin:.6em 0}.line b{text-align:right}.rail{height:13px;background:#29425a;overflow:hidden;border-radius:4px}.rail div{height:100%}input{width:100%;accent-color:#71dfca}output{font-weight:700;color:#71dfca}.big{font-size:23px;font-weight:700;color:#77e5d0}summary{cursor:pointer;color:#77e5d0}#answer{padding-top:10px}table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}td,th{padding:10px 4px;border-bottom:1px solid #34516d}
+</style>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; 10</header>
+<h1>Can magnetic flux hold space at a fixed size?</h1>
+<p>Start with one flat direction and four round spheres, each with two spatial directions. All four spheres start at radius 2 and carry equal magnetic flux. If one expands and the other three settle, we get 1 + 2 = 3 growing directions and 6 small ones.</p>
+<section><h2>1 &nbsp; Follow two possible histories</h2>
+<p>These runs share the same physical parameters. Their starting velocities differ.</p>
+<label>Outcome<select id="sample"><option value="1">Three expand · run 165</option><option value="2">Nine expand · run 0</option></select></label>
+<label for="time">Model time <output id="timeval"></output></label><input id="time" type="range" min="0" max="800" value="160">
+<div id="bars"></div><small>Size bars use a log scale from 0.5 to 100 billion. Blue shows the flat direction. Teal marks spheres that ultimately stabilize and orange marks those that continue expanding. Sizes use model units.</small>
+</section>
+<section><h2>2 &nbsp; Compare starting conditions</h2>
+<p>λ combines vacuum energy and flux strength. σ sets the spread of initial velocities. Some spheres can start by shrinking.</p>
+<label>Recorded setting<select id="settings"></select></label>
+<div id="summary" class="big" aria-live="polite"></div><div id="counts"></div>
+<small id="caution"></small></section>
+<section><h2>3 &nbsp; Find the balance point</h2>
+<p>Move λ to find which equal-radius configurations resist small changes in sphere size while the remaining directions expand. This calculation is independent of the simulation settings above.</p>
+<label for="lam">Dimensionless λ <output id="val"></output></label><input type="range" id="lam" min="200" max="900" value="775">
+<table><thead><tr><th>Growing</th><th>Compact</th><th>Stable radius</th></tr></thead><tbody id="answers"></tbody></table>
+<p id="answer"></p><small>Only partially compactified solutions with positive external expansion and strictly positive restoring coefficients are listed as stable. All nine can still expand.</small></section>
+<details><summary>What is assumed?</summary><p>This is a homogeneous Einstein–Maxwell model. The four spheres are part of the starting geometry. Their pairing restricts the possible growing counts to odd numbers. Field fluctuations, topology change, collisions and quantum vacuum corrections are outside the time evolution. No measurements of the early universe set these parameter values.</p></details>
+<noscript>Enable JavaScript to view the recorded trajectories.</noscript>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),green='#71dfca',orange='#ffaf74',blue='#99bfff';
+function bar(key,v,p,c){return '<div class="line"><span>'+key+'</span><div class="rail"><div style="width:'+Math.max(0,Math.min(100,p*100))+'%;background:'+c+'"></div></div><b>'+v+'</b></div>'}
+function show(){
+ let a=data[+el('sample').value], [t,...r]=a[+el('time').value];el('timeval').textContent=t;
+ el('bars').innerHTML=r.map((v,i)=>bar(i?'Sphere '+i:'Flat axis',v>=1e4?v.toExponential(2):v.toFixed(3),Math.log(2*v)/Math.log(2e11),!i?blue:(a[800][i+1]<2?green:orange))).join('')
+}
+function counts(){
+ let r=data[0][+el('settings').value];
+ el('summary').textContent=r.three+' of 2,000 reached the 3 + 6 solution';
+ el('counts').innerHTML=bar('3 expand',r.three/20+'%',r.three/2000,green)+bar('9 expand',r.all9/20+'%',r.all9/2000,orange);
+ el('caution').textContent=r.noise===0?'Zero spread gives identical initial conditions in all 2,000 copies.':'The same 2,000 random draws were used for each velocity spread. Results are classified at time 200. These fractions depend on the initial conditions.';
+}
+function balance(){
+ let lam=+el('lam').value/1000;el('val').textContent=lam.toFixed(3);let text='',good=[];
+ for(let n of [1,2,3,4]){
+  let yes=lam>n/4&&lam<4/(8-n),v='None';
+  if(yes){v=(1/Math.sqrt((2+Math.sqrt(4-(8-n)*lam))/(8-n))).toFixed(4);good.push(9-2*n)}
+  text+='<tr><td>'+(9-2*n)+'</td><td>'+2*n+'</td><td>'+v+'</td></tr>'
+ }
+ el('answers').innerHTML=text;el('answer').textContent=good.length?'Growing directions compatible with a stable compact group at this setting include '+good.join(' and ')+'.':'No partially compact solution passes this stability test.';
+}
+el('settings').innerHTML=data[0].map((r,i)=>'<option value="'+i+'">λ = '+r.lam+' · σ = '+r.noise+'</option>').join('');el('settings').value='3';
+el('time').oninput=el('sample').onchange=show;el('settings').onchange=counts;el('lam').oninput=balance;show();counts();balance();
+</script></html>

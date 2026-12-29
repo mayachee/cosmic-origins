@@ -1,0 +1,24 @@
+w, parallel, R, attempts, mode, P3: 0.01 False 2.0 10 2 0.10132237948807675
+w, parallel, R, attempts, mode, P3: 0.01 False 2.0 300 3 0.9369685734663802
+w, parallel, R, attempts, mode, P3: 0.01 False 2.0 30000 4 0.00995863147746882
+w, parallel, R, attempts, mode, P3: 0.01 False 3.0 10 2 0.01967378536430074
+w, parallel, R, attempts, mode, P3: 0.01 False 3.0 300 3 0.6838322727898197
+w, parallel, R, attempts, mode, P3: 0.01 False 3.0 30000 4 0.40235279707760796
+w, parallel, R, attempts, mode, P3: 0.01 True 2.0 10 2 0.0064835844935960014
+w, parallel, R, attempts, mode, P3: 0.01 True 2.0 300 2 0.2511139607467165
+w, parallel, R, attempts, mode, P3: 0.01 True 2.0 30000 3 0.8126648583781435
+w, parallel, R, attempts, mode, P3: 0.01 True 3.0 10 1 0.0010939578039731049
+w, parallel, R, attempts, mode, P3: 0.01 True 3.0 300 2 0.08224054792015101
+w, parallel, R, attempts, mode, P3: 0.01 True 3.0 30000 3 0.9596738671588857
+dimension, parallel, range, expected, simulated, deviation in std: 3 False 0.0 1406.25 1391 -0.41
+dimension, parallel, range, expected, simulated, deviation in std: 3 False 0.01 1578.39 1550 -0.72
+dimension, parallel, range, expected, simulated, deviation in std: 3 False 0.05 2336.25 2322 -0.3
+dimension, parallel, range, expected, simulated, deviation in std: 3 False 0.1 3446.25 3400 -0.8
+dimension, parallel, range, expected, simulated, deviation in std: 4 False 0.0 0.0 0 0.0
+dimension, parallel, range, expected, simulated, deviation in std: 4 False 0.01 18.44 22 0.83
+dimension, parallel, range, expected, simulated, deviation in std: 4 False 0.05 118.83 130 1.02
+dimension, parallel, range, expected, simulated, deviation in std: 4 False 0.1 313.44 323 0.54
+dimension, parallel, range, expected, simulated, deviation in std: 3 True 0.0 0.0 0 0.0
+dimension, parallel, range, expected, simulated, deviation in std: 3 True 0.01 115.89 112 -0.36
+dimension, parallel, range, expected, simulated, deviation in std: 3 True 0.05 648.75 622 -1.05
+dimension, parallel, range, expected, simulated, deviation in std: 3 True 0.1 1477.5 1451 -0.69

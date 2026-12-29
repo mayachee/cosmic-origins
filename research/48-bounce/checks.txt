@@ -1,0 +1,20 @@
+LQC v_i, pre, post, center S and v, end S and v 0 0 0 0.0 0.0 0.0 0.0
+LQC v_i, pre, post, center S and v, end S and v 1 0 0 30.131767734882462 10.049875621118895 60.263535469761884 0.9999999999998677
+LQC v_i, pre, post, center S and v, end S and v -1 0 0 -30.131767734882462 -10.049875621118895 -60.263535469761884 -0.9999999999998677
+LQC v_i, pre, post, center S and v, end S and v 0 1 0 127.9061738893433 51.748489580745996 283.0596829935928 5.149167167003923
+LQC v_i, pre, post, center S and v, end S and v 0 0 1 0.0 0.0 27.247335214925744 5.149167167004496
+LQC v_i, pre, post, center S and v, end S and v 0 1 -1 127.9061738893433 51.748489580745996 255.8123477786679 -5.362932320451819e-13
+LQC displacement ratio for equal pre vs post test pulses 10.38852719947954
+Conformal early or late, exact S, exact derivative, numerical G early 3.7753116673862652 -2.861945381577432 2.384639211059035
+Conformal early or late, exact S, exact derivative, numerical G late 1.2584372224620881 1.1508418258973867 1.0647415702179146
+Closed free-field duration on each side, gain at bounce, final displacement per unit initial v 0.3 1.142275481958839 0.6559819111508289
+Closed free-field duration on each side, gain at bounce, final displacement per unit initial v 1.09081846189763 4.543986113099981 6.379286815819715
+Closed free-field duration on each side, gain at bounce, final displacement per unit initial v 2.5 230.6045880523019 361.5607776456541
+m/H, determinant, backward error, sigma change, max Wronskian error 1.0 1.0000000000092129 6.091793736118234e-12 6.975510169482391e-10 1.7187858913914056e-09
+m/H, determinant, backward error, sigma change, max Wronskian error 2.0 1.0000000000074547 7.061046192191611e-12 1.1305230085412177e-09 1.718814091056231e-09
+m/H, determinant, backward error, sigma change, max Wronskian error 3.0 1.0000000000038445 2.377598118386004e-12 1.247794201297836e-09 1.7185883827153248e-09
+Initial finite-band oscillator energy over background (256) 5.020229682594792e-32
+Coarse vs fine uniform share 0.7369384765625 0.7222900390625
+Signed imbalance / MC standard error 0.585007897659928
+Velocity to reach approx 95% all positive in base model (GeV^2) 0.05872724290821565
+PASS

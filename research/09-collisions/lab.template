@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 09 · Can collisions limit expansion?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:790px;padding:clamp(16px,4vw,40px);color:#f5f9ff;background:#091626;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{color:#71dfca;letter-spacing:.16em;font-weight:750;font-size:13px}section{margin:20px 0;padding:clamp(14px,3vw,24px);border-radius:15px;background:#102438;border:1px solid #324f66}h1,h2{letter-spacing:-.035em;line-height:1.15;margin:.5em 0}h1{font-size:clamp(31px,5vw,42px)}h2{margin-top:0;font-size:23px}p,small{color:#c5d6e6}strong,b{color:#fff}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:.8em 0;flex-wrap:wrap}select{background:#1a334a;color:white;border:1px solid #587891;border-radius:8px;padding:7px;font:inherit;max-width:100%}select:disabled{opacity:.65}small{display:block;margin-top:.8em}.line{display:grid;grid-template-columns:88px auto minmax(76px,auto);gap:9px;align-items:center;font-size:14px;margin:.6em 0}.line b{text-align:right}.rail{height:13px;background:#29425a;overflow:hidden;border-radius:4px}.rail div{height:100%}input{width:100%;accent-color:#71dfca}output{font-weight:700;color:#71dfca}.big{font-size:23px;font-weight:700;color:#77e5d0}summary{cursor:pointer;color:#77e5d0}#floor{margin-top:18px;padding:14px 0;border-top:1px solid #37536a}
+</style>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; 09</header>
+<h1>Can collisions limit growth to three directions?</h1>
+<p>Start nine circles at radius 1 with a string state on each. Collisions can remove those states or restore them. Some circles grow even while the strings remain.</p>
+<noscript>Enable JavaScript locally to view these recorded runs.</noscript>
+<section><h2>1 &nbsp; Change the collision rule</h2>
+<label>Rule<select id="rule"><option value="baseline">Original rule</option><option value="mixed" selected>Random orientations</option><option value="aligned">Aligned orientations</option><option value="cutoff">Hard cutoff</option><option value="narrow">Narrow width · 0.1</option><option value="wide">Wide width · 1</option></select></label>
+<label>Strength<select id="gamma"><option>0.2</option><option selected>0.4</option><option>0.6</option><option>1.0</option><option>1.6</option></select></label>
+<small id="desc"></small>
+<p id="score" class="big" aria-live="polite"></p>
+<div id="bars"></div>
+<small>Each bar spans 0–100%. The first two rows require all remaining directions to stay small. Other includes every outcome outside these three groups. All 2,000 runs start with momentum 0.25.</small>
+<div id="floor"></div><small>The lower bound follows from the chance that no reaction is ever proposed. Other paths can also reach nine large directions. The bars use a finite observation window.</small>
+</section>
+<section><h2>2 &nbsp; Watch three histories unfold</h2>
+<p>These selected examples all use the hard cutoff and strength 0.4. Notice that a direction can grow with its string state still present.</p>
+<label>Outcome<select id="sample"><option value="0">Nine large · no reactions</option><option value="1">Three large · six small</option><option value="2">Four large · five small</option></select></label>
+<label for="clock">Model clock <output id="stamp"></output></label><input id="clock" type="range" min="0" max="384" value="384">
+<p id="states"></p><div id="radii"></div>
+<small>Radius bars run from 0.5 to 100 million on a log scale. Teal indicates 0.5 to 2, orange indicates at least 5, and grey indicates intermediate or smaller values.</small></section>
+<details><summary>What was measured?</summary><p>For every category in the first panel, the same radii had to meet the size conditions at all 129 readings from model time 22 to 24. The clock measures log(1 + H₀t). Time and length are in model units. The collision rules are assumptions to test. This calculation does not establish the initial state or dimensionality of the real universe.</p></details>
+<script>
+const [rows,examples]=__DATA__,el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3}),teal='#71dfca',orange='#ffaf74',gray='#819bb6';
+function bar(key,amount,p,c){return '<div class="line"><span>'+key+'</span><div class="rail"><div style="width:'+Math.max(0,Math.min(100,p*100))+'%;background:'+c+'"></div></div><b>'+amount+'</b></div>'}
+function show(){
+ const law=el('rule').value,g=el('gamma');g.disabled=['wide','narrow'].includes(law);if(g.disabled)g.value='0.4';
+ const r=rows.find(v=>v.rule===law&&v.gamma===+g.value);
+ el('desc').textContent=({baseline:'Only volume dilution and energy acceptance affect reactions.',mixed:'Randomly orient the collision. Extra separation reduces the chance of contact.',aligned:'Align collisions to avoid the two largest remaining axes.',cutoff:'Forbid a reaction once three other radii are at least 2 at that instant.',narrow:'Stronger suppression for random orientations. Only strength 0.4 was tested.',wide:'Weaker suppression for random orientations. Only strength 0.4 was tested.'})[law];
+ el('score').textContent=fmt(r.split3)+' of 2,000 ended with 3 large and 6 small';
+ el('bars').innerHTML=['split3','split4','all9','other'].map((key,i)=>bar(['3 large','4 large','9 large','Other'][i],fmt(r[key])+' · '+fmt(r[key]/20)+'%',r[key]/2000,[teal,'#93b7ff',orange,gray][i])).join('');
+ el('floor').innerHTML='The all-nine expansion path has a theoretical probability of at least <b>'+ (Math.floor(100000*r.no_proposal_bound)/1000).toFixed(3)+'%</b> at this strength. In this sample, <b>'+r.no_proposals+'</b> histories received no reaction proposals through the final reading.';
+}
+function draw(){
+ const [s,w,...r]=examples[+el('sample').value][+el('clock').value];
+ el('stamp').textContent=s;el('states').textContent=w+' of 9 string states present · '+r.filter(v=>v>=5).length+' large radii';
+ el('radii').innerHTML=r.map((v,j)=>bar('Radius '+(j+1),fmt(v),Math.log(2*v)/Math.log(2e8),v>=5?orange:(v<=2&&v>=.5?teal:gray))).join('')
+}
+el('rule').onchange=el('gamma').onchange=show;el('sample').onchange=el('clock').oninput=draw;show();draw();
+</script></html>

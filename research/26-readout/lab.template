@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 26 | Can a quantum record last?</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 26 &nbsp; · &nbsp; MODEL EXPERIMENT</small>
+<h1>Can a quantum record last?</h1>
+<p>Imagine two possible signals. They contain the same numbers of particles but differ by a quantum sign. Three detectors try to identify that sign. A counter alone would succeed half the time.</p>
+<div class="row"><button id="weak">Step 25 signal</button><button id="strong">Enlarge signal</button><button id="erase">Erase phase</button><button id="echo">Short path</button></div>
+<section>
+<h2>1 &nbsp; Does the memory stay written?</h2>
+<p>Each detector has a trigger that travels along a path. Its first step writes a mark. A step back to the start erases it. A short path lets the trigger return sooner.</p>
+<label for="length">Sites on each path</label>
+<select id="length"><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option value="0">Unlimited</option></select>
+<div class="sub"><b>Selected path</b> &nbsp; · &nbsp; <b class="orange">8-site comparison (dashed)</b></div>
+<svg viewBox="0 0 720 245" role="img" aria-label="Probability all pointers are marked versus time. Dashed line shows an eight-site detector.">
+<path d="M86 23H682 M86 110H682 M86 197H682" stroke="#cfdee5" fill="none"/>
+<g text-anchor="end"><text x="77" y="31">100%</text><text x="77" y="118">50%</text><text x="77" y="205">0%</text></g>
+<g text-anchor="middle"><text x="86" y="232">0</text><text x="285" y="232">10</text><text x="483" y="232">20</text><text x="682" y="232">30</text></g>
+<g fill="none" stroke-width="4"><path id="selected" stroke="#00766c"/><path id="short" stroke="#b94b1a" stroke-dasharray="7 7" stroke-width="3"/></g>
+<path id="guide" stroke="#132d43" stroke-width="2" stroke-dasharray="3 5"/><circle id="point" r="8" stroke="white" stroke-width="2" fill="#00766c"/></svg>
+<label for="time">Time in units of ℏ/J</label><output for="time" id="now"></output>
+<input id="time" type="range" min="0" max="30" step=".02" value="10">
+<div class="stats row"><div>All three marked<b id="marks"></b></div><div>At least one blank<b id="blank"></b></div></div>
+<p class="sub">A mark can be +, − or inconclusive. Each point is a snapshot from a separate run. The curve cannot tell us if an individual record has stayed intact the whole time.</p>
+</section>
+<section>
+<h2>2 &nbsp; Does the record reveal the sign?</h2>
+<p>Each detector compares its signal with its own internal reference. If all three marks are signs, multiply them. Otherwise guess at random.</p>
+<label for="input">Signal size x</label><select id="input"><option value="9.105070906093704e-9">Step 25 example · about 9.1 × 10⁻⁹</option><option value="0.3">Medium test · 0.3</option><option value="1">Strong test · 1</option></select>
+<label for="kind">Internal reference</label><select id="kind"><option value="sine">Coherent · optimized amplitudes</option><option value="uniform">Coherent · equal amplitudes</option><option value="mixed">Phase erased · optimized populations</option></select>
+<label for="dimension">Levels per reference</label><output id="d"></output><input type="range" min="1" max="32" value="8" id="dimension">
+<label for="phase">Combined phase offset</label><output id="phi"></output><input type="range" min="0" max="180" value="0" id="phase">
+<div class="stats row" aria-live="polite"><div>Correct guesses<b id="success"></b></div><div>Change from chance<b id="diff"></b></div></div>
+<p id="explain"></p>
+<p class="sub">A part per billion (ppb) is a change of 0.000000001 in probability. A fixed rule can score below 50% when the reference points the wrong way. If you know the offset, you can flip the guess.</p>
+<details><summary>How the model works</summary>
+<p>The two equally likely states are (|000⟩ ± x|111⟩)/√(1+x²). The chance of guessing correctly is</p>
+<p><b>½ + M V³ cos(Φ) x/(1+x²)</b></p>
+<p>M is the probability all three pointers are marked. For d levels, V equals cos(π/(d+1)) for optimized coherent amplitudes, 1−1/d for equal amplitudes, and zero for erased phase. Φ is the combined offset. The graph uses the exact path spectrum evaluated every 0.02 time units.</p>
+<p>The reference supplies a phase standard, much like the timing signal used to compare waves. The Hamiltonian never switches on or off. Each trigger starts at one end with a blank memory.</p></details>
+</section>
+<section><h2>3 &nbsp; What remains unexplained?</h2><p>These detectors are built into the equations. We still need to explain how matter in an expanding universe could provide a phase reference and blank memory, or how it could couple locally to these waves. The weak input matches a simplified three-wave calculation. It is an illustration, not a measured signal.</p></section>
+</main>
+<script>
+const samples=@DATA@;
+const el=id=>document.getElementById(id);
+function score(x,d,k,angle,m){
+ const v=k==='mixed'||d===1?0:k==='uniform'?1-1/d:Math.cos(Math.PI/(d+1));
+ return x/(1+x*x)*m*v**3*(angle===90?0:Math.cos(angle*Math.PI/180));
+}
+function curve(l){return samples[l].map((y,i)=>(i?'L':'M')+(86+596*i/1500).toFixed(2)+' '+(197-174*y).toFixed(3)).join('')}
+el('short').setAttribute('d',curve(8));
+let last='';
+function update(){
+ const l=el('length').value,t=+el('time').value,m=samples[l][Math.round(50*t)];
+ const x=+el('input').value,d=+el('dimension').value,a=+el('phase').value,k=el('kind').value;
+ const b=score(x,d,k,a,m),u=86+596*t/30;
+ if(l!==last){el('selected').setAttribute('d',curve(l));last=l}
+ el('guide').setAttribute('d','M'+u+' 23V197');
+ el('point').setAttribute('cx',u);el('point').setAttribute('cy',197-174*m);
+ const show=(id,s)=>el(id).textContent=s;
+ show('now',t.toFixed(2));show('d',d);show('phi',a+'°');
+ show('marks',(100*m).toFixed(3)+'%');show('blank',(100*(1-m)).toFixed(3)+'%');
+ show('success',(50+100*b).toFixed(x<1e-6?8:3)+'%');
+ show('diff',b===0?'0':(b>0?'+':'−')+(x<1e-6?(1e9*Math.abs(b)).toPrecision(4)+' ppb':(100*Math.abs(b)).toFixed(3)+' % pts'));
+ show('explain',m===0?'At least one blank prevents the comparison.':d===1||k==='mixed'?'The reference has no usable phase. Even a fully marked memory cannot distinguish the two signals.':a===90?'This offset makes the measured correlation vanish.':b<0?'The reference reverses the correlation. The fixed guess is now worse than chance.':x<1e-6?'The weak example leaves the detector extremely close to a coin toss. Try “Enlarge signal” to see the effect more clearly.':'Try erasing the phase. The marks remain just as likely, but the advantage disappears.');
+}
+function preset(x,k,l){
+ for(const [id,v] of Object.entries({input:x,kind:k,length:l,time:10,dimension:8,phase:0})) el(id).value=v;
+ update();
+}
+el('weak').onclick=()=>preset('9.105070906093704e-9','sine',64);
+el('strong').onclick=()=>preset(1,'sine',64);
+el('erase').onclick=()=>{el('kind').value='mixed';update()};
+el('echo').onclick=()=>{el('length').value=8;el('time').value=10;update()};
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',update));update();
+</script></html>

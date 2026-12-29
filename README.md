@@ -1,65 +1,61 @@
 # Cosmic Origins
 
-[Open the illustrated guide (PDF)](Cosmic-Origins-Visual-Guide.pdf)
+**Can the same early process explain ordinary matter and dark matter? Could time emerge from a quantum state?**
 
-[Read the conversation archive](CONVERSATION.md) · [Check the calculations](calculate.py)
+An independent research notebook with 49 numbered studies, six related dark sector studies and 36 offline experiments. The project grew from an AI-assisted physics conversation. It includes derivations, simulations, unsuccessful hypotheses and the assumptions behind each result.
 
-The archive follows the questions in order, from the first six mysteries to the discussion of time zero. It includes the worked examples, illustrations and later corrections. The four chapters below offer a shorter route through the physics.
+[Read the Q&A](CONVERSATION.md) · [Browse all studies](research/README.md) · [Illustrated guide (PDF)](Cosmic-Origins-Visual-Guide.pdf) · [Run the checks](REPRODUCE.md)
 
-**Was the Big Bang the first instant of time? Could the same process have produced ordinary matter and dark matter?**
+![Artist’s illustration of a hypothetical transition from contraction to expansion](bounce.png)
 
-![A possible transition from contraction to expansion, with the bounce marked at zero](bounce.png)
+*The center marks the smallest size in a hypothetical bounce. Choosing that instant as time zero does not establish when time began.*
 
-Reading this image from left to right means moving forward in time. The width represents how distances change. The bright middle marks the instant a hypothetical contraction reverses. **Choosing that moment as zero is a convention.** The picture cannot tell us whether there was a previous universe.
+## Start with a question
 
-## Explore the questions
+| Question | First read | Experiment or calculation |
+| --- | --- | --- |
+| What is dark matter? | [Matter, particles and fields](matter.md) | [What could a detector measure?](research/portals/abundances/) |
+| What is dark energy? | [The six questions](research/12-boundary/QUESTIONS.md) | [What the starting conditions assume](research/12-boundary/) |
+| Can quantum theory describe gravity? | [Quantum cycles](quantum_cycle.md) | [Quantum volume and records](research/19-geometry/) |
+| What happened at time zero? | [Four ideas about the beginning](time.md) | [A bounce and the arrow of time](research/30-bounce-test/) |
+| Why did matter survive? | [Counting the survivors](asymmetry.md) | [Testing the amount against neutrino constraints](research/49-consistency/) |
+| Can space and time emerge? | [An internal clock](research/01-clock/) | [Why three dimensions?](research/02-dimension/) |
 
-| Chapter | What you can work out |
-| --- | --- |
-| [1 · What is matter?](matter.md) | Follow an atom down to its fields. Distinguish dark matter, antimatter and dark energy. |
-| [2 · What happened at zero seconds?](time.md) | Compare four ideas and calculate the instant of a quantum bounce. |
-| [3 · Why did matter survive?](asymmetry.md) | Count the particles left after annihilation and derive a conditional mass estimate. |
-| [4 · How would we know?](evidence.md) | Trace a detector signal back to a proposed interaction and test the assumptions. |
-| [5 · Reproduce the numbers](calculate.py) | Change a parameter and see which conclusions depend on it. |
+## The strongest test so far
 
-Run **python calculate.py** from this directory with Python 3.9 or later. It uses only the standard library. The calculations use published estimates and illustrative inputs. No detector data are bundled.
+A model can explain how one region acquires a preference for matter and still fail to explain **how much** survives. The last three studies test different parts of that problem.
 
-## What connects these questions?
+| Test | Result | What limits the claim |
+| --- | --- | --- |
+| [47 · Reverse the force](research/47-reversal/) | Earlier motion can carry a preference past a reversal. | The direction of the first push was chosen. |
+| [48 · Remove the bias](research/48-bounce/) | Of 8,192 grids, 2,981 favored matter throughout and 2,936 favored antimatter throughout. The remaining 2,275 were mixed. | The signs are equally likely by symmetry. The simulation samples a finite grid. |
+| [49 · Check the amount](research/49-consistency/) | At the original reheating scale, a generous neutrino mass limit permits at most **33.95%** of the target excess in this model. | The bound depends on a simplified neutrino interpretation, a cosmological mass limit and the assumed decay law. |
 
-```mermaid
-flowchart TD
-    A["Hot, dense early universe"] --> B["Cooling and expansion"]
-    B --> C["Light nuclei and later atoms"]
-    C --> D["Stars and galaxies"]
-    E["Possible earlier contraction"] -.-> F["Quantum bounce"]
-    F -.-> G["Inflation and reheating"]
-    G -.-> A
-    H["Proposed heavy particle decays"] -.-> I["Surviving ordinary matter"]
-    H -.-> J["Surviving dark particles"]
-    I --> C
-    J -.-> K["Dark matter halos"]
-    K --> D
+![The sign counts and a separate conditional upper bound on the baryon yield](research/49-consistency/matter-test.png)
+
+Three adjusted examples reproduce the target by fitting parameters. The data do not single out one of them. [See the comparison with published theory](FINDINGS.md) and [inspect the fitted values](research/49-consistency/refits.csv).
+
+## Explore locally
+
+Download the repository with **Code → Download ZIP**, extract it and open **[labs.html](labs.html)** in a browser. The searchable catalog works offline. On GitHub, HTML links display source code.
+
+For a quick calculation from the project root, run the following with Python 3.10 or newer.
+
+```bash
+python calculate.py
+python tools/check.py
 ```
 
-Solid arrows summarize familiar physical links. Dashed arrows mark proposed mechanisms in this particular history. A bounce could occur without the dark particles described here. A common origin for matter and dark matter could work without a bounce.
+The [reproduction guide](REPRODUCE.md) covers the numerical tests, JavaScript checks and optional C++ experiments.
 
-**How to read the illustrations.** These 18 images are artistic interpretations created for these notes. Gold often represents ordinary matter, cyan antimatter and violet a hypothetical dark sector. The colors, glowing trails, particle shapes and apparent sizes are visual aids. No image is a detector event or telescope observation.
+## Earlier investigations
 
-Start with [the difference between matter and energy](matter.md) or go directly to [the bounce calculation](time.md).
+- **Cosmic dynamics** · [Repeated bounces](cycles.md) · [Scalar reversals](oscillations.md) · [Quantum escape](quantum_cycle.md) · [Reheating](reheat.md)
+- **Shared particle production** · [Late decays](late_decay.md) · [Steps 33–36 illustrated](COSMIC-ORIGINS-33-36.md) · [Full numerical series](research/README.md)
+- **Experimental evidence** · [What would count as confirmation?](evidence.md) · [Pion searches](pion_test.md) · [Other detector tests](other_tests.md)
 
+## Scope and contributions
 
-## Further research
+These studies use different assumptions. The illustrations are conceptual, and the numerical data are model outputs. The project has not identified a dark particle, established a cosmic bounce or derived the observed matter excess from first principles.
 
-[Can this closed universe keep bouncing?](cycles.md) An interval calculation checks a repeating solution and tests why it is unstable.
-
-[What happens when the scalar reverses at each bounce?](oscillations.md) Compare 100 returns with escape into sustained expansion.
-
-[Can a quantum field end the cycles?](quantum_cycle.md) A finite oscillator experiment with a matched control and checks on the energy available for reheating.
-
-[Can the escaping model reheat?](reheat.md) A bound on ordinary damping, a conditional vacuum decay model and a test of radiation dominance in closed space.
-
-[Can one parent produce two matter excesses?](late_decay.md) A late-decay calculation with particle supply, entropy dilution and zero-bias controls.
-
-[Could Super-Kamiokande see the signal?](pion_test.md) Pion energy, interaction rates and the difference between ordinary and dark matter induced decay.
-
-[Could liquid argon test the same particles?](other_tests.md) Compare nuclear recoils, thermal contact, neutron-star capture and collider signals.
+[How to reproduce or challenge a result](CONTRIBUTING.md) · [Early illustrated discussion](DISCUSSION.md)

@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 25 | Field signals and memory</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<small>COSMIC ORIGINS　 /　25</small>
+<h1>Can gravity create a hidden correlation?</h1>
+<p>In a model of inflation, one curvature fluctuation interacts with two gravitational waves. The field amplitudes acquire a joint signal. Whether a memory can pick it up depends on what it measures.</p>
+<section>
+<h2>1 · Try the detector experiment</h2>
+<p>We keep only two possibilities in a teaching model. All three modes are empty, or all three have one excitation each. The signed number x is their relative quantum amplitude. Its size is exaggerated here to make the effect visible.</p>
+<label for="x">Relative amplitude x <output id="value"></output></label>
+<input id="x" type="range" min="-100" max="100" value="30" step="1">
+<div class="row"><button id="flip">Reverse sign</button><button id="zero">Vacuum</button><button id="example">Example</button></div>
+<p><label><input style="width:auto;margin-right:8px" type="checkbox" id="erase">Erase the relative phase</label></p>
+<svg role="img" aria-label="Two detectors compared across signed amplitudes" id="chart" viewBox="0 0 710 305"></svg>
+<div class="row stats" aria-live="polite"><div>Excitation counts<b class="orange" id="num"></b></div><div>Field signs<b id="field"></b></div><div>Rotated basis<b id="basis"></b></div></div>
+<p class="sub">Values show the probability that the prepared memory bit reads zero. The orange and green curves show the first two measurements. The third applies an ideal quantum rotation before counting.</p>
+<p id="insight"></p>
+<details><summary>What is being measured?</summary><p>The orange detector measures how many particles occupy the modes in the chosen free-field basis. The green detector classifies each real field amplitude as positive or negative and feeds those signs to the memory. The third detector mixes empty and occupied levels before reading. Only the first detector is the original occupation rule from Step 24.</p><p>The excitation counter reads zero with certainty for the vacuum in this toy model. That is already true with no interaction. Its high baseline says nothing about detecting a newly formed correlation.</p></details>
+</section>
+<section>
+<h2>2 · Estimate the inflationary signal</h2>
+<p>This separate calculation uses the leading derivative interaction of a curvature mode and two tensor modes. It starts with a Gaussian vacuum. The model uses a periodic box with side 2π times the selected box factor.</p>
+<label for="N">Short to long wave number ratio</label>
+<select id="N"><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option>64</option><option selected>128</option><option>256</option><option>512</option><option>1024</option></select>
+<label for="eps">Slow-roll parameter ε</label>
+<select id="eps"><option>0.0001</option><option>0.0005</option><option selected>0.001</option><option>0.002</option></select>
+<label for="box">Box factor</label><select id="box"><option>1</option><option>2</option><option>4</option></select>
+<label for="angle">Polarization rotation <output id="degrees"></output></label>
+<input type="range" id="angle" min="0" max="90" step="5" value="0">
+<div class="row"><button id="null">45° control</button><button id="reset">Reset</button></div>
+<div class="row stats" aria-live="polite"><div>Three-mode moment<b id="moment"></b></div><div>Sign correlation<b id="sign"></b></div></div>
+<p id="delta"></p>
+<p class="sub">These are leading-order statistics of selected Fourier modes in a chosen coordinate system. The parameters are illustrative. This calculation omits other contributions to a full observable. The amplitude in panel 1 is independent of the controls in panel 2.</p>
+<details><summary>Why does rotating the polarization matter?</summary><p>Gravitational waves stretch space along two axes. In this setup rotating one polarization basis by 45° makes its contraction with the other vanish. At 90° the sign changes. Rotating which component we read does not reverse the gravitational interaction.</p></details>
+<details><summary>Does this explain the beginning?</summary><p>The calculation assumes spacetime, an inflating background and an initial vacuum. A vacuum can have zero cross-correlations between the selected modes while still being highly ordered. We have not derived the origin of that state. A physical detector for the mode signs would need additional interactions, a reference and a place to store the results.</p></details>
+<p class="sub"><a href="https://arxiv.org/abs/astro-ph/0210603">Maldacena on primordial fluctuations</a> · <a href="https://arxiv.org/abs/1305.0824">Coordinate effects in the squeezed limit</a></p>
+</section>
+<script>
+const el=k=>document.getElementById(k),R=(2/Math.PI)**1.5;
+const pct=x=>(100*x).toFixed(3)+'%',sci=x=>x===0?'0':x.toExponential(4);
+function detector(){
+ const x=+el('x').value/100,coh=el('erase').checked?0:1;
+ const number=z=>1/(1+z*z),field=z=>.5+coh*R*z/(4*(1+z*z)),basis=z=>.5+coh*z/(4*(1+z*z));
+ el('value').textContent=x.toFixed(2);el('num').textContent=pct(number(x));el('field').textContent=pct(field(x));el('basis').textContent=pct(basis(x));
+ el('insight').textContent=!coh?'The field and rotation signals have vanished. The excitation numbers are unchanged.':x===0?'All three modes are empty. There is no joint sign signal.':'Reverse the sign. Only the two measurements sensitive to phase change their outputs.';
+ const X=t=>376+290*t,Y=v=>244-216*v;
+ const text=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+v+'</text>';
+ const line=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+ let g='';
+ for(let i=0;i<=4;i++)g+=line('M86 '+Y(i/4)+'H666','#d5e0e4',1)+text(42,Y(i/4)+7,(25*i)+'%')+text(X((i-2)/2),271,(i-2)/2);
+ g+=line('M'+X(x)+' 16V244','#6d7e8d',1.5)+text(376,300,'Relative amplitude x');
+ for(const [fn,c] of [[number,'#ac4618'],[field,'#00695f']]){
+  const pts=Array.from({length:201},(_,i)=>X(i/100-1).toFixed(2)+','+Y(fn(i/100-1)).toFixed(2));
+  g+=line('M'+pts.join('L'),c,3.5)+'<circle cx="'+X(x)+'" cy="'+Y(fn(x))+'" r="6" fill="'+c+'" stroke="white" stroke-width="2"/>';
+ }
+ el('chart').innerHTML=g;
+}
+function calculate(){
+ const N=+el('N').value,eps=+el('eps').value,L=+el('box').value,a=+el('angle').value;
+ const r=Math.hypot(N,1),overlap=a===45?0:(1+(N/r)**2)*Math.cos(a*Math.PI/90);
+ const v=eps*Math.sqrt(2.1e-9/(2*Math.PI*L**3))*Math.sqrt(N*r)*overlap/(1+N+r);
+ el('degrees').textContent=a+'°';el('moment').textContent=sci(v);el('sign').textContent=sci(v*R);
+ el('delta').textContent='The ideal sign encoder changes the zero probability from 50% by '+(v*R/8*1e9).toFixed(4)+' parts per billion. The excitation counter has no term linear in this interaction.';
+ return v;
+}
+el('x').oninput=el('erase').onchange=detector;
+el('flip').onclick=()=>{el('x').value=-el('x').value;detector()};
+el('zero').onclick=()=>{el('x').value=0;detector()};
+el('example').onclick=()=>{el('x').value=30;el('erase').checked=false;detector()};
+for(const k of ['N','eps','box'])el(k).onchange=calculate;
+el('angle').oninput=calculate;
+el('null').onclick=()=>{el('angle').value=45;calculate()};
+el('reset').onclick=()=>{el('angle').value=0;el('N').value=128;el('eps').value=.001;el('box').value=1;calculate()};
+calculate();detector();
+</script></html>

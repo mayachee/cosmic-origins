@@ -1,0 +1,1 @@
+PASS simulated document, all controls tested via formulas or presets, 1806 bound pairs, 486 roots, 99 bounce shapes.

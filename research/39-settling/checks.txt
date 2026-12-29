@@ -1,0 +1,14 @@
+Free diffusion check, max abs error except 10 endpoints 5.3717030344999084e-05
+L, grid changes in exit probability and 50/90% times 4 1.0867844099593515e-05 0.0005785609022375127 0.0003031670602169356
+L, grid changes in exit probability and 50/90% times 8 1.8372798358701203e-05 0.0004026464228203963 0.00040081660372948136
+L, grid changes in exit probability and 50/90% times 16 2.093509725831222e-05 0.00039464726775939596 0.0005556671759947562
+Linear comparison at exit 0.3005512892793434
+N, Monte Carlo, PDE, simulated standard error 2.2921563941472556 0.25608 0.2564262452021933 0.00432301522921213
+N, Monte Carlo, PDE, simulated standard error 10.0 0.50368 0.5098631737767387 0.0038634348903534023
+N, Monte Carlo, PDE, simulated standard error 25.0 0.74588 0.7421613370615008 0.0029788018584659174
+N, Monte Carlo, PDE, simulated standard error 40.0 0.89236 0.8915977688202613 0.0020183836622406554
+End fractions, matter and antimatter 0.50046 0.49954
+Refined envelope bracket (not lower bound on actual agreement) 2.6134758307136704e-07 2.6151984748343056e-07 2.616922581335967e-07
+PASS. No rare global events are inferred by Monte Carlo.
+Persistence goal, necessary alpha, squared mass / H^2 at minimum 0.5 0.15119963326232366 0.907197799573942
+Persistence goal, necessary alpha, squared mass / H^2 at minimum 0.9 0.8093331306612107 4.855998783967264

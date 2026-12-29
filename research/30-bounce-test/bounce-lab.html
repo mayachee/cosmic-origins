@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 30 | Testing a gravitational bounce</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 30 &nbsp; · &nbsp; MODEL EXPERIMENT</small>
+<h1>What can survive a bounce?</h1>
+<p>A bounce is a smallest cosmic radius between contraction and expansion. We can test a proposed bounce without knowing every detail of the earlier universe.</p>
+<section>
+<h2>1 &nbsp; A bounce with constant photon entropy</h2>
+<p>Consider a closed universe filled with radiation and positive vacuum energy. The solid line tracks the radius. The dashed line tracks the entropy of photons in a region that expands with space.</p>
+<svg viewBox="0 0 670 264" role="img" aria-label="Symmetric bounce with constant photon entropy">
+<path d="M96 34H632 M96 120H632 M96 206H632" stroke="#dfebef" fill="none"/>
+<path d="M364 24V222" stroke="#91a4b5" stroke-dasharray="3 5"/>
+<g text-anchor="end"><text x="89" y="42">250%</text><text x="89" y="128">175%</text><text x="89" y="214">100%</text></g>
+<g text-anchor="middle"><text x="178" y="250">Earlier</text><text x="364" y="250">Bounce</text><text x="552" y="250">Later</text></g>
+<path id="radius" stroke="#00766c" stroke-width="5" fill="none"/>
+<path d="M96 206H632" stroke="#b54b19" stroke-width="4" stroke-dasharray="9 7"/>
+</svg>
+<label for="q">Bounce parameter q</label><output id="qval"></output>
+<input id="q" type="range" min="1" max="99" value="60" step="1">
+<p class="sub">All curves are scaled to 100% at the minimum. Changing q changes the strength of the bounce. The photon entropy stays constant because the radiation expands adiabatically. This example has no dust.</p>
+</section>
+<section>
+<h2>2 &nbsp; Test a hypothetical early universe</h2>
+<p>Now include pressureless matter and thermal photons. Keep track of the same region of space as it expands. Select a possible radius at the bounce.</p>
+<div class="row"><button id="default">1/10,000</button><button id="early">1/million</button><button id="flat">Flat space</button></div>
+<p><label for="size">Radius relative to today</label><output id="xval"></output></p>
+<input id="size" type="range" min="0" max="12" step=".1" value="4">
+<label for="curv">Curvature magnitude K = −Ωₖ</label>
+<select id="curv"><option value="0">0 · flat control</option><option>0.0001</option><option>0.0005</option><option selected>0.001</option><option>0.002</option><option>0.005</option><option>0.01</option></select>
+<p id="verdict"></p>
+<div class="stats row" aria-live="polite"><div>Comoving matter limit<b id="matter"></b></div><div>Photon entropy limit<b id="entropy"></b></div></div>
+<p class="sub">Each percentage is an upper bound relative to today. They cannot both be reached. An upper limit above 100% leaves the current amount possible in that test alone.</p>
+<details><summary>What determines the limits?</summary>
+<p>To turn contraction into expansion, the expansion rate H must cross zero with a positive slope. We assume Einstein gravity, a homogeneous and isotropic universe and nonnegative ρ + p for everything besides dust and thermal photons. Here x is the radius relative to today, Ωₘ = 0.315 and Ω<sub>γ</sub> = 0.0000545 denotes the photon density parameter.</p>
+<p><b>Matter fraction &lt; 2Kx / (3Ωₘ)</b></p>
+<p><b>Photon entropy fraction &lt; [Kx² / (2Ω<sub>γ</sub>)]<sup>3/4</sup></b></p>
+<p>These tests do not limit gravitational entropy. The selected curvature is an assumption. The numerical inputs are illustrative and are not a fit to a bounce cosmology.</p></details>
+</section>
+<section>
+<h2>3 &nbsp; Could the matter appear later?</h2>
+<p>Try a separate model that converts vacuum energy into matter and radiation. It computes its own bounce radius from the curvature above and a transition scale r. The radius slider in section 2 does not set this solution.</p>
+<label for="transition">Transition radius relative to today</label><output id="rval"></output>
+<input id="transition" type="range" min="4" max="12" step=".1" value="6">
+<div class="stats row"><div>Computed radius at bounce<b id="xb"></b></div><div>Expansion to transition<b id="efolds"></b></div></div>
+<p id="result"></p>
+<p class="sub">The model prescribes when energy changes form. It supplies no microscopic particle production mechanism. The simplest fluid interpretation has a negative squared sound speed near the bounce, so small disturbances can grow. A canonical scalar can reproduce the same radius history, but that alone supplies no photon bath.</p>
+</section></main>
+<script>
+const el=id=>document.getElementById(id),M=.315,R=.000092,G=.0000545;
+function limits(x,k){return [2*k*x/(3*M),(k*x*x/(2*G))**.75]}
+function radius(t,q){return Math.sqrt((1+q*Math.cosh(2*t))/(1+q))}
+function solve(k,r){
+ if(!k)return null;
+ const v=1+k-M*(1+r**3)-R*(1+r**4);
+ let lo=0,hi=r;
+ for(let i=0;i<146;i++){
+  const x=(hi+lo)/2,F=v+M*(1+r**3)**2/(r**3+x**3)+R*(1+r**4)**2/(r**4+x**4);
+  if(x*x*F>k)hi=x;else lo=x;
+ }
+ return (hi+lo)/2
+}
+const fmt=v=>v<.0001?v.toExponential(3):(+v.toPrecision(4)).toString();
+function render(){
+ const x=10**(-el('size').value),q=+el('q').value/100,k=+el('curv').value,r=10**(-el('transition').value);
+ const put=(id,v)=>el(id).textContent=v;
+ el('radius').setAttribute('d',Array.from({length:241},(_,i)=>(i?'L':'M')+(96+i*536/240).toFixed(2)+' '+(206-172*(radius((i-120)/80,q)-1)/1.5).toFixed(2)).join(''));
+ put('qval',q.toFixed(2));put('xval',fmt(x));put('rval',fmt(r));
+ const [a,b]=limits(x,k);
+ put('matter',k?'< '+fmt(100*a)+'%':'—');put('entropy',k?'< '+fmt(100*b)+'%':'—');
+ put('verdict',!k?'At zero curvature the assumed matter cannot produce a bounce.':a<1&&b<1?'Both present amounts exceed their individual limits at the proposed bounce.':'Conserving today’s full matter content back to this radius already rules out the bounce.');
+ const xb=solve(k,r);
+ put('xb',k?fmt(xb):'No bounce');put('efolds',k?Math.log(r/xb).toFixed(2)+' e-folds':'—');
+ put('result',k?'The background turns around. The model puts '+fmt(100*(xb**4*(1+r**4)/(xb**4+r**4))**1.5)+'% of today’s photon entropy at that point.':'Choose positive K to test the closed model.');
+}
+el('default').onclick=()=>{el('size').value=4;el('curv').value='0.001';render()};
+el('early').onclick=()=>{el('size').value=6;el('curv').value='0.001';render()};
+el('flat').onclick=()=>{el('curv').value='0';render()};
+for(const k of ['size','curv','transition','q'])el(k).oninput=render;
+render();
+</script></html>

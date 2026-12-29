@@ -1,0 +1,8 @@
+maximum absolute B bound overrun: 0.0
+96 independently integrated histories. Count disagreements: 0
+Maximum constraint error and maximum absolute radius difference: 1.0815348616688425e-09 0.004218111059865137
+Illustrative history selected for three releases, zero-based row 0
+At u=14: [1.         1.         1.         1.         2.5920083  1.
+ 1.         2.50398473 2.53371311]
+At u=100: (np.float64(3.0), array([ 1.        ,  1.        ,  1.        ,  1.        , 16.62649909,
+        1.        ,  1.        , 16.55070248, 16.57625282]), np.float64(4.491340632739593e-11))

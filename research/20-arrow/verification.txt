@@ -1,0 +1,5 @@
+readout basis and mixed pointer max discrepancy 1.4654943925052066e-13
+write refinement 1.3422150335618e-07
+outward refinement 1.4146164295514296e-07
+history matrix matched mixed True 9.992007221626409e-16
+history matrix matched mixed False 1.3660947373317356e-17

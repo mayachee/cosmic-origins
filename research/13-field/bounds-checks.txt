@@ -1,0 +1,6 @@
+r optimum 0.23690878850110766 lower bound -0.04482687400783425
+r 0.2 mean -0.043758500776450465 Gaussian variance 0.0016772998204620804
+{'phi_over_pi': 0.5, 'eta': 0.0001, 'r': 0.2, 'mu': 1, 'outcome': '3 growing', 'time_end': np.float64(550.0), 'max_constraint_error': np.float64(9.880983357493018e-14), 'max_integral_error': np.float64(1.3041832790779628e-16), 'terminal_distance': np.float64(2.8843594179761567e-13), 'initial_R4': np.float64(9.625049580438366), 'initial_nec': np.float64(2.7388553615890948e-08), 'initial_rho': np.float64(3.873843347122689e-08)}
+r 0.23690878850110766 mean -0.04482687400783424 Gaussian variance 0.0
+{'phi_over_pi': 0.5, 'eta': 0.0001, 'r': np.float64(0.23690878850110766), 'mu': 1, 'outcome': '3 growing', 'time_end': np.float64(550.0), 'max_constraint_error': np.float64(9.936494176816973e-14), 'max_integral_error': np.float64(2.432562716500002e-16), 'terminal_distance': np.float64(1.869619000662296e-13), 'initial_R4': np.float64(9.625041201102354), 'initial_nec': np.float64(3.8636559767511766e-08), 'initial_rho': np.float64(5.464763934238692e-08)}
+max difference for 30 analytic continuation checks 6.035330796902856e-13

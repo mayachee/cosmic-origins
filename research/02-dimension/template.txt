@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins | How many dimensions?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1829;color:#f5f9ff;font:16px/1.5 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:32px 20px}
+header{font-size:12px;letter-spacing:2px;font-weight:700;color:#7de5cd}h1{font-size:clamp(28px,4.8vw,42px);line-height:1.13;margin:12px 0}h2{font-size:21px;margin:8px 0}p{color:#c1d0e4;margin:12px 0}
+section{padding:18px;background:#152d46;border-radius:14px;margin:18px 0}input{width:100%;margin:17px 0;accent-color:#80e8d2}button,select{background:#243f5c;border:1px solid #6281a2;color:#fff;padding:7px 10px;border-radius:7px;font:inherit;cursor:pointer}button{font-size:14px;margin-right:6px}button:hover{background:#385978}
+strong,output{color:#ffcf8a}output{font-weight:700}small{color:#bbcee1;font-size:14px}a{color:#94e4dc}.row{display:grid;grid-template-columns:125px 1fr 73px;gap:9px;align-items:center;margin:12px 0}.line{height:17px;border-radius:3px;background:#324d66;overflow:hidden}.line i{height:100%;display:block}.num{text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}
+#bars{margin:20px 0}summary{cursor:pointer;color:#8ce4d1}details{margin:18px 0}.scale{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:18px}
+@media(max-width:540px){.row{font-size:14px;grid-template-columns:100px 1fr 54px;gap:6px}main{padding:24px 12px}section{padding:14px}.scale{gap:6px}}
+</style></head><body><main>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; SPATIAL DIMENSION</header>
+<h1>How far can you go in a few steps?</h1>
+<p>Every point has six neighbors. Each link holds one entangled pair. All four networks have the same lowest energy in this model. Choose a step limit to see how their shapes differ.</p>
+<section>
+<div class="scale"><label for="n">Points per network</label><select id="n"><option value="4096">4,096</option><option value="46656">46,656</option><option value="262144" selected>262,144</option></select></div>
+<label for="r">Maximum steps &nbsp; <output id="steps"></output></label>
+<input type="range" id="r" min="0" max="24" step="1" value="2">
+<button id="short">2 steps</button><button id="long">12 steps</button><button id="far">24 steps</button>
+<div id="bars" aria-live="polite"></div><small>Distinct points within reach, including the starting point. The longest bar sets the scale for this reading.</small>
+<p id="message"></p>
+</section>
+<h2>What would count as three dimensions?</h2>
+<p>In a large, regular space, doubling the distance eventually reaches roughly twice as many points on a line, four times as many on a sheet and eight times as many in a three-dimensional grid. Small distances and finite sizes distort these ratios.</p>
+<details><summary>How are the networks built?</summary>
+<p><b>Line.</b> Take steps of length 1, 3 or 5 in either direction along a periodic line.</p>
+<p><b>Sheet.</b> Move horizontally, vertically or by a combined step of one across and two up. Every move has a reverse.</p>
+<p><b>Cubic grid.</b> Move one unit forward or back along any of three axes.</p>
+<p><b>Two-row strip.</b> Each top point connects to bottom points offset by 0, 1, 4, 10, 12 and 17 columns. This avoids repeat destinations after two steps. The strip has only two rows, so growth over many steps is still linear.</p>
+<p>All examples wrap around at the boundaries. The layouts are deliberately chosen competitors. The energy rule assigns them a score without using their coordinates.</p></details>
+<details><summary>Where does entanglement enter?</summary>
+<p>Each endpoint of each link has its own qubit. An entangled Bell pair earns 11 energy units for the link. Every pair of links sharing a point costs one unit. The energy assigned to a point of degree k after sharing link rewards is (k − 6)² / 2 − 18. The minimum occurs at six. No term distinguishes how those six neighbors connect farther away.</p>
+<p>Rewarding two-step reach alone among six-neighbor networks favors the two-row strip over the cubic grid. Counting only nearby points misses the large-scale dimension.</p></details>
+<small>Exact graph distances from a breadth-first search. These are model calculations. Background reading &nbsp; <a href="https://arxiv.org/abs/0801.0861">Quantum graphity</a> · <a href="https://arxiv.org/abs/math-ph/0507017">Scaling dimension</a></small>
+</main><script>
+const data=DATAHERE;
+const $=id=>document.getElementById(id);
+function render(){
+const r=+$('r').value,counts=data[$('n').value].map(series=>series[r]),max=Math.max(...counts);
+const names=['Line','Sheet','Cubic grid','Two-row strip'],colors=['#9cbff1','#c9affd','#78e5cc','#ffc07e'];
+$('steps').textContent=r;
+$('bars').innerHTML=counts.map((x,i)=>'<div class="row"><span>'+names[i]+'</span><div class="line"><i style="background:'+colors[i]+';width:'+100*x/max+'%"></i></div><span class="num">'+x.toLocaleString('en-US')+'</span></div>').join('');
+$('message').textContent=r===0?'At the starting point every count is one.':r===1?'Each network reaches seven points in one step, including the starting point.':r===2?'The strip reaches all 37 points possible in two steps at degree six.':counts[2]===+$('n').value?'The cubic grid has reached every point. Its finite size limits further growth.':counts[2]>counts[3]?'The cubic grid now reaches more points than the strip.':'The strip still reaches at least as many points as the cubic grid.';
+}
+$('r').oninput=render;$('n').onchange=render;
+for(let [name,r] of [['short',2],['long',12],['far',24]])$(name).onclick=()=>{$('r').value=r;render()};
+render();
+</script></body></html>

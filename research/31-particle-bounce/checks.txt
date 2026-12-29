@@ -1,0 +1,12 @@
+PASS. Friedmann, positive scalar kinetic term for 0<s<1, continuity.
+45 runs. Largest charge mismatch 1.1082246231808313e-11 largest canonical norm residual 7.193917017644935e-09
+PASS. Swapping phase sign exchanges particles and antiparticles. Static phase gives zero net charge.
+Weber limits [3.48734245e-06 1.50750374e-07] at cutoff 20 [3.48733845e-06 1.50750423e-07] relative discrepancy [-1.14568403e-06  3.24237803e-07]
+Weak static limit, omega -4 numerical / analytic 1.0000003351105229
+Weak static limit, omega 4 numerical / analytic 1.0000003351105229
+N, endpoint, Q, entropy, mid-bounce ratio, sample max 10 8 0.6138094286874994 1.8594694869508905 1.6282908060351503e-08 3.345673948150483e-08
+N, endpoint, Q, entropy, mid-bounce ratio, sample max 16 10 0.6138094217569079 1.8594694731716341 1.6331019322143394e-08 3.346987878878642e-08
+N, endpoint, Q, entropy, mid-bounce ratio, sample max 20 12 0.6138094187697661 1.8594694684584874 1.6342224863717816e-08 3.346291246160757e-08
+N, endpoint, Q, entropy, mid-bounce ratio, sample max 24 16 0.6138094195304166 1.859469471085101 1.634835382602957e-08 3.346476824047119e-08
+Probability check, max discrepancy of charge from moments and counting 1.2348344569090841e-11
+PASS. Full integration checks.

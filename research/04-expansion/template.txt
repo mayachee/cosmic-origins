@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins | Nine directions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f8fc;background:#091829;font:16px/1.5 system-ui,sans-serif}main{max-width:810px;margin:auto;padding:30px 19px}
+header{font-size:12px;font-weight:bold;letter-spacing:2px;color:#7ee3cb}h1{line-height:1.1;font-size:clamp(28px,5vw,43px);letter-spacing:-1px;margin:16px 0}h2{font-size:22px;line-height:1.25}p{color:#c9d8e9}section{border-radius:12px;background:#152e46;padding:18px;margin:18px 0}
+select{background:#203c57;color:white;border:1px solid #67849e;border-radius:8px;width:100%;padding:10px;font:inherit;margin:10px 0}input{width:100%;margin:14px 0;accent-color:#7ce4cb}small{font-size:14px;color:#c0cfe1}output,strong{color:#ffca8c;font-weight:bold}#summary{padding:9px 0 14px}.row{display:grid;grid-template-columns:23px 1fr 65px;align-items:center;gap:8px;margin:4px 0;font-size:14px}.num{text-align:right}.bar{height:14px;background:#314b65;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}a,summary{color:#85e6d5;cursor:pointer}details{margin:14px 0}label{display:block}#story{margin-bottom:15px}footer{font-size:14px;color:#b7cadc;border-top:1px solid #375671;padding:15px 0}
+</style></head><body><main>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; EXPANSION AND WINDING</header>
+<h1>How many directions grow?</h1>
+<p>Imagine nine tiny circular directions. Each has two strings wound in opposite senses. Their tension balances the outward pressure of momentum. When a pair disappears, that direction can expand. The changing gravitational fields affect how likely the next pair is to disappear.</p>
+<h2>1. Compare 12,000 histories per setting</h2>
+<section><label for="choice">Choose a simulated setting</label><select id="choice"></select>
+<div id="summary" aria-live="polite"></div>
+<small>Number of directions freed from winding and share of runs</small>
+<div id="bars"></div><p id="threshold"></p><small>Bars use a 0–100% scale. The two extra-energy settings use the same interaction strength. All times use a model clock u measuring the decrease in the shifted dilaton.</small></section>
+<h2>2. Follow a single example</h2>
+<p>This fixed example was selected because three pairs disappear. It uses strength 0.6 with no extra initial energy. Moving the slider shows growth after each release. The menu above changes only the first panel.</p>
+<section><label for="time">Model clock u &nbsp; <output id="t"></output></label>
+<input type="range" id="time" min="0" max="100" value="14" step=".1">
+<div id="story"></div><small>Radius of each direction relative to its initial size</small><div id="radii"></div>
+<small>The scale reaches 17 times the initial radius. A blue bar marks a direction that remains wound.</small></section>
+<h2>3. Why does the model stop releasing directions?</h2>
+<p>The interaction rate falls as the shifted dilaton decreases. The total opportunity for a given winding pair to disappear is finite, even over unlimited time while others remain wound. Some directions can therefore stay small indefinitely.</p>
+<details><summary>What does the 31.9% ceiling mean?</summary><p>The equations limit the rate at which new pairs can disappear. Comparing that rate with two simpler random processes gives an upper bound on the probability of exactly three releases. The bound holds for every constant interaction strength in this model. The underlying assumptions include one pair initially per direction, no production of new windings and the specified pressure law.</p></details>
+<details><summary>Why did the previous experiment give 93.7%?</summary><p>That experiment tested one dimension at a time and stopped at the first failure after a chosen number of attempts. This one allows all nine directions to react simultaneously. It replaces the earlier geometric encounter rule with a simplified gas rate. The two probabilities answer different questions. Neither estimates the likelihood of our universe.</p></details>
+<footer>Calculations based on an illustrative modification of <a href="https://arxiv.org/abs/hep-th/0409121">string gas dynamics</a>. See also <a href="https://arxiv.org/abs/0908.0955">dilute winding strings</a> and <a href="https://arxiv.org/abs/1212.2115">successive thermal fluctuations</a>.</footer>
+</main><script>
+const [runs,historyData]=DATAHERE;
+const $=id=>document.getElementById(id);
+const pct=x=>(100*x).toFixed(1)+'%';
+const bar=(name,fraction,value,color)=>'<div class="row"><span>'+name+'</span><div class="bar"><i style="width:'+100*fraction+'%;background:'+color+'"></i></div><span class="num">'+value+'</span></div>';
+$('choice').innerHTML=runs.map((r,i)=>'<option value="'+i+'">Strength '+r.a+(i<10?'':i===10?' · pressureless products':i===11?' · smaller time step':i===12?' · longer run':' · extra energy '+r.extra)+'</option>').join('');
+$('choice').value='5';
+function draw(){
+let r=runs[+$('choice').value];
+$('summary').innerHTML='At u = '+r.end_u+', the most common count was <strong>'+r.mode+'</strong>. Exactly three directions lost their windings in <strong>'+pct(r.P3)+'</strong> of runs.';
+$('bars').innerHTML=Array.from({length:10},(_,i)=>bar(i,+r['P'+i],pct(r['P'+i]),i===3?'#ffc684':'#7ddfce')).join('');
+$('threshold').textContent='In '+pct(r.exactly_three_over_2)+' of runs, exactly three radii had more than doubled by this time.';
+}
+function track(){
+let u=+$('time').value,row=historyData.findLast(x=>x[0]<=u);
+$('t').textContent=u.toFixed(1);
+$('story').textContent='Pairs removed so far  ·  '+row[1]+' of 9';
+$('radii').innerHTML=row.slice(2,11).map((x,i)=>bar(i+1,x/17,x.toFixed(2)+'×',x>1?'#ffc684':'#83a7c6')).join('');
+}
+$('choice').onchange=draw;$('time').oninput=track;draw();track();
+</script></body></html>

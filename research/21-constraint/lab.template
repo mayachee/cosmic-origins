@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 21 | How blank must a memory be?</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<small>COSMIC ORIGINS　 /　21</small>
+<h1>How blank must a memory be?</h1>
+<p>Try storing a single answer in nine bits. To store 0, leave the bits alone. To store 1, flip them. If five or more bits read one, guess 1. Start with the example below and see what happens when all starting states are equally likely.</p>
+<section>
+<h2>Choose the starting conditions</h2>
+<div class="row"><button id="reset">Example</button><button id="uniform">All states</button><button id="strict">Tight limit</button><button id="equal">Free bits</button></div>
+<p><label for="gap">Cost per one, d</label></p>
+<select id="gap"><option value="0">0 · neither value costs more</option><option value="1">1 unit</option><option value="2">2 units</option><option value="4">4 units</option><option value="8" selected>8 units</option><option value="12">12 units</option></select>
+<label for="limit">Initial energy limit, J <output id="j"></output></label>
+<input type="range" id="limit" min="0" max="168" value="76" step="1">
+<p class="sub">The initial limit covers the nine bits and 96 other two-state systems. A balancing energy level can change during writing. The limit applies only to the starting state.</p>
+<label for="pulse">Write rotation <output id="angle"></output></label>
+<input type="range" id="pulse" min="-100" max="100" value="100" step="1">
+<p class="sub">At zero there is no writing. At either end the writer flips every bit for input 1. The sign reverses the rotation.</p>
+<div class="row stats" aria-live="polite"><div>All zero at start<b id="blank"></b></div><div>Correct vote<b id="score"></b></div><div>Entropy deficit<b id="cost"></b></div></div>
+<div class="row"><b>● Input 0</b><b class="orange">● Input 1</b></div>
+<svg id="graph" viewBox="0 0 710 307" role="img" aria-label="Distribution of ones given each input. Zero through four count as a vote for zero. Five through nine count as a vote for one."></svg>
+<p id="story"></p><p class="sub">The bars give conditional probabilities, each color totaling 100%. The vertical scale adjusts to the taller bars. Both inputs have equal prior probability.</p>
+</section>
+<section>
+<h2>What does the limit assume?</h2>
+<p>Imagine a ledger with two sides. Each one in the memory adds d units. Each excited background system adds one unit. A negative energy level balances the total. Initially, every allowed configuration with total cost at most J gets the same weight.</p>
+<p>The entropy deficit tells you how much this selection narrows the possibilities. Each bit of deficit halves the number of initially allowed states. At the example settings about 28.5% remain.</p>
+<p><b>Compare the controls.</b> With all states allowed, writing leaves the output random. With free bits, even a tight limit on the other systems leaves the memory random. Move the rotation to the opposite end to see why this experiment cannot choose a direction of time.</p>
+<details><summary>Why the majority works</summary>
+<p>If a starting string contains three ones, it contains six zeros. Leaving it alone gives a vote for 0. Flipping it gives six ones, a vote for 1. Any string with a majority of zeros works at full rotation. All nine bits need not agree.</p>
+</details>
+<details><summary>How much initial order is necessary?</summary>
+<p>For d = 8, allowing arbitrary weights on the balancing levels, the lowest entropy deficits for a 99% target are 1.63 bits for a correct full-rotation vote and 17.52 bits for all nine bits initially zero. The sliders explore simple limits, a smaller family of initial states than this optimization allows.</p>
+</details>
+<details><summary>Scope of this result</summary>
+<p>This is a finite model with an assumed energy spectrum and a chosen writer. It illustrates how special starting conditions affect one record. It does not predict the entropy of the early universe or derive a physical law selecting the starting conditions.</p>
+</details>
+<p class="sub">Background · <a href="https://plato.stanford.edu/entries/time-thermo/">Time and thermodynamic asymmetry</a> · <a href="https://arxiv.org/abs/quant-ph/0511225">Global constraints and typicality</a></p>
+</section>
+<script>
+const data=@DATA@;
+const el=k=>document.getElementById(k);
+const binom=(n,k)=>{let b=1;for(let i=1;i<=k;i++)b=b*(n-i+1)/i;return b};
+function rotate(a,t){
+ const p=Math.sin(t*Math.PI/200)**2,y=Array(10).fill(0);
+ for(let k=0;k<=9;k++)for(let i=0;i<=k;i++)for(let j=0;j<=9-k;j++){
+ y[k-i+j]+=a[k]*binom(k,i)*binom(9-k,j)*p**(i+j)*(1-p)**(9-i-j)}
+ return y;
+}
+const pct=x=>(100*x).toFixed(2)+'%';
+const sum=a=>a.reduce((s,v)=>s+v,0);
+function draw(){
+ let d=+el('gap').value,lim=data[d].length-1,J=Math.min(+el('limit').value,lim),t=+el('pulse').value;
+ el('limit').max=lim;el('limit').value=J;el('j').textContent=J+' / '+lim;
+ el('angle').textContent=(t>0?'+':'')+(t*.9).toFixed(1)+'°';
+ const [a,b]=[data[d][J].slice(0,10),rotate(data[d][J],t)];
+ const score=.5*(sum(a.slice(0,5))+sum(b.slice(5)));
+ el('blank').textContent=pct(a[0]);el('cost').textContent=data[d][J][10].toFixed(2)+' bits';el('score').textContent=pct(score);
+ el('story').textContent=(J===lim||d===0)?'The two distributions coincide. The vote gives no clue about the input.':t===0?'The writer is off. Both inputs leave the bits unchanged.':'A majority of zeros occurs in '+pct(sum(a.slice(0,5)))+' of starting states. After the rotation for input 1, a majority of ones occurs in '+pct(sum(b.slice(5)))+'.';
+ const upper=Math.ceil(Math.max(...a,...b)*10-1e-9)/10;
+ const X=k=>106+k*60,Y=y=>244-y*213/upper;
+ const line=(x,y,v,w)=>'<path d="M'+x+' '+y+'L'+v+' '+w+'" stroke="#b8ccd6"/>';
+ const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+s+'</text>';
+ let g='';
+ for(let i=0;i<=4;i++){let u=i*upper/4;g+=line(76,Y(u),676,Y(u))+txt(36,Y(u)+6,Math.round(u*1000)/10+'%')}
+ g+=line(X(4.5),19,X(4.5),244);
+ for(let i=0;i<10;i++){g+=txt(X(i),270,i);
+ for(const [p,c,x] of [[a,'#00695f',-23],[b,'#ac4618',1]])g+='<rect fill="'+c+'" x="'+(X(i)+x)+'" y="'+Y(p[i])+'" width="22" height="'+(244-Y(p[i]))+'"/>';}
+ el('graph').innerHTML=g+txt(376,302,'Number of ones after writing');
+}
+function preset(d,j){el('gap').value=d;el('limit').max=data[d].length-1;el('limit').value=j;el('pulse').value=100;draw()}
+el('reset').onclick=()=>preset(8,76);
+el('uniform').onclick=()=>{let d=+el('gap').value;preset(d,data[d].length-1)};
+el('strict').onclick=()=>preset(8,32);el('equal').onclick=()=>preset(0,32);
+el('limit').oninput=el('pulse').oninput=el('gap').onchange=draw;
+draw();
+</script></html>

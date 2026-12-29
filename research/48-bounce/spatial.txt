@@ -1,0 +1,23 @@
+base N, sd, theory pair, sample pair, coarse agreement, hom. share 8192 0.14484220334095582 0.8638882778758683 0.8599853515625 0.7369384765625 0.4092198256379358
+none shift, all positive, all negative, mixed 0.0 2981 2936 2275
+pre shift, all positive, all negative, mixed 31.027259881762063 8192 0 0
+post shift, all positive, all negative, mixed 8.225447691855422 8192 0 0
+reverse shift, all positive, all negative, mixed -31.027259881762063 0 8192 0
+pre_5pct shift, all positive, all negative, mixed 1.5513629940882225 7348 203 641
+post_5pct shift, all positive, all negative, mixed 0.4112723845927425 4339 1752 2101
+opposite shift, all positive, all negative, mixed 22.80181218989793 8192 0 0
+no_contraction N, sd, theory pair, sample pair, coarse agreement, hom. share 4096 0.12140910639610257 0.8396320768503155 0.837890625 0.690185546875 0.15409934692862495
+none shift, all positive, all negative, mixed 0.0 1377 1398 1321
+pre shift, all positive, all negative, mixed 0.0 1377 1398 1321
+longer N, sd, theory pair, sample pair, coarse agreement, hom. share 4096 0.20030089599772863 0.8982001447499564 0.88720703125 0.7939453125 0.6695375831281601
+none shift, all positive, all negative, mixed 0.0 1619 1598 879
+pre shift, all positive, all negative, mixed 76.42553175002442 4096 0 0
+alternative N, sd, theory pair, sample pair, coarse agreement, hom. share 4096 0.14722004474133932 0.8682701307263965 0.8720703125 0.746826171875 0.456966949349463
+none shift, all positive, all negative, mixed 0.0 1504 1506 1086
+pre shift, all positive, all negative, mixed 30.526119543047066 4096 0 0
+mass2 N, sd, theory pair, sample pair, coarse agreement, hom. share 4096 0.1052900093026333 0.8166812133777773 0.827392578125 0.663818359375 0.017066846708685256
+none shift, all positive, all negative, mixed 0.0 1295 1345 1456
+pre shift, all positive, all negative, mixed 1.5593578230403629 3533 67 496
+mass3 N, sd, theory pair, sample pair, coarse agreement, hom. share 4096 0.09916708777583634 0.8061481477490048 0.802490234375 0.64453125 0.018305479856995318
+none shift, all positive, all negative, mixed 0.0 1241 1323 1532
+pre shift, all positive, all negative, mixed -4.086283682401622 0 4096 0

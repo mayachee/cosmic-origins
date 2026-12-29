@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins | A clock inside a stationary state</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1829;color:#f5f9ff;font:16px/1.5 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:30px 22px}header{font-size:12px;letter-spacing:2px;font-weight:bold;color:#7ce3cc}
+h1{line-height:1.1;font-size:clamp(29px,4.9vw,43px);letter-spacing:-1px;margin:14px 0}h2{line-height:1.2;font-size:23px;margin:16px 0 10px}p{color:#c1d0e4;margin:12px 0}
+section{background:#152d46;border-radius:14px;margin:20px 0;padding:18px}article{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:8px 0;align-items:center}
+svg{display:block;width:100%;max-width:330px;margin:auto}small{display:block;color:#b9cade;font-size:14px}b,output{color:#85e6d0}strong{color:#ffca84}output{font-size:25px;font-weight:700}input{width:100%;margin:16px 0;accent-color:#81e4c9}button{font:inherit;cursor:pointer;background:#243f5c;border:1px solid #6683a1;color:#fff;border-radius:8px;padding:7px 11px;font-size:14px;margin:5px 1px}button:hover{background:#355571}
+a{color:#84ded1}footer{font-size:14px;color:#b0c2d6;border-top:1px solid #42556d;margin:25px 0;padding:14px 0}summary{color:#ffcf8f;cursor:pointer}details{margin:12px 0}.line{height:12px;border-radius:5px;background:#36536e;margin:11px 0}.fill{height:100%;background:#77dbc6;border-radius:5px}
+@media(max-width:570px){article{grid-template-columns:1fr;gap:4px}svg{max-width:250px}main{padding:22px 14px}section{padding:14px}}
+</style></head><body><main>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; RELATIONAL TIME</header>
+<h1>What moves when the whole state is still?</h1>
+<p>Six points have names but no coordinates. Require each to touch exactly two others and forbid triangles. Every allowed arrangement is a ring. An internal clock has six readings. Select one to see where the walker is relative to A.</p>
+<section>
+<article>
+<svg id="ring" viewBox="0 0 300 300" role="img" aria-label="Ring of six points showing the walker in orange"></svg>
+<div>
+<label for="tick">Clock reading &nbsp; <output id="t"></output></label>
+<input id="tick" type="range" min="0" max="5" value="2">
+<button id="next">Next reading</button> <button id="order">Change ring</button> <button id="flip">Reverse direction</button>
+<p id="position" aria-live="polite"></p><small id="unknown"></small>
+</div></article>
+<small>Orange marks the walker. Green marks one shortest route to A. The drawing places the points on a circle for readability. Only their links matter. The clock selects a correlation within one fixed state.</small></section>
+<h2>Could an ordinary table of records do this?</h2>
+<p>Yes. Mixing 720 ordinary records gives exactly the same distance pattern. A quantum test must also check whether those records can interfere.</p>
+<section>
+<label for="coh">Weight of the coherent quantum state &nbsp; <b id="weight"></b></label>
+<input id="coh" type="range" min="0" max="100" value="100">
+<small>Probability of passing a joint interference test</small>
+<output id="chance"></output><div class="line"><div id="bar" class="fill"></div></div>
+<small>The distance pattern stays 0, 1, 2, 3, 2, 1 at every setting.</small>
+<details><summary>What does the test measure?</summary>
+<p>Let U shift both the clock and walker forward by one step. The test projects onto states unchanged by U. Its projector is (I + U + U² + U³ + U⁴ + U⁵)/6. The coherent state passes with certainty. A fully dephased mixture passes one time in six. These are calculated probabilities for an ideal measurement.</p></details></section>
+<h2>Does this give us one connected space?</h2>
+<p>Only for small sizes. At eight points two separate squares obey both rules. Try larger sizes. Each allowed labeled graph gets equal weight in this counting exercise.</p>
+<section><label for="size">Number of points &nbsp; <b id="n"></b></label>
+<input id="size" type="range" min="6" max="200" value="8">
+<small>Share forming a single connected ring</small><output id="fraction"></output>
+<div class="line"><div id="single" class="fill"></div></div><small id="howmany"></small>
+</section>
+<p>We supplied the points, rules, clock order and walking rule. The results show how relational motion and distances can coexist in a stationary quantum state. They leave the origin of those rules, gravity and physical spacetime open.</p>
+<footer>Background reading &nbsp; <a href="https://arxiv.org/abs/1806.00956">Quantum history states</a> · <a href="https://arxiv.org/abs/0801.0861">Quantum graphity</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function permutations(s){if(!s)return [''];return [...s].flatMap((x,i)=>permutations(s.slice(0,i)+s.slice(i+1)).map(r=>x+r))}
+const rings=permutations('BCDEF').filter(s=>s[0]<s[4]).map(s=>'A'+s);
+let ix=0,dir=1;
+function render(){
+ const t=+$('tick').value,j=(6+t*dir)%6,d=Math.min(t,6-t),labels=rings[ix];
+ $('t').textContent=t;
+ const dots=Array.from({length:6},(_,i)=>[150+115*Math.sin(Math.PI*i/3),150-115*Math.cos(Math.PI*i/3)]);
+ let pic='';
+ dots.forEach(([x,y],i)=>{const [a,b]=dots[(i+1)%6],green=(j<=3?i<j:i>=j);
+ pic+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+(green?'#7de3c9':'#59718a')+'" stroke-width="6"/>'});
+ dots.forEach(([x,y],i)=>{pic+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+(j===i?'#ffbd76':'#16344f')+'" stroke="'+(i===0?'#7de3c9':'#92a7bd')+'" stroke-width="2"/><text fill="'+(j===i?'#0a1729':'white')+'" x="'+x+'" y="'+(y+7)+'" font-size="20" font-weight="650" text-anchor="middle">'+labels[i]+'</text>'});
+ $('ring').innerHTML=pic;
+ $('position').innerHTML='At <strong>'+labels[j]+'</strong>, <b>'+d+' link'+(d===1?'':'s')+'</b> from A.';
+ $('unknown').textContent='Ring '+(ix+1)+' of 60. '+(t?'Across all rings and both directions, each label B–F has a 20% chance. Distance is certain.':'The walker starts at A in every arrangement.');
+}
+function test(){let p=+$('coh').value/100,r=100*(p+(1-p)/6);$('weight').textContent=Math.round(100*p)+'%';$('chance').textContent=r.toFixed(1)+'%';$('bar').style.width=r+'%'}
+const a=[1,0,0,0];
+for(let n=4;n<=200;n++){let s=0;for(let k=4;k<=n;k++)s+=a[n-k];a[n]=s/(2*n)}
+function size(){let n=+$('size').value,p=100/(2*n*a[n]);$('n').textContent=n;$('fraction').textContent=p.toFixed(2)+'%';$('single').style.width=p+'%';$('howmany').textContent=n<8?'No room for two separate cycles of at least four points each.':n===8?'2,520 single rings and 315 pairs of disconnected squares.':'The graph rules permit several disjoint rings.'}
+$('tick').oninput=render;$('next').onclick=()=>{$('tick').value=(+$('tick').value+1)%6;render()};$('flip').onclick=()=>{dir*=-1;render()};$('order').onclick=()=>{ix=(ix+17)%60;render()};$('coh').oninput=test;$('size').oninput=size;render();test();size();
+</script></body></html>

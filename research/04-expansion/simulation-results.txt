@@ -1,0 +1,26 @@
+maximum absolute B bound overrun: 0.0005555641290726498
+0.05 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.73733 0.0015 0 0.00108 0.0 0.0
+maximum absolute B bound overrun: 0.0005555641290726498
+0.1 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.54467 0.01583 0 0.01183 0.0 0.0
+maximum absolute B bound overrun: 0.0006797394280084745
+0.2 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.29833 0.07583 1 0.06192 0.0 0.0
+maximum absolute B bound overrun: 0.0007137375142605151
+0.3 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.16025 0.151 1 0.13033 0.0 0.0
+maximum absolute B bound overrun: 0.0007993704939011081
+0.45 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.06333 0.24192 2 0.21933 0.0 0.0
+maximum absolute B bound overrun: 0.0007993704939011081
+0.6 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.026 0.275 3 0.26308 0.0 0.0
+maximum absolute B bound overrun: 0.0007993704939011081
+0.8 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.00742 0.2395 4 0.24317 0.0 0.0
+maximum absolute B bound overrun: 0.0008333526239070466
+1.0 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.00175 0.17592 4 0.19217 0.0 0.0
+maximum absolute B bound overrun: 0.0011111454057228798
+1.5 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 8e-05 0.04983 6 0.06567 0.0 0.0
+maximum absolute B bound overrun: 0.0011111454057228798
+2.0 1.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 8e-05 0.00958 7 0.01492 0.0 0.0
+maximum absolute B bound overrun: 0.0001998379723886501
+0.6 0.0 0.05 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.026 0.27717 3 0.0 0.0 0.0
+maximum absolute B bound overrun: 0.00020404074726343424
+0.6 1.0 0.025 14.0 zero, P3, mode, P(3 radii > 2,5,10) 0.026 0.27508 3 0.26342 0.0 0.0
+maximum absolute B bound overrun: 0.0007993704939011081
+0.6 1.0 0.05 20.0 zero, P3, mode, P(3 radii > 2,5,10) 0.02592 0.27467 3 0.27525 0.0 0.0

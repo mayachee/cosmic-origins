@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 31 | Particle production</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 31 &nbsp; · &nbsp; MODEL EXPERIMENT</small>
+<h1>Can one interaction create two particle excesses?</h1>
+<p>A scalar field rolls through a cosmic bounce. It briefly couples two hypothetical particle families, V and D. You can change the coupling while keeping the bounce fixed.</p>
+<div class="row"><button id="basic">Forward phase</button><button id="fixed">Fixed phase</button><button id="reverse">Reverse phase</button></div>
+<section>
+<h2>1 &nbsp; Change the interaction</h2>
+<label for="g">Coupling strength g</label>
+<select id="g"><option value="0">0 · gravity alone</option><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option></select>
+<label for="w">Signed phase rate Ω</label><output id="rotation"></output>
+<input id="w" type="range" min="-8" max="8" step="2" value="4">
+<p class="sub">The phase is the angle of a complex coupling. Reversing how it rotates exchanges particles and antiparticles in this experiment.</p>
+<svg viewBox="0 0 660 230" role="img" aria-label="Mean net excess per family for nine phase rates. Dot marks selection.">
+<path d="M109 30H620 M109 105H620 M109 180H620" stroke="#cadbe4" fill="none"/>
+<g text-anchor="end"><text id="upper" x="99" y="37"></text><text x="99" y="112">0</text><text id="lower" x="99" y="187"></text></g>
+<g text-anchor="middle"><text x="130" y="218">−8</text><text x="248" y="218">−4</text><text x="366" y="218">0</text><text x="484" y="218">4</text><text x="602" y="218">8</text></g>
+<g id="bars"></g><circle id="focus" r="8" fill="#132d43" stroke="white" stroke-width="2"/>
+</svg>
+<p class="sub">Mean excess per family versus phase rate. The vertical scale adjusts to the coupling.</p>
+<div class="row stats"><div>V excess<b id="qv"></b></div><div>D excess<b id="qd"></b></div></div>
+<p id="msg"></p>
+<details><summary>Show mean counts before subtraction</summary>
+<div class="stats row"><div>V particles<b id="v"></b></div><div>V antiparticles<b id="vb"></b></div></div>
+<div class="stats row"><div>D particles<b id="d"></b></div><div>D antiparticles<b id="db"></b></div></div>
+<p>Each interaction changes the two net counts by equal amounts. The difference between their excesses stays zero. Neither field has been identified with an observed particle.</p>
+</details>
+</section>
+<section>
+<h2>2 &nbsp; What happens in one measurement?</h2>
+<p>Each count is an integer. The fractional excess above is the mean over many identical preparations of the quantum state.</p>
+<div id="stack" style="height:22px;border-radius:6px;display:flex;overflow:hidden">
+<div id="neg" style="background:#b54b19"></div><div id="zero" style="background:#d8e4ed"></div><div id="pos" style="background:#00776d"></div>
+</div>
+<div class="row stats" aria-live="polite"><div>Negative<b class="orange" id="pn"></b></div><div>Zero<b id="pz" style="color:#42617a"></b></div><div>Positive<b id="pp"></b></div></div>
+<p id="vac"></p>
+<p class="sub">A zero net excess allows equal numbers of particles and antiparticles. The vacuum is the special case with no particles of either kind.</p>
+</section>
+<section>
+<h2>3 &nbsp; Can these particles explain our universe?</h2>
+<div class="stats row"><div>Late D / V mass ratio<b id="ratio"></b></div><div>Reduced entropy<b id="ent"></b></div></div>
+<p>The ratio counts all surviving particles and antiparticles after they slow down, assuming stable masses and no later reactions. The chosen D particle is twice as massive as V. For context, the Planck 2018 estimate for cold dark matter divided by baryonic matter is about 5.36.</p>
+<p>Reduced entropy measures the correlations revealed when one part of the quantum state is ignored. The entire state remains pure. The calculation has no thermal photon bath.</p>
+<details><summary>Model limitations and numerical settings</summary>
+<p>These numbers use 45 precomputed combinations of coupling and phase rate. We followed 16 harmonic levels on a closed three-sphere, including their degeneracies. Time runs from −10 to +10 in dimensionless conformal units. The selected radius is a/a<sub>b</sub> = √(1 + η²/4).</p>
+<p>The scalar field supplies a classical background and two quantum fields evolve on it. Choosing the direction in which the scalar rolls and preparing an incoming vacuum are physical assumptions. The background stays much too curved to represent our universe today. The code does not calculate full quantum backreaction, baryon formation or dark particle survival.</p>
+</details></section></main>
+<script>
+const data=@DATA@,el=k=>document.getElementById(k);
+const count=x=>Math.abs(x)<1e-11?'0':+x.toPrecision(5)+'';
+const prob=x=>x<1e-6?'<0.0001%':(100*x).toFixed(4)+'%';
+function render(){
+ const w=+el('w').value,g=+el('g').value,rows=data.filter(r=>r[0]===g),r=rows.find(r=>r[1]===w);
+ const put=(id,v)=>el(id).textContent=v;
+ put('rotation',w);
+ const max=g>0?Math.max(...rows.map(a=>Math.abs(a[6]))):1;
+ put('upper',(+max.toPrecision(2)).toString());put('lower','−'+(+max.toPrecision(2)));
+ el('bars').innerHTML=rows.map((a,i)=>{
+ let h=75*Math.abs(a[6])/max;
+ return '<rect x="'+(110+i*59)+'" y="'+(105-(a[6]>0?h:0))+'" width="40" height="'+h+'" rx="3" fill="'+(a[6]<0?'#b54b19':'#00776d')+'"/>'}).join('');
+ el('focus').setAttribute('cx',366+w*29.5);el('focus').setAttribute('cy',105-75*r[6]/max);
+ ['v','vb','d','db','qv','qd'].forEach((id,i)=>put(id,count(r[2+i])));
+ put('msg',!g?'Curvature alone makes a small number of balanced pairs. The phase has no effect when the coupling is off.':!w?'A fixed phase produces pairs but gives neither sign an advantage.':w>0?'Both families have more particles on average. Try reversing the phase.':'Both families have more antiparticles on average. The geometry has stayed the same.');
+ ['pos','zero','neg'].forEach((id,i)=>{
+   let p=Math.max(0,Math.min(1,r[12+i]));el(id).style.width=p*100+'%';put(['pp','pz','pn'][i],prob(p));
+ });
+ put('vac','Chance of no particles at all in the modeled modes is '+prob(r[11])+'.');
+ put('ratio',(2*(r[4]+r[5])/(r[2]+r[3])).toFixed(4));put('ent',count(r[8])+' nats');
+}
+function preset(w){el('g').value=1;el('w').value=w;render()}
+el('basic').onclick=()=>preset(4);el('fixed').onclick=()=>preset(0);el('reverse').onclick=()=>preset(-4);
+el('w').oninput=el('g').oninput=render;render();
+</script></html>

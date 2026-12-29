@@ -1,0 +1,16 @@
+p, |q|, kinetic correction, equivalent positive xi, shift in sigma, single-site probability 0.01 0.01 4.37079089133502e-14 6.900032762458402e-18 1.5303070163967567 0.9370296238182032
+Inverse-mass-squared fractional splitting for extra curvature = original (linear estimate) 1.0170561940428858e-10
+Matching q for reference 95% grid threshold at fixed p 0.012546819185390155
+Maximum relative shift in angle near the unperturbed well 5.056824486525261e-18
+base -1 (np.int64(256), np.int64(7309), np.int64(627))
+base 0 (np.int64(3083), np.int64(3072), np.int64(2037))
+base 1 (np.int64(7281), np.int64(251), np.int64(660))
+delay1 -1 (np.int64(18), np.int64(3194), np.int64(884))
+delay1 0 (np.int64(738), np.int64(730), np.int64(2628))
+delay1 1 (np.int64(3233), np.int64(16), np.int64(847))
+delay2 -1 (np.int64(0), np.int64(1267), np.int64(2829))
+delay2 0 (np.int64(9), np.int64(8), np.int64(4079))
+delay2 1 (np.int64(1235), np.int64(0), np.int64(2861))
+Local roll, sign and final angles (deg) -1 [-24.638 -24.638 -24.638 -24.638 -24.638 -24.638 -24.638  24.638  24.638]
+Local roll, sign and final angles (deg) 1 [-24.638 -24.638  24.638  24.638  24.638  24.638  24.638  24.638  24.638]
+PASS. Trial interactions are assumptions, not inferred couplings.

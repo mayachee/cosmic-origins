@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 20 | Memory and time</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+</style>
+<small>COSMIC ORIGINS　 /　20</small>
+<h1>Does memory pick a future?</h1>
+<p>A two-state memory starts blank at clock reading zero. It tries to tell two equally likely matter states apart. Compare how well it works at the same distance on each side of zero.</p>
+<section>
+<label for="mode">Choose a simulation</label>
+<select id="mode">
+<option value="write">One blank memory</option>
+<option value="varied">Nine memories · different rates</option>
+<option value="nine">Nine memories · same rate</option>
+<option value="budget">Nine · fixed total strength</option>
+<option value="rms">Nine · fixed interaction variance</option>
+<option value="off">Writing disabled</option>
+<option value="mixed">Random memory · matched energy</option>
+<option value="outward">Initially expanding</option>
+<option value="inward">Initially contracting</option>
+<option value="weak">Half the writing rate</option>
+<option value="fast">Twice the writing rate</option>
+<option value="flat">Volume-independent writer</option>
+</select>
+<p id="desc" class="sub"></p>
+<label for="metric">What to measure</label>
+<select id="metric"><option value="0">Correct guesses (%)</option><option value="1">Information in the readout (bits)</option></select>
+<svg id="graph" viewBox="0 0 710 303" role="img" aria-label="Record quality versus clock reading, with markers at equal distances from zero"></svg>
+<div class="row stats" aria-live="polite"><div><span id="neg"></span><b class="orange" id="left"></b></div><div><span id="pos"></span><b id="right"></b></div><div>Absolute gap<b id="gap"></b></div></div>
+<label for="dist">Distance from zero <output id="now"></output></label>
+<input id="dist" type="range" min="0" max="70" step="1" value="48">
+<div class="row"><button id="start">Blank time</button><button id="peak">Compare ±0.48</button><button id="last">End points</button></div>
+<p id="hint" class="sub"></p>
+</section>
+<section><h2>How to read the experiment</h2>
+<p><b>1 · A blank memory.</b> It always starts at zero in the standard run. One matter state leaves it alone. The other rotates it. We guess the second state if any memory reads one. Before writing, this rule succeeds half the time.</p>
+<p><b>2 · A lasting record.</b> Try the nine different rates at the end points. Their combined interaction is stronger. Select fixed total strength to see how much that matters.</p>
+<p><b>3 · A direction supplied at the start.</b> At ±0.70, switch from initially expanding to initially contracting. The better side switches too. That clue about direction came from the preparation.</p>
+<p><b>4 · A different kind of blank.</b> The random memory starts completely mixed. Its energy distribution matches the standard run. No measurement of that memory alone can distinguish the matter states.</p>
+<details><summary>Why are the two sides equal?</summary><p>With a real starting wave function and a real time-independent Hamiltonian, the states at opposite readings are complex conjugates. The probability of a zero or one uses the squared magnitude of an amplitude. Complex conjugation leaves this unchanged. Motion and some phase measurements can still change sign.</p></details>
+<details><summary>What does a bit mean here?</summary><p>One bit means the output identifies which of the two equally likely matter labels is present. Zero bits means it gives no clue. We compute mutual information of the binary decision, with no claim about the heat produced by a real device. The closed simulation is reversible.</p></details>
+<p class="sub">All 12 datasets come from a reduced quantum model with an assumed matter clock, a finite initial volume and a conserved matter label. These are model units. A clock reading of zero is a chosen reference. The simulation cannot establish the first moment of the universe.</p>
+<p class="sub">Background · <a href="https://arxiv.org/abs/1301.2844">Time symmetry</a> · <a href="https://arxiv.org/abs/1310.1095">Physical memories</a></p></section>
+<script>
+const data=@DATA@;
+const el=k=>document.getElementById(k);
+const notes={write:'The volume controls the writing rate. The same interaction also contributes to the energy of the geometry.',varied:'Three memories at each of half, normal and one-and-a-half speed. Their total rate is nine times the single rate.',nine:'Each of nine memories has the single rate. They can lose their records together.',budget:'The nine varied rates are divided by nine so their sum matches one writer.',rms:'The nine varied rates are rescaled to match the sum of squared rates of one writer.',off:'The memory starts ready, but the interaction is set to zero.',mixed:'The same interaction acts on a completely random memory. This control has the same geometry statistics as the blank memory.',outward:'The initial mean velocity of the square root of volume is +0.05. This breaks the symmetry of the initial state.',inward:'The initial mean velocity is −0.05. This reverses the asymmetry of the expanding preparation.',weak:'The memory rotates at half the usual rate at any given volume.',fast:'Watch the memory become readable, nearly lose the record and become readable again.',flat:'Here the rate is constant. Accuracy follows ½ + ½ sin²(πt) exactly.'};
+function draw(){
+ const k=el('mode').value,d=data[k],j=+el('dist').value,m=+el('metric').value;
+ const a=d[70-j][m],b=d[70+j][m],t=(j/100).toFixed(2),fmt=x=>m?x.toFixed(4)+' bits':(x*100).toFixed(3)+'%';
+ el('desc').textContent=notes[k];el('neg').textContent=j?'At −'+t:'At zero';el('pos').textContent=j?'At +'+t:'At zero';
+ el('left').textContent=fmt(a);el('right').textContent=fmt(b);el('now').textContent=t;
+ el('gap').textContent=m?fmt(Math.abs(b-a)):(100*Math.abs(b-a)).toFixed(3)+' pp';
+ el('hint').textContent=m?'The vertical axis runs from zero to one bit.':'The vertical axis starts at chance (50%). The gap is in percentage points (pp).';
+ const X=i=>85+i*4.22,Y=v=>24+214*(1-v)*(m?1:2);
+ const path=(d,c,w,dash='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const label=(x,y,s,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+ let out='';
+ for(const y of (m?[0,.25,.5,.75,1]:[.5,.6,.7,.8,.9,1]))out+=path('M85 '+Y(y)+'H676','#d1e0e8',1)+label(77,Y(y)+7,m?y:(100*y)+'%','end');
+ for(const i of [0,35,70,105,140])out+=label(X(i),269,i===70?'0':((i-70)/100).toFixed(2));
+ out+=label(380,299,'Clock reading')+path('M'+X(70)+' 20V240','#647986',1.5,'4 6');
+ for(const [from,to,point,color] of [[0,70,70-j,'#a84313'],[70,140,70+j,'#00695f']]){
+ let coords=[];for(let i=from;i<=to;i++)coords.push(X(i)+','+Y(d[i][m]));
+ out+=path('M'+coords.join('L'),color,4)+path('M'+X(point)+' 20V240',color,1.7,'4 6')+'<circle cx="'+X(point)+'" cy="'+Y(d[point][m])+'" r="7" fill="'+color+'" stroke="white" stroke-width="2"/>';
+ }
+ el('graph').innerHTML=out;
+}
+el('mode').onchange=el('metric').onchange=el('dist').oninput=draw;
+for(const [key,val] of [['start',0],['peak',48],['last',70]])el(key).onclick=()=>{el('dist').value=val;draw()};
+draw();
+</script></html>

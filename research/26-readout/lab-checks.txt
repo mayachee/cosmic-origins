@@ -1,0 +1,1 @@
+PASS in Node mock document. 10368 scores, max error 2.4980018054066022e-15 12008 marks, 4 presets, 180 degree offset.

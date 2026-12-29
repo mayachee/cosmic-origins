@@ -1,0 +1,20 @@
+Response of G to S, dS/dx at release 0.7288332010553401 0.12821113877339052
+damping choice, pre, post and ratio physical 4.4940566848903485 1.1913919671589133 3.7721059137298267
+damping choice, pre, post and ratio abs 1.5796759811010601 1.1913919671588118 1.3259078662987915
+damping choice, pre, post and ratio off 2.9540532918141293 2.0040692913175957 1.4740275222080554
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees zero 0.0 0.0 0.0 0.0 0.0 0.0
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees velocity_plus 0.2659201112106627 0.14676666821543516 0.346918836143703 -0.04784534973049336 0.24045737949529541 24.638107855070277
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees velocity_minus -0.2659201112106627 -0.14676666821543516 -0.346918836143703 0.04784534973049336 -0.24045737949529541 -24.638107855070277
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees position_only 0.0025858974045128193 -0.08318432148938533 -0.09662644350619276 -0.0009467727926152733 -0.07066970780757152 -24.638107855070107
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees pre 3.858106557179055 3.2945330053948028 6.410355348574994 -0.6875343455524893 4.494056684899346 24.638107855070263
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees post 0.0 0.0 1.3770773823363829 0.7250314863181071 1.1913919671575872 24.638107855070288
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees reverse_pre -3.858106557179055 -3.2945330053948028 -6.410355348574994 0.6875343455524893 -4.494056684899346 -24.638107855070263
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees opposite 3.858106557179055 3.2945330053948028 5.033277966238277 -1.4125658318719265 3.3026647177411705 24.63810785507025
+Case, bounce S, bounce velocity (GeV^2), release S, release velocity (GeV^2), G, degrees m3_pre 1.4215173195587936 -0.30988356875484024 -0.6882897658147573 0.3723927658873762 -0.4052248526074028 -24.638107855070373
+Sign crossing for positive pre pulse, m/H 2.0690831108534713
+Sign crossing for positive pre pulse, m/H 3.5093168951182885
+Sign crossing for positive pre pulse, m/H 4.939091103579567
+Ramp duration H dt and final degrees for mass/H 1,2,3 0.0 [ 24.63810786  24.63810786 -24.63810786]
+Ramp duration H dt and final degrees for mass/H 1,2,3 0.05 [ 24.63810786  24.63810786 -24.63810786]
+Ramp duration H dt and final degrees for mass/H 1,2,3 0.25 [ 24.63810786  24.63810786 -24.63810786]
+Ramp duration H dt and final degrees for mass/H 1,2,3 0.5 [ 24.63810786 -24.63810786 -24.63810786]

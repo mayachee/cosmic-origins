@@ -1,0 +1,6 @@
+SI estimate for number of baryons 2.72425325493347e+78 relative difference 0.00026559921699775835
+Temperature integral spot checks. Largest relative error 4.729550084903167e-13
+Recoil spectrum vs speed integral maximum discrepancy 8.881784197001252e-16
+PASS all 1020 portal rows, width and scattering consistency.
+Step 31 rerun with two radii, common net mean 0.6138094217569079 0.6138094217569079
+PASS energy and count scaling.

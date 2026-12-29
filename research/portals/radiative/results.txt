@@ -1,0 +1,7 @@
+56 matrix checks, 56 symmetric controls and 7 inverse fits passed.
+Boundary 200 TeV, y=0.4
+Running gap in GeV, mass term, direct term, sum: 27.9960776471231 8.27379862364855e-06 -4.136899311824275e-06 4.136899311824275e-06
+Fit at 200 TeV: 0.3731416832866929 (24.36266196800399, 7.199999999999999e-06, -3.599999999999999e-06, 3.6e-06)
+Earlier one-loop gap for fixed lighter mass: 12.21850261848219
+Neglected finite-vev one-loop term at fitted y and degenerate diagonal masses: 3.850022604694644e-10
+Equivalent bias from a 1 GeV input gap: 2.9553420761064264e-07

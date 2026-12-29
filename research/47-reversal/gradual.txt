@@ -1,0 +1,14 @@
+Late force, ramp width, b, analytic failure bound 0 0.001 3.004199747487269 0.008661321571262977
+Late force, ramp width, b, analytic failure bound 0 0.05 3.166899461461347 0.005462745114570237
+Late force, ramp width, b, analytic failure bound 0 0.25 3.8134146290073216 0.0006816629694664382
+Late force, ramp width, b, analytic failure bound 0 0.5 4.5994715432629265 3.137239575100054e-05
+Late force, width, homogeneous center final degrees 0 0.05 24.63810785507264
+Late force, width, homogeneous center final degrees 0 0.25 24.638107855072768
+Late force, width, homogeneous center final degrees 0 0.5 24.638107855072846
+Late force, ramp width, b, analytic failure bound -1 0.001 1.6274404200836907 0.19737088405240116
+Late force, ramp width, b, analytic failure bound -1 0.05 1.7923768550663064 0.1526133126056479
+Late force, ramp width, b, analytic failure bound -1 0.25 2.4383814938753106 0.04426888208686261
+Late force, ramp width, b, analytic failure bound -1 0.5 3.206920199160719 0.00615222293381886
+Late force, width, homogeneous center final degrees -1 0.05 24.63810785507212
+Late force, width, homogeneous center final degrees -1 0.25 24.63810785507221
+Late force, width, homogeneous center final degrees -1 0.5 24.638107855071805

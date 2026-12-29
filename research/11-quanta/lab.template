@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 11 · Swap the starting rates</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:790px;padding:clamp(14px,4vw,40px);color:#f5f9ff;background:#091626;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{color:#71dfca;letter-spacing:.16em;font-weight:750;font-size:13px}section{margin:20px 0;padding:clamp(14px,3vw,24px);border-radius:15px;background:#102438;border:1px solid #324f66}h1,h2{letter-spacing:-.035em;line-height:1.15;margin:.5em 0}h1{font-size:clamp(31px,5vw,42px)}h2{margin-top:0;font-size:22px}p,small{color:#c5d6e6}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:.8em 0;flex-wrap:wrap}select,button{background:#1a334a;color:white;border:1px solid #587891;border-radius:8px;padding:8px;font:inherit;cursor:pointer;max-width:100%}small{display:block;margin-top:.8em}.line{display:grid;grid-template-columns:72px auto 88px;gap:9px;align-items:center;font-size:14px;margin:.8em 0}.line b{text-align:right}.rail{height:14px;background:#29425a;overflow:hidden;border-radius:4px}.rail div{height:100%}input{width:100%;accent-color:#71dfca}output{font-weight:700;color:#71dfca}.big{font-size:23px;font-weight:700;color:#77e5d0}summary{cursor:pointer;color:#77e5d0}.buttons{display:flex;gap:7px;flex-wrap:wrap}.buttons button{min-width:45px}button[aria-pressed=true]{background:#74e2cc;color:#092234;border-color:#74e2cc}button:focus-visible,select:focus-visible{outline:2px solid #ffb87a}#rates{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:20px 0}#rates button{padding:10px 0;font-size:15px}#rates span{font-size:13px;display:block}#rates strong{display:block;margin-top:6px}#hint{min-height:3em}
+</style>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; 11</header>
+<h1>Same magnetic fluxes, different universes</h1>
+<p>Imagine one flat direction and four spheres. Each sphere represents two spatial directions. Its magnetic flux comes in whole units. All four spheres start at radius 2.</p>
+<section><h2>1 &nbsp; Swap two starting rates</h2>
+<p>Tap two boxes to exchange their rates. The flux stays on its original sphere. Positive rates mean initial growth, negative rates mean initial contraction.</p>
+<div id="rates"></div><small id="hint" aria-live="polite"></small>
+<label>All 24 assignments<select id="order"></select></label>
+<div class="buttons"><button id="reset">Reset</button><button id="swap">Swap rates on flux 6 and 8</button></div>
+</section>
+<section><h2>2 &nbsp; Follow the selected history</h2>
+<div id="outcome" class="big" aria-live="polite"></div>
+<label for="time">Model time <output id="stamp"></output></label><input type="range" id="time" min="0" max="200" value="80">
+<div id="bars"></div><small>Sizes in model units on a log scale from 0.25 to 100 trillion. Blue shows the flat axis. Orange marks spheres that ultimately expand and teal marks those that settle. Each growing sphere adds two expanding directions.</small>
+<p id="end"></p></section>
+<section><h2>3 &nbsp; Compare the full set</h2>
+<div id="distribution"></div>
+<p>These counts exhaust the assignments of four chosen starting rates. The set was selected because it illustrates all four outcomes. It provides no estimate of which universe is most likely.</p></section>
+<details><summary>What this demonstration assumes</summary><p>Every displayed history uses the same four integer fluxes, m = 3 and λ = 0.775. The fixed flat axis and the four spheres restrict the possible outcomes. The equations are classical Einstein–Maxwell equations with quantized fluxes. The stored trajectories were computed in advance. Time and size have no observational calibration.</p></details>
+<noscript>JavaScript is needed for the interactive data.</noscript>
+<script>
+const [H,rows]=__DATA__,el=id=>document.getElementById(id),flux=[2,4,6,8],teal='#71dfca',orange='#ffaf74',blue='#99bfff';
+let idx=0,chosen=-1;
+const signed=x=>(x>0?'+':'')+x.toFixed(3);
+function bar(k,v,p,c){return '<div class="line"><span>'+k+'</span><div class="rail"><div style="width:'+Math.max(0,Math.min(100,p*100))+'%;background:'+c+'"></div></div><b>'+v+'</b></div>'}
+function time(){
+ const r=rows[idx],t=+el('time').value,final=r.history[200];el('stamp').textContent=t;
+ el('bars').innerHTML=r.history[t].map((v,i)=>bar(i?'Flux '+flux[i-1]:'Flat axis',v>=10000?v.toExponential(2):v.toFixed(3),Math.log(v*4)/Math.log(4e14),!i?blue:final[i]<10?teal:orange)).join('');
+}
+function display(){
+ const r=rows[idx];el('order').value=String(idx);
+ el('rates').innerHTML=r.offsets.map((v,j)=>'<button aria-pressed="'+(chosen===j)+'" data-i="'+j+'"><span>Flux '+flux[j]+'</span><strong>'+signed(v+H)+'</strong></button>').join('');
+ el('hint').textContent=chosen<0?'Choose a sphere to start a swap.':'Flux '+flux[chosen]+' selected. Choose a second sphere, or tap the same one to cancel.';
+ el('outcome').textContent=r.d+' directions expand, '+(9-r.d)+' stabilize';
+ const settled=r.history[200].slice(1).filter(x=>x<10).map(x=>x.toFixed(3));
+ el('end').textContent=settled.length?'Final stabilized sphere radii are '+settled.join(', ')+'.':'All four spheres grow along with the flat direction.';
+ time()
+}
+function swap(i,j){
+ let v=rows[idx].offsets.slice();[v[i],v[j]]=[v[j],v[i]];idx=rows.findIndex(r=>r.offsets.every((x,t)=>x===v[t]));chosen=-1;display();
+}
+el('order').innerHTML=rows.map((r,i)=>'<option value="'+i+'">Assignment '+(i+1)+'</option>').join('');
+el('order').onchange=()=>{idx=+el('order').value;chosen=-1;display()};
+el('rates').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;let i=+btn.dataset.i;if(chosen<0){chosen=i;display()}else swap(chosen,i);el('rates').children[i].focus()};
+el('swap').onclick=()=>swap(2,3);el('reset').onclick=()=>{idx=0;chosen=-1;display()};el('time').oninput=time;
+el('distribution').innerHTML=[3,5,7,9].map(d=>{let n=rows.filter(r=>r.d===d).length;return bar(d+' grow',n+' / 24',n/24,d===3?teal:blue)}).join('');
+display();
+</script></html>

@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 22 | Size and memory</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<small>COSMIC ORIGINS　 /　22</small>
+<h1>How much does size tell us?</h1>
+<p>Try storing one answer in nine bits. To store 0 we leave the bits alone. To store 1 we flip all nine. If the two possible outputs look equally likely, the best guess is right half the time.</p>
+<section>
+<h2>Which sizes should count?</h2>
+<p class="sub">Green includes every size up to Q. Orange zooms in on an increasingly narrow band around Q. The universe is homogeneous in this model. Q measures the scale factor in oscillator units.</p>
+<label for="prior">How to count possible starting states</label>
+<select id="prior"><option value="states">Equal weight per state</option><option value="levels">Equal weight per gravity level</option><option value="cut">Step 21 · exclude levels above 76</option></select>
+<label for="boundary">Behavior at zero size</label>
+<select id="boundary"><option value="0">Neumann · zero wave function slope</option><option value="1">Dirichlet · zero wave function value</option></select>
+<p id="explain" class="sub"></p>
+<label for="metric">What to plot</label>
+<select id="metric"><option value="2">Best accuracy from nine bits</option><option value="1">Majority vote accuracy</option><option value="0">Chance of starting with nine zeros</option></select>
+<svg viewBox="0 0 710 300" id="plot" role="img" aria-label="Comparison of a narrow size band and every size up to a threshold"></svg>
+<div class="stats row" aria-live="polite"><div>All sizes<b id="base"></b></div><div>Up to Q<b id="window"></b></div><div>Near Q<b class="orange" id="point"></b></div></div>
+<label for="size">Scale factor Q <output id="q"></output></label>
+<input id="size" type="range" min="1" max="1000" step="1" value="80">
+<div class="row"><button id="reset">Example</button><button id="small">0.001</button><button id="next">0.160</button><button id="end">1.000</button></div>
+<p class="sub" id="mass"></p>
+<p id="insight"></p>
+</section>
+<section>
+<h2>Three things to try</h2>
+<p><b>1 · Select the example.</b> At Q = 0.080 the narrow band favors a pattern of bits. The wider selection averages over sizes with different preferences. Fine tuning the size changes how much information you supply before writing.</p>
+<p><b>2 · Change the behavior at zero.</b> The orange peaks move. The two boundary rules select different oscillator waves. The matter energy offset is adjusted by one oscillator unit to keep the levels matched.</p>
+<p><b>3 · Restore the old limit.</b> Excluding high levels brings back the earlier accuracy above 99% for the unfiltered readout. The rule itself supplies order. Compare with giving every level equal weight, which also changes the starting distribution.</p>
+<details><summary>How is the best readout chosen?</summary><p>For each possible final pattern, compare its starting probability with that of its complement. Guess 0 if the observed pattern was initially more likely, otherwise guess 1. Both inputs are equally likely. The decoder knows the selection rule. It only reads the nine bits. A majority vote always guesses 1 when it sees five or more ones.</p></details>
+<details><summary>Where does the 56% bound apply?</summary><p>We proved it for equal weights per state, cost 8, nine memory bits, 96 background bits, either boundary rule, and thresholds above zero through one oscillator unit. It applies to the green accuracy curve. The best accuracy for any narrow selection in that range is below 91%. These mathematical bounds apply to the specified writer and model.</p></details>
+<details><summary>What is still unknown?</summary><p>This closed radiation model uses only the overall size of space. It assumes a matched energy spectrum, zero cosmological constant and a starting statistical distribution. Size is not an age. The experiment cannot determine what happened at the first instant or explain the entropy of the real universe.</p></details>
+<p class="sub"><a href="https://arxiv.org/abs/gr-qc/9511082">Background on the radiation model</a> · The register and selection tests are project calculations.</p>
+</section>
+<script>
+const data=@DATA@;
+const el=k=>document.getElementById(k);
+const fmt=v=>(v*100).toFixed(3)+'%';
+function draw(){
+ const prior=el('prior').value,key=prior+el('boundary').value,d=data[key],m=Number(el('metric').value),n=Number(el('size').value);
+ const axis=m===2 ? .5 : 0;
+ const X=i=>84+.593*i,Y=t=>240-212*(t-axis)/(1-axis);
+ const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+v+'</text>';
+ const path=(s,c,w)=>'<path d="'+s+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+ let g='';
+ for(let i=0;i<=4;i++){
+  let v=axis+i*(1-axis)/4;
+  g+=label(40,Y(v)+7,(v*100)+'%')+path('M84 '+Y(v)+'H677','#d5e0e4',1);
+  g+=label(X(i*250),268,(i/4).toFixed(2));
+ }
+ g+=label(380,296,'Scale factor Q')+path('M'+X(n)+' 18V240','#8196a2',1.4);
+ for(const [id,col] of [['point','#ac4618'],['window','#00695f']]){
+  const y=d[id][n-1][m];
+  let pts=['M84 '+Y(d.zero[m]).toFixed(3)];
+  for(let i=1;i<=1000;i++)pts.push(X(i).toFixed(2)+','+Y(d[id][i-1][m]).toFixed(3));
+  g+=path(pts.join('L'),col,3)+'<circle cx="'+X(n)+'" cy="'+Y(y)+'" r="6" stroke="white" fill="'+col+'"/>';
+  el(id).textContent=fmt(y)
+ }
+ el('plot').innerHTML=g;el('base').textContent=fmt(d.all[m]);el('q').textContent=(n/1000).toFixed(3);
+ el('explain').textContent=['The initial entropy deficit is',d.deficit.toFixed(3),'bits relative to the uniform ensemble. The graph uses precomputed quantum probabilities.'].join(' ');
+ const mass=d.mass[n-1]*100;
+ el('mass').textContent='The green selection retains '+(mass<.001?mass.toExponential(3):mass.toFixed(4))+'% of the initial probability. Orange is a limit as the band narrows. Its accepted probability tends to zero.';
+ el('insight').textContent=prior==='states'?(m===0?'At every threshold shown, fewer than 0.34% of the selected registers start completely blank.':'At every threshold shown the green accuracy stays below 56%. The peaks in the orange curve depend on precise size selection.'):prior==='levels'?'Rare states on thinly populated levels get extra weight. The equal-state bounds no longer apply.':'The starting rule keeps only 28.49% of the original states. The resulting bias is already present before any size measurement.';
+}
+for(const k of ['prior','boundary','metric'])el(k).onchange=draw;
+el('size').oninput=draw;
+el('reset').onclick=()=>{el('prior').value='states';el('boundary').value='0';el('metric').value='2';el('size').value=80;draw()};
+for(const [k,v] of [['small',1],['next',160],['end',1000]])el(k).onclick=()=>{el('size').value=v;draw()};
+draw();
+</script></html>

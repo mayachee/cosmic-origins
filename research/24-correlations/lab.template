@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 24 | Correlations and gravity</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<small>COSMIC ORIGINS　 /　24</small>
+<h1>Can a random memory become useful?</h1>
+<p>Start with nine fair bits. Let each interact with one radiation mode and two gravitational wave modes. Then store one answer. To write 0, leave the bits alone. To write 1, flip every bit. The final vote works best if the original bits tended to agree.</p>
+<section>
+<h2>1 · Look for the hidden pattern</h2>
+<p>A dot means a field mode is occupied. Each column is occupied half the time. Every pair looks independent. Count the dots across all three columns to distinguish these preparations.</p>
+<style>
+.patterns{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
+.patterns div{background:#f4f9fb;padding:10px;border-radius:10px}
+.patterns code{font:22px/1.42 monospace;display:block;letter-spacing:.17em}
+</style>
+<div class="patterns"><div style="color:#00695f"><b>Even count</b><code>○ ○ ○<br>○ ● ●<br>● ○ ●<br>● ● ○</code></div><div style="color:#ac4618"><b class="orange">Odd count</b><code>○ ○ ●<br>○ ● ○<br>● ○ ○<br>● ● ●</code></div></div>
+<p class="sub">Within either group each row is equally likely. A separate reference group carries the opposite pattern to keep the initial geometry distribution the same. The independent control uses all eight patterns equally.</p>
+</section>
+<section>
+<h2>2 · Run the interaction</h2>
+<label for="model">Field and geometry model</label>
+<select id="model">
+<option value="weak_waves">Two levels · shared quantum geometry</option>
+<option value="shift">Two levels · constant coupling</option>
+<option value="detuned">Two levels · energy mismatch</option>
+<option value="smaller">Two levels · smaller geometry</option>
+<option value="stress">Two levels · strong wave stress test</option>
+<option value="binary">Bosons · initially zero or one excitation</option>
+<option value="geometric">Bosons · broader initial distribution</option>
+</select>
+<label for="metric">Quantity to compare</label>
+<select id="metric"><option value="0">Chance a bit starts the writing step at 0</option><option value="1">Accuracy with the usual majority vote</option><option value="2">Accuracy with the best decoding rule</option></select>
+<svg viewBox="0 0 710 298" id="plot" role="img" aria-label="Even, odd and independent outcomes compared over positive and negative times"></svg>
+<div class="stats row" aria-live="polite"><div>Even<b id="even"></b></div><div>Independent<b style="color:#496477" id="neutral"></b></div><div>Odd<b class="orange" id="odd"></b></div></div>
+<label for="time">Interaction time / π <output id="now"></output></label>
+<input id="time" type="range" min="-200" max="200" step="1" value="100">
+<div class="row"><button id="zero">Start</button><button id="half">Half π</button><button id="reverse">Reverse sign</button><button id="last">Full π</button></div>
+<p class="sub" id="comment"></p>
+<p id="result"></p>
+</section>
+<section>
+<h2>3 · Challenge the conclusion</h2>
+<p><b>Change the field model.</b> In the first model an occupied field mode cannot gain another excitation. Choose bosons to remove that limit. At half π both patterns can favor zero. The two-level result depends on the allowed transitions.</p>
+<p><b>Compare the decoders.</b> The usual rule guesses 1 when five or more final bits are one. If the preparation favors ones, this rule can be wrong more than half the time. The best rule knows the preparation and compares the probabilities of each observed string and its complement.</p>
+<p><b>Reverse the time.</b> At equal positive and negative readings the probabilities coincide. A preparation time is part of the experiment. It does not explain a universal direction of time.</p>
+<details><summary>Where did the order come from?</summary>
+<p>With two levels and independent fair modes, every allowed configuration has the same weight. Reversible evolution leaves those weights unchanged. The even and odd preparations each exclude half the possible patterns in every field triplet. The interaction can transfer some of that hidden order into the memory.</p>
+<p>For bosons, even the independent input is special. High occupations are absent or increasingly rare. No uniform probability distribution over infinitely many occupation numbers exists.</p></details>
+<details><summary>What the simulation assumes</summary>
+<p>The interaction converts a memory excitation into three field excitations while shifting the level of the geometry to keep the constraint satisfied. This is an assumed interaction, with no derivation from Einstein’s equations. The two-level cases use nine cells. The boson curves combine nine independent copies of the constant-coupling model. The supporting files also test one boson cell with a geometry-dependent coupling.</p></details>
+<p class="sub">Background on correlations as a physical resource · <a href="https://arxiv.org/abs/1711.03323">Micadei and colleagues</a>. All plotted results are model calculations.</p>
+</section>
+<script>
+const data=@DATA@,el=k=>document.getElementById(k);
+const notes={weak_waves:'Geometry level 12,000. The two-level wave excitations carry less than 1% of the fixed background energy.',shift:'The geometry still shifts to preserve the constraint. Every allowed transition has the same strength.',smaller:'Geometry level 300. Coupling changes more with occupation, and the small-wave approximation is less secure.',stress:'Geometry level 10. Wave energies can be large. Treat this as a mathematical stress test only.',detuned:'A diagonal energy mismatch weakens the conversion and moves its peak.',binary:'Initially each mode has zero or one excitation. During the interaction an occupied mode can gain a second excitation.',geometric:'Each mode starts empty half the time. Higher occupation probabilities halve at each step. Parity counts occupied modes.'};
+function draw(){
+ const k=el('model').value,m=+el('metric').value,j=+el('time').value;
+ const X=i=>85+i*1.47,Y=y=>242-217*y;
+ const line=(s,c,w,d='')=>'<path d="'+s+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+ const txt=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+v+'</text>';
+ let g='',vals=[];
+ for(let i=0;i<=4;i++)g+=line('M85 '+Y(i/4)+'H673','#d5e0e4',1)+txt(41,Y(i/4)+7,(25*i)+'%')+txt(X(100*i),269,(i-2)/2);
+ g+=txt(380,296,'Time / π')+line('M'+X(j+200)+' 17V242','#687f94',1.5);
+ for(const [sign,id,col] of [[1,'even','#00695f'],[-1,'odd','#ac4618'],[0,'neutral','#496477']]){
+ let d=data[k+'/'+sign],v=d?d.map(a=>a[m]):Array(401).fill(.5);
+ let z=v[j+200];vals.push(z);el(id).textContent=(z*100).toFixed(3)+'%';
+ g+=line('M'+v.map((y,i)=>X(i).toFixed(2)+','+Y(y).toFixed(2)).join('L'),col,sign===0?2.8:3.5,sign===0?'5 6':sign===-1?'10 4':'');
+ g+='<circle cx="'+X(j+200)+'" cy="'+Y(z)+'" r="6" fill="'+col+'" stroke="white" stroke-width="2"/>';
+ }
+ el('plot').innerHTML=g;el('now').textContent=(j/200).toFixed(3);el('comment').textContent=notes[k];
+ el('result').textContent=Math.abs(vals[0]-vals[1])<.0001?'The even and odd curves nearly coincide here. The numbers show whether the memory still carries a useful bias.':'Even and odd differ by '+(100*Math.abs(vals[0]-vals[1])).toFixed(2)+' percentage points. The preparation rule is the only difference between those two runs.';
+}
+el('time').oninput=el('model').onchange=el('metric').onchange=draw;
+for(const [id,v] of [['zero',0],['half',100],['last',200]])el(id).onclick=()=>{el('time').value=v;draw()};
+el('reverse').onclick=()=>{el('time').value=-el('time').value;draw()};
+draw();
+</script></html>

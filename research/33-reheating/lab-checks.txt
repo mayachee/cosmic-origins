@@ -1,0 +1,1 @@
+PASS. Node simulated controls for all 41 histories, charge switch, mass presets and 27 fits at 3 efficiencies. No browser rendering test.

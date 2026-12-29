@@ -1,0 +1,3 @@
+Kinetic inverse, volume signature, focusing and constraint identities passed.
+All 18 cap integrations agree. Max cutoff change in matched circle 1.3947119015256249e-09 time difference 1.0605106126604369e-08 constraint residual 2.2456592141396774e-11
+87 adaptive ensemble checks agreed. Largest time difference 0.02379394571800475

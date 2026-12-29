@@ -1,0 +1,10 @@
+X = p q I M^4, force, eta, shift per sigma 4.644723296973179e+16 2.0301114279181936e-17 4.37079089133502e-14 1.5303070163967567
+All positive, negative, mixed at +/- q (np.int64(7281), np.int64(251), np.int64(660)) (np.int64(256), np.int64(7309), np.int64(627))
+Max angular energy excursion due to tilt / barrier 2.0064948223838943e-16
+Fractional splitting tolerance near zero 1.0170561940428858e-10
+Heavy pair constant vacuum magnitude / background 11464717.067950817
+Zero-start maximum fractional displacement using total energy 0.00029533731976639414
+mu/M, signed heavy correction to slope / |tree slope|, signed correction / |hill curvature| 0.5 2.3366233032190347e-26 7.933350072451416e-25
+mu/M, signed heavy correction to slope / |tree slope|, signed correction / |hill curvature| 1.0 -6.048815458876119e-26 -2.0537058965735125e-24
+mu/M, signed heavy correction to slope / |tree slope|, signed correction / |hill curvature| 2.0 -1.443425422097127e-25 -4.900746800392167e-24
+PASS: Cartesian Hessian, static elimination, heavy slope expansion.

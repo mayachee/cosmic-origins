@@ -1,0 +1,18 @@
+base 160 all negative, all positive, mixed, all sites protected, changed category since exit 47 44 69 160 0
+starting, separation & end uniform counts 88 91 91
+worst final guard-adjusted energy -14.038593374136667
+half_dt 40 all negative, all positive, mixed, all sites protected, changed category since exit 9 9 22 40 0
+same seeds baseline uniform, final category changes vs base, mean absolute fraction change 18 0 0.0
+finer 24 all negative, all positive, mixed, all sites protected, changed category since exit 7 5 12 24 0
+same seeds baseline uniform, final category changes vs base, mean absolute fraction change 12 0 0.00439890180023587
+earlier 64 all negative, all positive, mixed, all sites protected, changed category since exit 15 18 31 64 2
+same seeds baseline uniform, final category changes vs base, mean absolute fraction change 28 15 0.18306177042801558
+later 64 all negative, all positive, mixed, all sites protected, changed category since exit 14 17 33 64 1
+same seeds baseline uniform, final category changes vs base, mean absolute fraction change 28 9 0.1738205252918288
+new_state 64 all negative, all positive, mixed, all sites protected, changed category since exit 18 19 27 64 1
+same seeds baseline uniform, final category changes vs base, mean absolute fraction change 28 36 0.4019941634241245
+steeper 64 all negative, all positive, mixed, all sites protected, changed category since exit 13 18 33 64 0
+same seeds baseline uniform, final category changes vs base, mean absolute fraction change 28 11 0.12724951361867703
+extended 24 all negative, all positive, mixed, all sites protected, changed category since exit 7 5 12 24 0
+same seeds baseline uniform, final category changes vs base, mean absolute fraction change 12 0 0.0
+PASS. Sampled energy ordering. Sensitivity statistics are diagnostics, not convergence proofs.

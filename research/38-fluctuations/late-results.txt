@@ -1,0 +1,9 @@
+Ancestor variance, independent tail variance 3.6784507552671464 42.879868251917195
+Optimal a and bound 11.849720331789705 6.320606095630072e-08
+a, either-side union bound 12 8.002244686300377e-08
+a, either-side union bound 13 1.0001243669536129e-05
+a, either-side union bound 14 0.000452729704741816
+a, either-side union bound 15 0.00697536202672551
+a, either-side union bound 16 0.04758481781577521
+512 prescribed paths uniform (either sign): 9.978357663254131e-22 9.978357663254105e-22
+PASS. These are upper bounds on uniformity in a late diffusion model only.

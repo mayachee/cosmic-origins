@@ -1,0 +1,5 @@
+24 adaptive comparisons passed. Worst state discrepancy 3.9261927042844036e-12
+neighbor adaptive contraction checks 61
+neighbor half-step differences 0 worst constraint error 3.02939052732043e-08
+mixed adaptive contraction checks 0
+mixed half-step differences 0 worst constraint error 2.498697915243042e-10

@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 18 | Internal records</title>
+<style>
+*{box-sizing:border-box}body{max-width:840px;margin:auto;padding:20px;color:#132e47;background:#f4f8fc;font:16px/1.5 system-ui}
+small,b,output{color:#006b62;font-weight:700}small{letter-spacing:1px}h1{font-size:clamp(25px,5vw,41px);line-height:1.1;margin:15px 0}
+h2{font-size:21px;margin:0 0 10px}label{display:block;font-weight:620}section{margin:16px 0;background:white;border:1px solid #dce6ec;border-radius:16px;padding:clamp(14px,3vw,23px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px}.stat{background:#eff5f7;border-radius:13px;padding:15px;margin:14px 0}output{float:right}input,select{width:100%;margin:10px 0;display:block;accent-color:#006c66}select,button{color:inherit;font:inherit;cursor:pointer;border:none;border-radius:9px;background:#e8f1f6;padding:10px}button{margin:3px}button:hover{background:#ccebe6}strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+.track{height:15px;border-radius:10px;background:#d3e2eb;overflow:hidden;margin:10px 0}.bar{background:#00766d;height:100%}
+p{margin:10px 0}.note{font-size:14px;color:#465d76}svg{display:block;width:100%;max-height:190px}
+</style>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 18 &nbsp; · &nbsp; OFFLINE LAB</small>
+<h1>Can a closed system remember a sign?</h1>
+<p>Each of 65,535 quantum fields has a two-state label, positive or negative. The whole state gives equal weight to the two possible majorities. Here you can test how much information about that majority is available inside the system.</p>
+<section><h2>1 &nbsp; Look at a small part</h2>
+<div class="grid"><label>Interaction<select id="coupling"><option value="1">Coupled records</option><option value="0">Independent records</option></select></label>
+<label>What can you access?<select id="source"><option value="field">Only the fields</option><option value="tag">Sign labels directly</option></select></label></div>
+<label>Sites in a sample <output id="count"></output><input type="range" id="size" min="0" max="22" value="19"></label>
+<div class="stat" aria-live="polite"><div id="accuracy"></div><div class="track"><div class="bar" id="fill"></div></div><div id="fragment"></div></div>
+<p class="note">A random guess is correct half the time. The error is for a separate binary test on each sampled site followed by a majority vote. Disjoint samples can be correlated.</p>
+<button onclick="preset(19,1,'field')">601 fields</button><button onclick="preset(19,0,'field')">Remove coupling</button><button onclick="preset(3,1,'tag')">7 labels</button></section>
+<section><h2>2 &nbsp; Let a memory respond</h2>
+<p>In this separate experiment all the coupled fields shift a quantum pointer. The two majorities move the pointer in opposite directions. Each line spans one standard deviation on either side of its mean.</p>
+<label>Interaction strength × duration <output id="time"></output><input type="range" min="0" max="11" value="7" id="memory"></label>
+<svg viewBox="0 0 640 148" id="graph" role="img" aria-label="Pointer means and standard deviations for opposite majorities"></svg>
+<div class="stat" id="bound"></div>
+<p class="note">The scale adjusts automatically. The guaranteed accuracy uses only the mean and variance. The actual accuracy could be higher. The pointer starts in a narrow, centered state. The interaction preserves the two equal weights.</p></section>
+<section><h2>3 &nbsp; Check the effect on expansion</h2>
+<p>A very strong pointer interaction can disturb the fields enough to reverse the earlier result. Compare the positive majority with the whole state at the largest-volume starting geometry.</p>
+<label>Pointer interaction <output id="tau"></output><input type="range" min="0" max="17" value="4" id="back"></label>
+<div class="stat" id="gravity"></div><button onclick="setBack(12)">Try 73</button><button onclick="setBack(13)">Try 74</button>
+<p class="note">These are separate mean-stress simulations. They use the fields after the pointer interaction and omit the pointer's own gravity. A rapid contraction label means the total expansion rate reached −2 in model units. No calculation here establishes how a unique classical spacetime is selected.</p></section>
+<script>
+const [R,P,G]=@data@,el=id=>document.getElementById(id)
+function preset(i,j,kind){el('size').value=i;el('coupling').value=j;el('source').value=kind;draw()}
+function setBack(i){el('back').value=i;draw()}
+function percent(x){return x<.0000001?'below 0.00001%':(100*x).toFixed(4)+'%'}
+function draw(){
+ const r=R.filter(z=>z.J===+el('coupling').value)[+el('size').value],s=el('source').value,e=r[s+'_error'],a=r[s+'_overlap_bound']
+ el('count').textContent=r.fragment;el('accuracy').innerHTML='Majority vote accuracy<strong>'+(e<1e-6?'Over 99.9999%':percent(1-e))+'</strong>'
+ el('fill').style.width=100*(1-e)+'%'
+ el('fragment').textContent=r.blocks+' disjoint samples of this size fit. If this sample is inaccessible, the interference signal in the rest is bounded by '+(a<1e-7?'less than 0.00001%':(Math.ceil(a*1e6)/1e4).toFixed(4)+'%')+' of its full scale.'
+ const p=P[+el('memory').value],lim=1.15*(p.plus_mean+p.sd),x=v=>320+270*v/lim
+ el('time').textContent=p.tau
+ let svg='<path d="M320 12V112" stroke="#75859a" stroke-dasharray="5 4"/>'
+ for(const [u,y,c] of [[p.minus_mean,42,'#9b491e'],[p.plus_mean,90,'#006c66']]){
+ svg+='<path d="M'+x(u-p.sd)+' '+y+'H'+x(u+p.sd)+'" stroke="'+c+'" stroke-linecap="round" stroke-width="9"/><circle cx="'+x(u)+'" cy="'+y+'" r="9" fill="'+c+'" stroke="white" stroke-width="2"/>'
+ }
+ el('graph').innerHTML=svg+'<g fill="#486179" font-size="17" text-anchor="middle"><text x="55" y="136">−'+lim.toFixed(3)+'</text><text x="320" y="136">0</text><text x="582" y="136">'+lim.toFixed(3)+'</text></g>'
+ el('bound').innerHTML='Guaranteed accuracy using the pointer sign or a random guess<strong>At least '+(Math.floor(10000*(1-p.error_upper))/100).toFixed(2)+'%</strong>Pointer means ±'+p.plus_mean.toFixed(4)+' · spread '+p.sd.toFixed(4)
+ const j=+el('back').value,a1=G[3*j],all=G[3*j+1]
+ el('tau').textContent=a1.tau;el('gravity').innerHTML='Positive majority<strong>'+(a1.outcome==='contract'?'Rapid contraction':a1.outcome+' growing dimensions')+'</strong>Whole state<strong>'+(all.outcome==='contract'?'Rapid contraction':all.outcome)+'</strong>'
+}
+for(const id of ['coupling','source','size','memory','back'])el(id).oninput=draw;draw()
+</script></html>

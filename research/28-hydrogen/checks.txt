@@ -1,0 +1,3 @@
+8-state past and future at 5000 yr [3.49108260e-10 1.92152975e-10]
+20 full stationary comparisons. Max absolute difference relative to steady linear scale 2.156559988602852e-12
+PASS. Angular weights, stationarity, zero forcing, reversed chain, peak and equal timescales.

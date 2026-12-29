@@ -1,0 +1,8 @@
+{'lam': 0.775, 'noise': 0.0, 'total': 2000, 'all9': 2000, 'three': 0, 'unresolved': 0, 'three_at_100': 0, 'three_tight': 0, 'max_constraint_error': np.float64(2.216902328378012e-09)}
+{'lam': 0.775, 'noise': 0.1, 'total': 2000, 'all9': 2000, 'three': 0, 'unresolved': 0, 'three_at_100': 0, 'three_tight': 0, 'max_constraint_error': np.float64(5.2698394537031845e-09)}
+{'lam': 0.775, 'noise': 0.5, 'total': 2000, 'all9': 1999, 'three': 1, 'unresolved': 0, 'three_at_100': 1, 'three_tight': 1, 'max_constraint_error': np.float64(5.8770535105168165e-09)}
+{'lam': 0.775, 'noise': 1.0, 'total': 2000, 'all9': 1954, 'three': 46, 'unresolved': 0, 'three_at_100': 46, 'three_tight': 46, 'max_constraint_error': np.float64(5.902366373433665e-09)}
+sample indices [165 168 230 260 280 325 354 406 476 508]
+{'lam': 0.755, 'noise': 1.0, 'total': 2000, 'all9': 1843, 'three': 157, 'unresolved': 0, 'three_at_100': 0, 'three_tight': 145, 'max_constraint_error': np.float64(5.215277654180284e-09)}
+{'lam': 0.79, 'noise': 1.0, 'total': 2000, 'all9': 1996, 'three': 4, 'unresolved': 0, 'three_at_100': 4, 'three_tight': 4, 'max_constraint_error': np.float64(6.467976265689401e-09)}
+{'lam': 0.805, 'noise': 1.0, 'total': 2000, 'all9': 2000, 'three': 0, 'unresolved': 0, 'three_at_100': 0, 'three_tight': 0, 'max_constraint_error': np.float64(7.082865516316872e-09)}

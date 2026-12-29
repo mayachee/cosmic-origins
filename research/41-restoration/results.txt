@@ -1,0 +1,23 @@
+H, M, f, thermal Tc, Tmax, T at 50 lifetimes 0.49515792979387957 3.9612634383510366 39.61263438351036 79.22526876702072 14836773.699705228 100353.0097976874
+Cold bias, needed, ratio, parent yield, baryon target 0.00047746482927568613 0.00034840050972056736 1.3704481364238934 7.043986377677955e-07 8.698176765131204e-11
+First heating crossing, u 3.2318855897790285e-28 early plus late fractional upper bound on coherent charge under instant tracking 2.6432560639016024e-22
+Full-bath bound on |Y_D| and |Y_B| with c=28/79 6.486889892379875e-32 2.2991508479321077e-32
+Max temperature ratio avoiding restoration 5.339790871690302e-06
+Max ratio reaching target with perfect re-alignment 6.021910667193316e-05 effective threshold GeV 1315616.8057860932
+Max lambda avoiding restoration if xi=1 and M fixed 2.851336655338708e-13
+At fixed lambda, Tc in units of sphaleron freezeout 0.601558608709345
+Abrupt loss could meet target only if u_loss >= 1.3081796199370355
+Exponential loss needs rate/Gamma <= 0.3704481364238934 or rate <= 5.253777782349652e-07 GeV
+xi, best source, fraction of target 1.0 0.0 0.0
+xi, best source, fraction of target 0.001 0.0 0.0
+xi, best source, fraction of target 0.0001 0.35390037626723314 0.48500211113514435
+xi, best source, fraction of target 6.021910667193316e-05 0.7296883212300491 1.0
+xi, best source, fraction of target 1e-05 0.993232575355008 1.3611737319307748
+xi, best source, fraction of target 5.339790871690302e-06 0.9980892665062662 1.3678295752682033
+xi, best source, fraction of target 1e-06 0.9999333218803842 1.3703567575191258
+rate, maximal target coverage, runs reaching positive target (within 1e-10 relative) 0 1.3704481364238934 59
+rate, maximal target coverage, runs reaching positive target (within 1e-10 relative) 0.1 1.2458619422035395 57
+rate, maximal target coverage, runs reaching positive target (within 1e-10 relative) 0.3704481364238934 1.0 47
+rate, maximal target coverage, runs reaching positive target (within 1e-10 relative) 1 0.6852240682119467 0
+rate, maximal target coverage, runs reaching positive target (within 1e-10 relative) 10 0.12458619422035395 0
+rate, maximal target coverage, runs reaching positive target (within 1e-10 relative) 100 0.013568793429939538 0

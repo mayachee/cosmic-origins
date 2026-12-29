@@ -1,0 +1,8 @@
+p, initial order per pair, order used after 32 steps, P(>=29 hits) 0.5 0.0 0.0 1.2780074030160904e-06
+p, initial order per pair, order used after 32 steps, P(>=29 hits) 0.75 0.18872187554086717 6.039100017307749 0.025161472412912698
+p, initial order per pair, order used after 32 steps, P(>=29 hits) 0.9 0.5310044064107189 16.992141005143004 0.6003059024640341
+p, initial order per pair, order used after 32 steps, P(>=29 hits) 0.95 0.7136030428840436 22.835297372289396 0.9261945083563995
+p, initial order per pair, order used after 32 steps, P(>=29 hits) 1 1.0 32.0 1
+equilibrium one specified direction 1.2780074030160904e-06 reciprocal 782468.0808890508
+equilibrium earlier only, later only, both 1.2780057697131682e-06 1.2780057697131682e-06 1.6333029221639317e-12
+P(>=61 of 64 pairs match at one equilibrium snapshot) 2.3714212017689196e-15

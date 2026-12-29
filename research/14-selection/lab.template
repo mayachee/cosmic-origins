@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cosmic Origins 14 · How many dimensions grow?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:20px;background:#f3f7fa;color:#142f45;font:16px/1.5 system-ui}h1{font-size:clamp(27px,5vw,43px);line-height:1.12;margin:12px 0}b,small{color:#006c67}small{font-weight:700;letter-spacing:1px}section{background:white;border:1px solid #d3dfe8;padding:clamp(12px,3vw,24px);border-radius:18px;margin:16px 0}label{display:block;font-weight:600}input,select{width:100%;accent-color:#00776e;margin:10px 0}select,button{background:#ebf2f6;border:none;border-radius:9px;font:inherit;padding:10px;color:inherit}button{cursor:pointer;margin:4px 4px 0 0}button:hover{background:#cbece8}output{float:right;color:#00736b}h2{font-size:20px;margin:0 0 10px}p{margin:12px 0}.sm{color:#526679;font-size:14px}.row{display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center;margin:14px 0}.track{height:14px;background:#e6edf2;border-radius:6px;overflow:hidden}.bar{height:100%;background:#00726b}.alt{color:#91400c}.circle{display:inline-block;width:12px;height:12px;border-radius:50%;background:#00726b;margin:0 3px 0 0}.compact{background:white;border:2px solid #8296a9}.flex{display:flex;flex-wrap:wrap;gap:14px}.flex>*{flex:1;min-width:230px}#detail{font-variant-numeric:tabular-nums}
+</style>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 14 &nbsp; · &nbsp; OFFLINE LAB</small>
+<h1>Which dimensions keep growing?</h1>
+<p>Start with one circle and four spheres. The circle contributes one direction and each sphere contributes two. Try the same disturbance on five starting geometries.</p>
+<section>
+<label>Combined change in log radii (ε)<select id="size"><option value="7">0.0000001</option><option value="6">0.000001</option><option value="5">0.00001</option><option value="4" selected>0.0001</option><option value="3">0.001</option></select></label>
+<div id="plot"></div>
+<p class="sm">Bars count the 26 changes that preserved each original outcome. Flux integers label how much magnetic flux passes through each sphere. Each case uses its own starting radii. The counts give no probability for the real universe.</p>
+</section>
+<section><h2>Inspect one simulation</h2>
+<div class="flex"><label>Starting fluxes<select id="which"><option value="3">2, 4, 6, 8</option><option value="5">2, 4, 5, 5</option><option value="7">2, 3, 3, 3</option><option value="9">2, 2, 2, 2</option><option value="1" selected>2, 4, 7, 7</option></select></label>
+<label>Disturbance pattern <output id="id"></output><input type="range" id="pattern" min="1" max="26" value="1"></label></div>
+<div id="detail" aria-live="polite"></div>
+<button onclick="example(1,4,1)">Five survive</button><button onclick="example(9,6,1)">Nine become seven</button><button onclick="example(3,3,1)">Contraction</button></section>
+<p class="sm">This viewer displays 598 precomputed runs. The field phase was +90°, squeezing was 0.2 and the effective strength was 0.0001. Time is in model units. A contraction label means the total expansion rate reached −2. The calculations omit spatial ripples and the response of the vacuum. Details and reproduction scripts are in the archive.</p>
+<script>
+const data=@ROWS@,el=id=>document.getElementById(id),names={3:'2, 4, 6, 8',5:'2, 4, 5, 5',7:'2, 3, 3, 3',9:'2, 2, 2, 2',1:'2, 4, 7, 7'};
+function example(d,p,i){el('which').value=d;el('size').value=p;el('pattern').value=i;draw()}
+function draw(){
+const p=+el('size').value,d=+el('which').value,i=+el('pattern').value;
+el('id').textContent=i+' / 26';
+let html='';
+for(let k of [3,5,7,9,1]){
+ const a=data.filter(r=>r[0]===k&&r[1]===p),target=k===1?5:k,n=a.filter(r=>r[3]===target).length;
+ html+='<div class="row"><div><b>'+target+' growing</b><br><span class="sm">'+names[k]+'</span></div><div>'+(a.length?'<strong>'+n+' / 26</strong><div class="track"><div class="bar" style="width:'+100*n/26+'%"></div></div>':'No runs at this size')+'</div></div>';
+}
+el('plot').innerHTML=html;
+const r=data.find(r=>r[0]===d&&r[1]===p&&r[2]===i-1);
+if(!r){el('detail').textContent='No run here. Set ε to 0.00001 or larger for this geometry.';return}
+const count=r[3];
+el('detail').innerHTML=(count?'<b>'+count+' directions grew and '+(9-count)+' settled.</b><p>'+Array.from({length:9},(_,k)=>'<span class="circle '+(k<count?'':'compact')+'"></span>').join('')+'</p>Filled circles count growing directions.':'<strong class="alt">The total volume contracted rapidly.</strong>')+'<p>Simulation ended at t = '+r[4]+'.</p><p class="sm">Relative log-radius changes in units of ε, before a common correction to satisfy the constraint<br>'+r[5].map(x=>x.toFixed(4)).join(' &nbsp; · &nbsp; ')+'</p>'}
+for(const id of ['size','which','pattern'])el(id).oninput=draw;draw()
+</script></html>

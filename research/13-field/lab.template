@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cosmic Origins 13 | Quantum field lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:22px;background:#f3f7fa;color:#142f45;font:16px/1.5 system-ui}h1{font-size:clamp(27px,5vw,43px);line-height:1.12;margin:12px 0}b,small{color:#006c67}small{font-weight:700;letter-spacing:1px}section{background:white;border:1px solid #d3dfe8;padding:clamp(12px,3vw,24px);border-radius:18px;margin-top:20px}label{display:block;font-weight:600}input,select{width:100%;accent-color:#00776e;margin:10px 0}select,button{background:#ebf2f6;border:none;border-radius:9px;font:inherit;padding:10px;color:inherit}button{cursor:pointer;margin:4px 4px 0 0}button:hover{background:#cbece8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}output{color:#00736b;float:right}svg{display:block;width:100%;margin-top:8px}strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}h2{font-size:20px;margin:0 0 10px}#verdict{border-left:4px solid #00736b;padding-left:12px}p{margin:12px 0}.sm{color:#526679;font-size:14px}
+</style>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 13 &nbsp; · &nbsp; OFFLINE LAB</small><h1>When does a quantum pulse help?</h1>
+<p>Try the three phases. At 0° the curve dips below zero, then rises. At +90° it stays below zero at late times. The ending value tells us whether the field helps the spheres grow to first order.</p>
+<section><div class="grid"><label>Mass ratio μ and wave j<select id="mode"></select></label><label>Phase <output id="ph"></output><input type="range" id="angle" min="-180" max="180" step="1" value="90"></label><label>Squeezing <output id="sq"></output><input type="range" id="strength" min="0" max="0.8" step=".01" value=".2"></label></div>
+<button onclick="preset(-90)">−90°</button><button onclick="preset(0)">0°</button><button onclick="preset(90)">+90°</button><button onclick="resetLab()">Reset example</button>
+<p><b>Accumulated energy + pressure</b> · fixed geometry</p>
+<svg id="chart" viewBox="0 0 630 255" role="img" aria-label="Weighted integrated stress as a function of dimensionless time"></svg>
+<label>Time κt <output id="tm"></output><input id="t" type="range" min="0" max="240" value="200"></label>
+<div class="grid"><div>Instantaneous stress<strong id="inst"></strong></div><div>Accumulated so far<strong id="total"></strong></div><div>Late-time integral<strong id="end"></strong></div></div>
+<p id="verdict" aria-live="polite"></p><p id="opt" class="sm"></p></section>
+<section><h2>What if space responds?</h2><p id="coupled"></p><p>One circle plus one two-dimensional sphere gives three expanding directions. With other starting fluxes and different choices of sphere sizes, the same prescription also allowed five, seven and nine to grow.</p></section>
+<p class="sm">Phase changes the correlation between the field and its motion. Squeezing redistributes their quantum uncertainties. μ measures the effective mass in curvature units. j counts waves around the circle. The graph integrates the change in energy density plus circle pressure with weight 1/cosh(κt). Model units only. Values beyond the plotted interval are integrated through κt = 36. These calculations omit the response of the reference vacuum and other modes to geometry. See README.md in the research archive.</p>
+<script>
+const modes=@data@, el=id=>document.getElementById(id);
+el('mode').innerHTML=modes.map((m,i)=>'<option value="'+i+'">μ = '+m.mu+'   ·   j = '+m.j+'</option>').join('');
+function preset(a){el('angle').value=a;draw()}
+function resetLab(){el('mode').value=0;el('strength').value=.2;el('t').value=200;preset(90)}
+function fmt(x){return Math.abs(x)<1e-13?'0':(x>0?'+':'')+(Math.abs(x)<.0001?x.toExponential(2):x.toFixed(5))}
+function draw(){
+const m=modes[+el('mode').value],a=+el('angle').value,p=a*Math.PI/180,r=+el('strength').value,i=+el('t').value,s=Math.sinh(2*r),c=Math.cosh(2*r)-1;
+el('ph').textContent=a+'°';el('sq').textContent=r.toFixed(2);el('tm').textContent=(i/40).toFixed(3);
+const combine=([I,J,K])=>c*(I+J)+s*((I-J)*Math.cos(p)+2*K*Math.sin(p)),y=m.data.map(combine),end=combine(m.end),amp=Math.max(1e-7,...y.map(Math.abs))*1.1,X=i=>96+510*i/240,Y=v=>109-94*v/amp;
+let svg='<g font-family="system-ui" font-size="18" fill="#526579">';
+for(let v of [amp,0,-amp])svg+='<path stroke="'+(v?'#d7e2e9':'#586f84')+'" d="M96 '+Y(v)+'h510"/><text x="88" text-anchor="end" y="'+(Y(v)+6)+'">'+(v?v.toPrecision(2):0)+'</text>';
+for(let n=0;n<=6;n++)svg+='<text x="'+X(40*n)+'" text-anchor="middle" y="233">'+n+'</text>';
+el('chart').innerHTML=svg+'</g><polyline stroke="#00776e" fill="none" stroke-width="4" points="'+y.map((v,k)=>X(k)+','+Y(v)).join(' ')+'"/><path stroke="#bd661c" stroke-dasharray="5 5" d="M'+X(i)+' 14v190"/><circle fill="#bd661c" cx="'+X(i)+'" cy="'+Y(y[i])+'" r="6"/>';
+el('inst').textContent=fmt(combine(m.data[i].slice(3)));el('total').textContent=fmt(y[i]);el('end').textContent=fmt(end);
+el('verdict').textContent=Math.abs(end)<1e-11?'No resolved net effect.':end<0?'The integrated source favors outward motion. Its sign alone cannot guarantee expansion.':'The integrated source opposes outward motion from rest, even if part of the curve falls below zero.';
+const [I,J,K]=m.end;el('opt').textContent='Lowest possible integral for this oscillator ≈ '+fmt(2*Math.sqrt(I*J-K*K)-I-J)+'. A single oscillator has a finite limit on how negative this can be.';
+el('coupled').textContent=m.mu===1&&m.j===0&&r===.2&&a%45===0?(a>0&&a<180?'Three directions grew and the other six approached fixed sizes.':'The total volume reached the rapid contraction threshold.')+' This is a separate simulation at coupling 0.0001 with fluxes (2, 4, 6, 8).':'Only the fixed geometry was evaluated here. For a coupled example, press Reset example and select one of the three phases.';
+}
+for(let id of ['mode','angle','strength','t'])el(id).oninput=draw;draw()
+</script></html>

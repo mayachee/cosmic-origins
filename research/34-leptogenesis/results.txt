@@ -1,0 +1,4 @@
+Optimistic absolute bias limit 9.856504105473107e-05
+Decay scale in GeV, maximum fraction of target 1000000.0 0.28290728143246574
+Decay scale in GeV, maximum fraction of target 3534804.4816359156 1.0000000000000002
+Decay scale in GeV, maximum fraction of target 4000000.0 1.1315967534378986

@@ -1,0 +1,27 @@
+Barrier/F^2 GeV^2 and barrier fraction of background 0.2023540160952163 0.00010615614426644957
+hill slope alpha, end, handoff 3.0145124097994795 46.55831900718434 8.0
+Mode, error versus exact integration at N=13 1.0 3.087918850683988e-11
+Mode, error versus exact integration at N=13 3.0 2.6945624942049732e-11
+Mode, error versus exact integration at N=13 10.0 9.695593028774953e-12
+Mode, error versus exact integration at N=13 50.0 8.973148245750582e-10
+Mode, error versus exact integration at N=13 250.0 2.2718212111225038e-08
+RMS wave number, gradient to hill force scale at handoff 3.453993631010216 1.0422239206041274e-07
+RMS fractional field correction at handoff 1.3441685701446686e-07
+Seed in sigma, first 90% N, final angular residual 0.01 14.81029804606331 1.1102230246251565e-16
+Seed in sigma, first 90% N, final angular residual 1.0 13.282631359066846 1.1102230246251565e-16
+Seed in sigma, first 90% N, final angular residual 3.0 12.918190235820324 1.1102230246251565e-16
+Tested range base max initial angle, maximum sampled residual energy/barrier 2.438536021618793e-07 2.0406816010693662e-44
+Tested range longer max initial angle, maximum sampled residual energy/barrier 2.3787379634190176e-07 1.2867667986680418e-43
+Tested range shorter max initial angle, maximum sampled residual energy/barrier 1.0911685640354528e-07 2.0298267313900433e-43
+Tested range heavy max initial angle, maximum sampled residual energy/barrier 2.2545532359667585e-07 1.2920589718946744e-42
+Tested range delay1 max initial angle, maximum sampled residual energy/barrier 2.6943679070552e-07 2.195014374087037e-42
+Tested range delay2 max initial angle, maximum sampled residual energy/barrier 2.8449330867523287e-07 1.399251254000817e-38
+Tested range late max initial angle, maximum sampled residual energy/barrier 2.9320573967918116e-07 3.796034389281956e-37
+Tested range highK max initial angle, maximum sampled residual energy/barrier 2.220523406826212e-07 2.126945615473883e-43
+Parent mass span GeV, relative span and maximal additional energy/barrier 1.1060219697511777e-06 1.1060219697511777e-18 1.0418821985236079e-14
+Positive well interval in radians from energy bound 0.43001608124145996 0.4300161258234476
+Sample source ratios at extremes of response 0.9999999605710536 1.000000039428943
+Gamma, Tpeak, equilibrium hill restoration coefficient, conservative survival coefficient 1.418222219462835e-06 14836773.699705228 2.0194171175931867e-14 5.048542793982913e-15
+Integrated exponential decay weight through u=50 1.0000000000000002
+Idealized decay-weighted net baryons and dark charge on positive branch 8.698176765131204e-11 -2.4541284444477325e-10
+PASS

@@ -1,0 +1,4 @@
+0.05 mismatched counts 0 of 120 max abs difference in largest radius 0.007774274137005932
+0.0125 mismatched counts 0 of 120 max abs difference in largest radius 0.005663382169445175
+0.003125 mismatched counts 0 of 120 max abs difference in largest radius 0.0006744138944334566
+Maximum adaptive constraint error 2.5865531938507047e-10

@@ -1,0 +1,9 @@
+RK45 checks 47 max time change 2.0543694745356333e-08
+3 1e-05 0.0001 Counter({'target': 52})
+3 0.0001 0.0001 Counter({'target': 52})
+5 1e-05 0.0001272114066193914 Counter({'target': 52})
+5 0.0001 0.0001272114066193914 Counter({'contract': 45, 'target': 7})
+7 1e-05 0.00013075700486468074 Counter({'contract': 51, 'target': 1})
+7 0.0001 0.00013075700486468074 Counter({'contract': 52})
+9 1e-05 0.0005580843342628454 Counter({'contract': 52})
+9 0.0001 0.0005580843342628454 Counter({'contract': 52})

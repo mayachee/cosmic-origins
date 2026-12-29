@@ -1,0 +1,6 @@
+eps 0.001 changes 0 max errors 1.63677902432e-06 8.60415072523e-08
+signs / states [(-1, -1, np.int64(1000)), (-1, 0, np.int64(0)), (-1, 3, np.int64(0)), (1, -1, np.int64(0)), (1, 0, np.int64(0)), (1, 3, np.int64(1000))]
+eps 0.01 changes 0 max errors 1.64460688268e-06 8.64626912289e-08
+signs / states [(-1, -1, np.int64(1000)), (-1, 0, np.int64(0)), (-1, 3, np.int64(0)), (1, -1, np.int64(5)), (1, 0, np.int64(0)), (1, 3, np.int64(995))]
+eps 0.1 changes 0 max errors 2.3131132183e-06 1.22559863591e-07
+signs / states [(-1, -1, np.int64(1000)), (-1, 0, np.int64(0)), (-1, 3, np.int64(0)), (1, -1, np.int64(37)), (1, 0, np.int64(0)), (1, 3, np.int64(963))]

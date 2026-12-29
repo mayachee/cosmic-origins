@@ -1,0 +1,6 @@
+Max absolute density error for independent basis 1.1206313654810174e-14
+Max absolute CDF error for quadrature 5.84601811404184e-15
+Max absolute conditional discrepancy 7.23643367450677e-13
+State counts, normalizations and 512-pattern tests passed.
+CDF vs Simpson, b = 0 max discrepancy 4.9976356386594034e-11
+CDF vs Simpson, b = 1 max discrepancy 6.846765376877784e-10

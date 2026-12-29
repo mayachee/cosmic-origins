@@ -1,0 +1,10 @@
+Gauge invariance and exchange symmetry passed.
+sign(X), branch, determinant of fermion mass matrix: 1 1 8*f**4*g**2*h**2*k**2*l**2*v**4
+sign(X), branch, determinant of fermion mass matrix: 1 -1 8*f**4*g**2*h**2*k**2*l**2*v**4
+sign(X), branch, determinant of fermion mass matrix: -1 1 8*f**4*g**2*h**2*k**2*l**2*v**4
+sign(X), branch, determinant of fermion mass matrix: -1 -1 8*f**4*g**2*h**2*k**2*l**2*v**4
+Previous D magnitude without a compensating term (GeV^2): 4.325824053968464
+New active field magnitudes (GeV): 4.325824053968464
+Cold dark to baryonic mass ratio: 5.357142857142857
+Illustrative combined dark mass per net baryon (GeV): 5.026446428571428
+Stationary clock example passed at 101 phases.

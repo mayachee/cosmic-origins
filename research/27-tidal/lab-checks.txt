@@ -1,0 +1,1 @@
+PASS. Mock document. All presets, zero wavenumber, expansion, 4816 table values and normalized correlations.

@@ -1,0 +1,2 @@
+400 direct integrals, max absolute error 3.5416114485542494e-14
+PASS. Normalization, cancellation, peak, small y, matter-era average.

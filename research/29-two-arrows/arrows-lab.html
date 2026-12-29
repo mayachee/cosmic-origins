@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 29 | Two arrows of time</title>
+<style>
+*{box-sizing:border-box}body{max-width:790px;margin:auto;color:#122d45;background:#f5f9fb;padding:20px;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.1;letter-spacing:-.04em;margin:.4em 0}h2{font-size:21px;margin:0 0 10px}
+small,b,output,a{color:#00695f;font-weight:700}small{letter-spacing:1.3px}p{margin:10px 0}
+section{padding:clamp(14px,3vw,24px);background:white;border:1px solid #d8e6ed;border-radius:18px;margin:18px 0}
+select,button{border:1px solid #b5cbd4;color:inherit;background:#f4f9fb;border-radius:9px;font:inherit;font-weight:550;padding:9px}
+select{width:100%;margin:6px 0}button{cursor:pointer;flex:1}button:hover{background:#dcefeb}
+label,summary{font-weight:650}summary{cursor:pointer}input{width:100%;accent-color:#00695f;margin:9px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row div{flex:1;min-width:92px}output{float:right}
+svg{width:100%;display:block;margin-top:4px}svg text{font:20px system-ui;fill:#456075}
+.sub{color:#465e73;font-size:14px}.stats{padding:12px 0;border-block:1px solid #dbe7ec;margin:12px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(18px,4vw,26px)}.orange{color:#a84313}
+@media(max-width:490px){body{padding:10px}button{font-size:14px;padding:9px 5px}svg text{font-size:25px}}
+.stats div{min-width:115px}h3{font-size:17px;margin:14px 0 0}button{min-width:90px}output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 29 &nbsp; · &nbsp; MODEL EXPERIMENT</small>
+<h1>Can records pick a direction of time?</h1>
+<p>Imagine two rings passing through a gate. One carries random signals. The other carries pairs of memory bits. A signal of 1 flips the first bit of a pair. A signal of 0 leaves it alone. Repeating the same interaction undoes it.</p>
+<div class="row"><button id="eq">Equilibrium</button><button id="prepared">Hidden order</button><button id="flip">Reflect time</button></div>
+<section>
+<h2>1 &nbsp; Hide order inside random bits</h2>
+<p>Each bit is equally likely to be 0 or 1. What matters is how often the two bits agree before the gate acts.</p>
+<label for="prob">Pair agreement at time zero</label><output id="pct"></output>
+<input id="prob" type="range" min="50" max="100" step="1" value="95">
+<div class="row stats"><div>00<b id="aa"></b></div><div>01<b id="ab"></b></div><div>10<b id="ba"></b></div><div>11<b id="bb"></b></div></div>
+<p class="sub">Read a matching pair as 0 and a mismatched pair as 1. If a pair started out matching, this always recovers the signal after one crossing.</p>
+<label for="size">Signals compared in each direction</label>
+<select id="size"><option>8</option><option>16</option><option selected>32</option><option>64</option><option>128</option></select>
+</section>
+<section>
+<h2>2 &nbsp; Look both ways in time</h2>
+<p>At the selected step, compare current memory pairs with the signals at their previous or upcoming gate crossings. The vertical axis shows average accuracy over many possible histories.</p>
+<b>Earlier signals</b> &nbsp; · &nbsp; <b class="orange">Later signals (dashed)</b>
+<svg viewBox="0 0 675 260" role="img" aria-label="Earlier and later agreement curves reflected across time zero">
+<path d="M102 25H640 M102 110H640 M102 195H640" fill="none" stroke="#d5e4ea"/>
+<g text-anchor="end"><text x="93" y="32">100%</text><text x="93" y="117">75%</text><text x="93" y="202">50%</text></g>
+<g text-anchor="middle"><text id="min" x="102" y="239"></text><text x="371" y="239">0</text><text id="max" x="640" y="239"></text></g>
+<path d="M371 25V195" stroke="#a3b6c4" stroke-dasharray="5 5"/>
+<path id="past" fill="none" stroke="#00766c" stroke-width="5"/>
+<path id="future" fill="none" stroke="#b54b19" stroke-width="4" stroke-dasharray="10 8"/>
+<path id="cursor" stroke="#132d43" stroke-width="2"/>
+<circle id="pc" r="6" fill="#00766c"/><circle id="fc" r="6" fill="#b54b19"/>
+</svg>
+<label for="tick">Time in steps</label><output id="now"></output>
+<input id="tick" type="range" min="-32" max="32" value="32">
+<div class="row stats" aria-live="polite"><div>Earlier signals<b id="e"></b></div><div>Later signals<b id="l" class="orange"></b></div></div>
+<p id="msg"></p>
+<p class="sub">Negative times are histories consistent with the same condition at zero. A correlation with a later signal on that side does not allow anyone to send a message backwards.</p>
+<h3>Where is the information?</h3>
+<div style="height:19px;margin-top:12px;background:#315369;border-radius:5px;overflow:hidden" id="bar"><div id="used" style="height:100%;background:#8cd0c7"></div></div>
+<div class="row stats"><div>In signal records<b id="spent"></b></div><div>Within unused pairs<b id="remaining"></b></div></div>
+<p class="sub">The total amount of order is fixed by the preparation. The gate changes where that order is stored. The model uses Shannon information measured in bits.</p>
+</section>
+<section>
+<h2>3 &nbsp; Could chance fool us?</h2>
+<p id="question"></p>
+<div class="stats row"><div>At equilibrium<b id="chance"></b></div><div>After a full window of crossings<b id="selected"></b></div></div>
+<p>These are probabilities for one direction chosen in advance. At equilibrium the opposite direction is equally likely to pass. Searching many windows increases the chance of finding a match.</p>
+<details><summary>What this test assumes</summary>
+<p>Signals are independent fair bits. Memory pairs are independent of other pairs at time zero. Each ring can move either way. Its direction reverses under time reversal. The simulator displays the exact ensemble averages for the first window on either side of the reference time.</p>
+<p>For K signals, step t and initial pair agreement p, earlier accuracy is ½ + (p−½) max(t,0)/K. Later accuracy uses −t instead. The equilibrium threshold uses a binomial tail with success probability ½. A complete window after preparation uses p.</p>
+<p>A finite reversible register cannot establish how the real universe began. The model contains no gravity and assumes time from the start.</p></details>
+</section></main>
+<script>
+const el=id=>document.getElementById(id);
+function info(p){return 1+p*Math.log2(p)+(p===1?0:(1-p)*Math.log2(1-p))}
+function scores(t,p,k){return [.5+(p-.5)*Math.max(0,t)/k,.5+(p-.5)*Math.max(0,-t)/k,Math.abs(t)*info(p),2*k*info(p)]}
+function hit(k,p,m){
+ let sum=0,c=1;
+ for(let j=0;j<=k-m;j++){sum+=c*p**(k-j)*(1-p)**j;c*=(k-j)/(j+1)}
+ return sum
+}
+const pct=x=>(100*x).toFixed(1)+'%';
+const odds=x=>x<.0001?(x*100).toExponential(3)+'%':(x*100).toFixed(3)+'%';
+function render(){
+ const p=+el('prob').value/100,k=+el('size').value,t=+el('tick').value;
+ const [e,l,d,b]=scores(t,p,k);
+ const put=(id,x)=>el(id).textContent=x;
+ put('pct',pct(p));put('aa',pct(p/2));put('bb',pct(p/2));put('ab',pct((1-p)/2));put('ba',pct((1-p)/2));
+ put('min',-k);put('max',k);put('now',t);put('e',pct(e));put('l',pct(l));
+ const Y=v=>195-(v-.5)*340,X=371+269*t/k;
+ el('past').setAttribute('d','M102 195H371L640 '+Y(p));
+ el('future').setAttribute('d','M102 '+Y(p)+'L371 195H640');
+ el('cursor').setAttribute('d','M'+X+' 25V195');
+ for(const [id,val] of [['pc',e],['fc',l]]){el(id).setAttribute('cx',X);el(id).setAttribute('cy',Y(val))}
+ put('msg',p===.5?'No preparation. The memory is equally uninformative in both directions.':t===0?'The pairs have internal order, but none of it has become a record at this instant.':t>0?'The record agrees more often with earlier signals. Reflect time to see the matching history.':'The record agrees more often with later signals. The special condition lies ahead at time zero.');
+ el('bar').style.background=b?'#315369':'#e5edf2';el('used').style.width=(b?100*d/b:0)+'%';
+ put('spent',d.toFixed(2)+' bits');put('remaining',(b-d).toFixed(2)+' bits');
+ const m=Math.ceil(.9*k);
+ put('question','What is the chance of at least '+m+' matches out of '+k+' in a specified direction? This comparison uses a complete window, regardless of the time slider.');
+ put('chance',odds(hit(k,.5,m)));put('selected',odds(hit(k,p,m)));
+}
+function range(t){const k=+el('size').value;el('tick').min=-k;el('tick').max=k;el('tick').value=t;render()}
+el('size').oninput=()=>range(+el('size').value);
+el('prob').oninput=el('tick').oninput=render;
+el('eq').onclick=()=>{el('prob').value=50;render()};
+el('prepared').onclick=()=>{el('prob').value=95;range(+el('size').value)};
+el('flip').onclick=()=>range(-el('tick').value);
+render();
+</script></html>

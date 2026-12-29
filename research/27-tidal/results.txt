@@ -1,0 +1,9 @@
+First maximum y, G and wavelength/R 3.3420936573656936 4.601877180526073 1.88001473068595
+First cancellation y and wavelength/R 5.76345919689455 1.0901760717877684
+y, G, G averaged over doubling of a, retained with noise 0.01 (instantaneous) 0.0078125 6.103489015828704e-05 2.933134056417996e-05 0.006103375333654085
+y, G, G averaged over doubling of a, retained with noise 0.01 (instantaneous) 0.01 9.999928571627001e-05 4.805639319471235e-05 0.009999428619836716
+y, G, G averaged over doubling of a, retained with noise 0.01 (instantaneous) 0.1 0.009992859126683542 0.004803729379055033 0.7068541779278315
+y, G, G averaged over doubling of a, retained with noise 0.01 (instantaneous) 1 0.9305257801706087 0.4616120504302651 0.9999422601608837
+y, G, G averaged over doubling of a, retained with noise 0.01 (instantaneous) 3.3420936573656936 4.601877180526073 3.388318565544271 0.9999976389867787
+y, G, G averaged over doubling of a, retained with noise 0.01 (instantaneous) 5.76345919689455 2.0816681711721685e-16 3.723553499158272 2.0816681711721685e-14
+y, G, G averaged over doubling of a, retained with noise 0.01 (instantaneous) 7 -2.0139940619070127 2.399892465284598 -0.9999876733347356

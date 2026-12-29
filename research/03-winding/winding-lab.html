@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins | Moving string segments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1728;color:#f7f8fa;font:16px/1.5 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:28px 21px}header{color:#7ee1ce;font-size:12px;font-weight:750;letter-spacing:2px}h1{font-size:clamp(28px,4.8vw,42px);line-height:1.1;margin:12px 0}h2{font-size:22px;line-height:1.26}p{color:#c8d3e5}section{padding:18px;background:#152d46;border-radius:14px;margin:17px 0}label{display:block}select,button{font:inherit;color:#f7f8fa;background:#213b56;border:1px solid #557393;border-radius:7px;padding:8px;cursor:pointer}button{font-size:14px;margin:4px 6px 5px 0}select{width:100%;margin-top:6px}input{display:block;width:100%;accent-color:#7ee1ce;margin:16px 0}output{font-weight:700;color:#ffcf8b}.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px}small{color:#b8cce0;font-size:14px}strong{color:#80e6d0}.line{height:16px;background:#27425e;border-radius:4px;overflow:hidden}.line i{height:100%;display:block}.row{display:grid;grid-template-columns:20px 1fr 68px;gap:7px;align-items:center;margin:4px 0}.num{font-variant-numeric:tabular-nums;text-align:right}summary,a{color:#8adfd1;cursor:pointer}details{margin:18px 0}.big{font-weight:700;font-size:26px;display:block}#bars{margin:15px 0}@media(max-width:510px){main{padding:20px 13px}section{padding:14px}.cols{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; STRING GEOMETRY</header>
+<h1>Why stop at three dimensions?</h1>
+<p>Two moving string segments can meet only if they reach the same place at the same time. More spatial directions give them more ways to miss. This experiment tests how much that matters.</p>
+<section>
+<label for="tries">Independent attempts per stage &nbsp; <output id="n"></output></label>
+<input id="tries" type="range" min="0" max="5" step="any" value="2.47712125472">
+<button id="few">10 attempts</button><button id="medium">300</button><button id="many">30,000</button>
+<div class="cols">
+<label for="width">Contact range as a share of length<select id="width"><option value="0">Zero</option><option value=".001">0.1%</option><option value=".01" selected>1%</option><option value=".05">5%</option><option value=".1">10%</option><option value=".2">20%</option></select></label>
+<label for="orientation">Segment orientations<select id="orientation"><option value="0">Independent random directions</option><option value="1">Parallel or antiparallel</option></select></label></div>
+<label for="radius" style="margin-top:12px">Radius of the initial offset region<select id="radius"><option value="2">2 segment lengths</option><option value="3">3 segment lengths</option></select></label>
+</section>
+<h2>1. Chance of contact in a single attempt</h2>
+<div class="cols"><section>Three dimensions<strong class="big" id="p3"></strong></section><section>Four dimensions<strong class="big" id="p4"></strong></section></div>
+<h2>2. What happens if we add a stopping rule?</h2>
+<p>Start at stage one. A single contact counts as success. On success, advance to the next stage with a fresh set of attempts. Stop at the first failed stage and count the stages passed. Nine is the maximum tested.</p>
+<section><small>Probability for each number of successful stages</small><div id="bars"></div>
+<div id="mode" aria-live="polite"></div></section>
+<p>At a nonzero contact range, even a rare encounter can occur given enough attempts. The stopping rule is an assumption. These percentages describe this game of chance. They cannot estimate the probability of a universe like ours.</p>
+<details><summary>Where does three come from?</summary><p>One sliding position on each segment and one shared time give three variables. In three dimensions there are three coordinates to match. In four dimensions four coordinates must match, so a perfect meeting generally fails. In the parallel case, both sliding positions move along the same direction and one independent variable is lost.</p></details>
+<details><summary>What is missing from the physics?</summary><p>These straight segments are local proxies. Real wound strings are extended objects wrapping compact directions. Contact can lead to reconnection or annihilation under appropriate conditions. Geometry alone omits winding numbers, quantum scattering, expansion, the rate of new encounters and the evolution of compact directions.</p></details>
+<small>Research background &nbsp; <a href="https://arxiv.org/abs/0908.0955">Winding dynamics</a> · <a href="https://arxiv.org/abs/1212.2115">Repeated fluctuations</a> · <a href="https://arxiv.org/abs/hep-th/0409121">Sensitivity to initial conditions</a></small></main>
+<script>
+const c=[[[0.5, 0.7500000000000001], [0.25, 0.47746482927568595, 0.15198177546350666], [0.125, 0.28125, 0.140625, 0.011718750000000005], [0.0625, 0.15915494309189535, 0.10132118364233776, 0.014334015303644213], [0.03125, 0.08789062499999999, 0.06591796875000001, 0.012359619140625003], [0.015625, 0.04774648292756861, 0.04052847345693511, 0.009173769794332303], [0.0078125, 0.025634765624999993, 0.024032592773437493, 0.006258487701416011], [0.00390625, 0.013641852265019605, 0.013895476613806327, 0.004043947501175057], [0.001953125, 0.007209777832031249, 0.007885694503784178, 0.002515618689358233]], [[0.5, 0.7500000000000001], [0.25, 0.47746482927568595, 0.10132118364233778], [0.125, 0.28125, 0.09375, 0.0], [0.0625, 0.15915494309189535, 0.0675474557615585, 0.0], [0.03125, 0.08789062499999999, 0.04394531250000001, 0.0], [0.015625, 0.04774648292756861, 0.02701898230462341, 0.0], [0.0078125, 0.025634765624999993, 0.016021728515624997, 0.0], [0.00390625, 0.013641852265019605, 0.009263651075870885, 0.0], [0.001953125, 0.007209777832031249, 0.005257129669189451, 0.0]]];
+const $=x=>document.getElementById(x);
+function model(m,w,par,r){
+const p=c[par].map((row,i)=>row.reduce((sum,a,j)=>sum+a*w**(i+1-j),0)*(2/r)**(i+1));
+let q=[],remaining=1;
+for(let v of p){let t=m*Math.log1p(-v);q.push(remaining*Math.exp(t));remaining*=-Math.expm1(t)}
+q.push(remaining);return {p,q};
+}
+function draw(){
+const m=Math.round(10**Number($('tries').value));
+let {p,q}=model(m,+$('width').value,+$('orientation').value,+$('radius').value);
+$('n').textContent=m.toLocaleString('en-US');
+$('p3').textContent=(100*p[2]).toFixed(5)+'%';$('p4').textContent=(100*p[3]).toFixed(5)+'%';
+const label=v=>v===0?'0%':v<.0005?'&lt;0.05%':(v*100).toFixed(1)+'%';
+$('bars').innerHTML=q.map((v,d)=>'<div class="row"><span>'+d+'</span><div class="line"><i style="width:'+v*100+'%;background:'+(d===3?'#ffcb83':'#80e6d0')+'"></i></div><div class="num">'+label(v)+'</div></div>').join('');
+$('mode').innerHTML='Most likely number of stages passed &nbsp; <strong>'+q.indexOf(Math.max(...q))+'</strong>';}
+for(const id of ['tries','width','orientation','radius'])$(id).oninput=draw;
+for(const [name,m] of [['few',10],['medium',300],['many',30000]])$(name).onclick=()=>{$('tries').value=Math.log10(m);draw()};
+draw();
+</script></body></html>

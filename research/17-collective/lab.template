@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic Origins 17 | Collective fluctuations</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:885px;padding:20px;background:#f4f7fb;color:#152e47;font:16px/1.52 system-ui}section{background:white;border:1px solid #d9e2ed;border-radius:18px;padding:clamp(14px,3vw,24px);margin:20px 0}small,b{color:#00685f}small{font-weight:750;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.12;margin:14px 0}h2{font-size:21px;margin:0 0 10px}
+label{display:block;font-weight:650}input,select{margin:9px 0;display:block;width:100%;accent-color:#00776e}select,button{background:#edf2f8;border:none;border-radius:9px;padding:10px;font:inherit;color:inherit}button{cursor:pointer;margin:3px 0}button:hover{background:#cdebe6}output{float:right;color:#006c66}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.note{font-size:14px;color:#49627a}.well{margin:13px 0;padding:15px;background:#eff5f7;border-radius:13px}strong{display:block;font-variant-numeric:tabular-nums;font-size:22px}.muted{color:#934410}svg{width:100%;display:block}i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:5px;background:#006c66}.fixed{background:white;border:2px solid #93a3b4}
+</style>
+<small>COSMIC ORIGINS &nbsp; / &nbsp; 17 &nbsp; · &nbsp; OFFLINE LAB</small>
+<h1>Can many fields produce a steady signal?</h1>
+<p>Each field has an internal record with two possible signs. Interactions encourage the records to agree. Try averaging over every sign, then look at just the half of the state where positive signs are in the majority.</p>
+<section><h2>1 &nbsp; Compare the groups</h2>
+<div class="grid"><label>Field modes <output id="count"></output><input id="size" type="range" min="0" max="13" value="13"></label><label>Strength of mixing<select id="coupling"><option value="0">Independent records</option><option value="1">h/J = 0.25</option><option value="2" selected>h/J = 0.50</option><option value="3">h/J = 0.75</option><option value="4">h/J = 0.80</option><option value="5">h/J = 0.85</option><option value="6">h/J = 1</option><option value="7">h/J = 1.25</option></select></label>
+<label>Include<select id="sector"><option value="branch">Positive majority</option><option value="opposite">Negative majority</option><option value="all">Both groups</option></select></label></div>
+<div class="well grid" id="moments"></div>
+<svg id="graph" viewBox="0 0 660 98" role="img" aria-label="Mean and one standard deviation of average weighted stress. The scale adapts to the selection."></svg>
+<p class="note">Dot = average weighted stress. Line = one standard deviation on either side. The scale adjusts automatically. Negative values favor expansion in the initial calculation.</p>
+<div aria-live="polite" id="explain"></div>
+<button onclick="demo(0,'all')">Independent</button> <button onclick="demo(2,'all')">All interacting records</button> <button onclick="demo(2,'branch')">Positive majority</button>
+<p class="note">Lower h/J encourages stronger agreement. This panel uses the largest-volume start with fluxes (0, 2, 4, 6). Geometry results appear only for simulated settings.</p></section>
+<section><h2>2 &nbsp; Compare starting geometries</h2>
+<p>This separate test fixes 65,535 modes and h/J = 0.50. Rank orders the starting geometries by internal volume. The two groups have equal weight in the prepared state.</p>
+<label>Starting geometry <output id="rankout"></output><input id="rank" type="range" min="1" max="118" value="1"></label>
+<div id="detail" class="well" aria-live="polite"></div>
+<button onclick="choose(1)">Largest volume</button> <button onclick="choose(77)">Contraction case</button> <button onclick="choose(118)">Smallest volume</button>
+<p class="note">Filled dots count growing dimensions. For every starting geometry, both the negative majority and the unconditional average reached rapid contraction. Only the positive majority is displayed here.</p>
+</section><p class="note">The model couples internal sign records during preparation. Gravity later responds to the mean stress of whichever group is included. This assumption does not demonstrate how separate classical universes form. The simulations do not predict cosmic probabilities.</p>
+<script>
+const [S,G,C]=@DATA@,el=id=>document.getElementById(id),fmt=x=>Number(x).toFixed(6)
+function demo(k,s){el('coupling').value=k;el('size').value=13;el('sector').value=s;draw()}
+function choose(i){el('rank').value=i;draw()}
+function draw(){
+ const sector=el('sector').value,k=+el('coupling').value,index=+el('size').value,s=S[14*k+index],m=+s[sector+'_mean'],sd=+s[sector+'_sd']
+ el('count').textContent=Number(s.N).toLocaleString('en-US')
+ el('moments').innerHTML='<div>Mean<strong>'+fmt(m)+'</strong></div><div>Standard deviation<strong>'+fmt(sd)+'</strong></div><div>Spread / |mean|<strong>'+(100*sd/Math.abs(m)).toFixed(1)+'%</strong></div>'
+ const range=(Math.abs(m)+sd)*1.16,X=x=>330+x*285/range,c=m<0?'#006c66':'#974517'
+ el('graph').innerHTML='<path d="M45 40H615" stroke="#9aafc3"/><path d="M330 10V62" stroke="#1b3247" stroke-dasharray="5 4"/><path d="M'+X(m-sd)+' 40H'+X(m+sd)+'" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/><circle cx="'+X(m)+'" cy="40" r="9" fill="'+c+'" stroke="white" stroke-width="2"/><g font-size="17" text-anchor="middle" fill="#405b73"><text x="48" y="88">−'+range.toFixed(3)+'</text><text x="330" y="88">0</text><text x="612" y="88">+'+range.toFixed(3)+'</text></g>'
+ const r=C.find(v=>+v.J===+s.J&&+v.h===+s.h&&+v.sector===({branch:1,opposite:-1,all:0})[sector])
+ el('explain').innerHTML=index===13&&r?'<b>Mean-source simulation</b> &nbsp; '+outcome(r):'Only the weighted stress is shown for this size. Choose 65,535 to see the geometry simulation.'
+ const id=+el('rank').value,g=G[id-1];el('rankout').textContent=id+' / 118'
+ el('detail').innerHTML='Magnetic fluxes &nbsp; '+g.flux.split(' ').join(' · ')+'<strong>'+outcome(g)+'</strong>'+(g.outcome==='contract'?'':'<p>'+Array.from({length:9},(_,i)=>'<i class="'+(i<+g.outcome?'':'fixed')+'"></i>').join('')+'</p>')+'Mean '+fmt(g.branch_mean)+' &nbsp; · &nbsp; Spread '+fmt(g.branch_sd)
+}
+function outcome(r){return r.outcome==='contract'?'Rapid contraction':r.outcome+' dimensions grow'}
+for(let key of ['size','sector','coupling','rank'])el(key).oninput=draw;draw()
+</script></html>

@@ -1,0 +1,6 @@
+Tension, independent integral, split, split/barrier 8.319263869513045e+32 8.319263869513038e+32 3.87263503006637e+16 8.364784767560221e-17
+Split redone from high precision shifted minima 3.8726350300663704e+16
+Hypothetical scaling requirement, actual divided by required 1.5563619490593384e+29 2.488261186549171e-13
+H_v, T_eq, geometric radius at end GeV^-1, conservative light fraction 4.6659887986230626e-11 5735.875330036267 3.386931547813028e+19 6.327758396533455e-10
+Equality ln a, light fraction at equality, asymptotic estimate and upper tail 13.690743106574812 6.694420046561629e-16 1.334000067005967e-15 3.6381587783939618e-28
+PASS. Homogeneous expansion bound, no nucleation or thermal restoration assumed.

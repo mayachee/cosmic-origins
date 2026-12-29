@@ -1,0 +1,6 @@
+36 small systems checked against exhaustive binary strings. All 825 cutoffs passed.
+Three-bit spectral shell plus geometry filter. Max deviation 3.885780586188048e-16
+Full small-system exponential vs binomial kernel. Max error 5.551115123125783e-16
+512-state check at J=76. Max error 7.771561172376096e-16
+blank dual optimization vs root, cost discrepancy 1.7625367831897165e-10
+majority dual optimization vs root, cost discrepancy 7.154152825705751e-10

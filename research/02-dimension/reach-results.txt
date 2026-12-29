@@ -1,0 +1,12 @@
+4096 Line within 2, 6, 12: 17 57 117
+4096 Sheet within 2, 6, 12: 21 157 601
+4096 Cubic grid within 2, 6, 12: 25 377 2238
+4096 Two-row strip within 2, 6, 12: 37 188 393
+46656 Line within 2, 6, 12: 17 57 117
+46656 Sheet within 2, 6, 12: 21 157 601
+46656 Cubic grid within 2, 6, 12: 25 377 2625
+46656 Two-row strip within 2, 6, 12: 37 188 393
+262144 Line within 2, 6, 12: 17 57 117
+262144 Sheet within 2, 6, 12: 21 157 601
+262144 Cubic grid within 2, 6, 12: 25 377 2625
+262144 Two-row strip within 2, 6, 12: 37 188 393

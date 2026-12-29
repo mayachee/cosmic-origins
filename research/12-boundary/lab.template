@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 12 · How does expansion begin?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:790px;padding:clamp(14px,4vw,40px);color:#f5f9ff;background:#091626;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{color:#71dfca;letter-spacing:.16em;font-weight:750;font-size:13px}section{margin:20px 0;padding:clamp(14px,3vw,24px);border-radius:15px;background:#102438;border:1px solid #324f66}h1,h2{letter-spacing:-.035em;line-height:1.15;margin:.5em 0}h1{font-size:clamp(31px,5vw,42px)}h2{margin-top:0;font-size:22px}p,small{color:#c5d6e6}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:.8em 0;flex-wrap:wrap}select,button{background:#1a334a;color:white;border:1px solid #587891;border-radius:8px;padding:8px;font:inherit;cursor:pointer;max-width:100%}select:disabled{opacity:.6}small{display:block;margin-top:.8em}.line{display:grid;grid-template-columns:85px auto 90px;gap:9px;align-items:center;font-size:14px;margin:.8em 0}.line b{text-align:right}.rail{height:14px;background:#29425a;overflow:hidden;border-radius:4px}.rail div{height:100%}input{width:100%;accent-color:#71dfca}output{font-weight:700;color:#71dfca}.big{font-size:23px;font-weight:700;color:#77e5d0}summary{cursor:pointer;color:#77e5d0}button:focus-visible,select:focus-visible{outline:2px solid #ffb87a}.note{border-left:3px solid #ffb87a;padding-left:12px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:8px 5px;border-bottom:1px solid #35536f}
+</style>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; 12</header>
+<h1>What starts the expansion?</h1>
+<p>Imagine nine directions grouped into a circle and four spheres. Each sphere accounts for two directions. Three grow if the circle and one sphere keep expanding while the other spheres settle.</p>
+<p class="note">This is a mathematical model. The controls vary assumptions about the start of expansion. The quantum equation alone supplies no odds for the choices.</p>
+<section><h2>1 &nbsp; Change one assumption</h2>
+<label>Starting condition<select id="rule"><option value="0">At rest · original model</option><option value="1">Initial motion · outward</option><option value="2">Initial motion · inward</option><option value="3">At rest · negative energy term</option><option value="4">At rest · positive energy term</option></select></label>
+<label>Magnitude<select id="magnitude"></select></label>
+<p id="model"></p>
+<label for="time">Model time <output id="stamp"></output></label><input type="range" id="time" min="0" max="200" value="200">
+<button id="begin">Beginning</button> <button id="end">Last reading</button>
+<div id="bars"></div>
+<small>Radius bars use a logarithmic scale from 0.5 to 100 quadrillion model units. The vertical list shows one circle and spheres labeled by magnetic flux. Each run ends at time 420 or at the contraction threshold.</small>
+<div id="outcome" class="big" aria-live="polite"></div><p id="detail"></p>
+</section>
+<section><h2>2 &nbsp; Change the direction of the initial motion</h2>
+<p>Each row tests 1,000 different patterns of initial motion and their exact reversals. With the original energy sources, a nonpositive initial sum of the four sphere expansion rates rules out the three-direction end state.</p>
+<table><thead><tr><th>Size</th><th>3 grow</th><th>Contract</th></tr></thead><tbody>
+<tr><td>0.001</td><td>1,000</td><td>1,000</td></tr><tr><td>0.01</td><td>995</td><td>1,005</td></tr><tr><td>0.1</td><td>963</td><td>1,037</td></tr>
+</tbody></table>
+<small>The 50–50 pairing was imposed by design. These are classical histories with chosen starting data, not probabilities from a quantum state.</small></section>
+<section><h2>3 &nbsp; Does the extra term select three?</h2>
+<p>Even when the assumed extra energy is negative, other choices of magnetic flux and starting geometry permit other outcomes.</p>
+<table><thead><tr><th>Flux units</th><th>Growing directions</th></tr></thead><tbody>
+<tr><td>2, 4, 6, 8</td><td>3</td></tr><tr><td>2, 4, 5, 5</td><td>5</td></tr><tr><td>2, 3, 3, 3</td><td>7</td></tr><tr><td>2, 2, 2, 2</td><td>9</td></tr>
+</tbody></table>
+<p>These examples use selected smooth starting geometries. Their existence cannot tell us which geometry the universe would choose.</p></section>
+<details><summary>What does “at rest” mean?</summary><p>All five initial expansion rates are zero at the surface where the geometry begins evolving in real time. The initial radii differ slightly between energy models because the gravitational constraint must be satisfied. The extra term is a trial energy density with a pressure fixed by conservation. No quantum field calculation has established that it exists.</p></details>
+<noscript>This page needs JavaScript for the recorded histories.</noscript>
+<script>
+const [smooth,modes,k,r0]=__DATA__, el=id=>document.getElementById(id);
+const signed=x=>(x>0?'+':'')+x.toFixed(6);
+function redraw(){
+ const r=+el('rule').value, j=+el('time').value;
+ let row, rows;
+ if(r===0){let t=j*2.1;row=[t,Math.cosh(k*t)/k,...r0,0,k*Math.tanh(k*t)]}
+ else{const group=r<3?modes:smooth, key=Object.keys(group).find(x=>+x===Number(el('magnitude').value)*(r===2||r===3?-1:1));rows=group[key];row=rows[j]}
+ el('stamp').textContent=row[0].toFixed(2);
+ el('bars').innerHTML=row.slice(1,6).map((v,i)=>'<div class="line"><span>'+['Circle','Flux 2','Flux 4','Flux 6','Flux 8'][i]+'</span><div class="rail"><div style="width:'+Math.min(100,Math.max(0,100*Math.log(2*v)/Math.log(2e17)))+'%;background:'+['#9cbeff','#71dfca','#71dfca','#71dfca','#ffb87a'][i]+'"></div></div><b>'+(v>10000?v.toExponential(2):v.toFixed(4))+'</b></div>').join('');
+ el('outcome').textContent='Final outcome · '+['one grows','three grow','rapid contraction','three grow','rapid contraction'][r];
+ el('detail').textContent='At the displayed time, the four sphere rates sum to '+signed(row[6])+'. The total volume expansion rate is '+signed(row[7])+'.';
+}
+function change(){
+ const r=+el('rule').value;let s=el('magnitude');
+ const list=r===0?[0]:r<3?[.000001,.00001,.0001,.001,.01,.1]:[.00001,.0001,.001];
+ s.innerHTML=list.map(x=>'<option value="'+x+'">'+x+'</option>').join('');s.disabled=r===0;s.value=r===0?'0':'0.0001';
+ el('model').textContent=r===0?'The circle expands. The four spheres remain at their starting sizes.':r<3?'The starting rates follow the unstable mode of the balanced solution. Changing the sign reverses the initial motion.':'A hypothetical energy term changes the initial acceleration. The model uses a smooth profile with exponent 5. Its amplitude is chosen by hand.';
+ redraw()
+}
+el('rule').onchange=change;el('time').oninput=el('magnitude').onchange=redraw;el('begin').onclick=()=>{el('time').value=0;redraw()};el('end').onclick=()=>{el('time').value=200;redraw()};change();
+</script></html>

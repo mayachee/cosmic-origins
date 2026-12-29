@@ -1,0 +1,22 @@
+alpha, beta, GeV per xi 3.0145124097994795 6.0145124097994795 2.108838435870222e+16
+base trials, radius, seed sigma, xi per sigma 8192 0.10104832672541358 0.09508584971725353 4.508920555500778e-18
+Empirical xi for 50, 90, 95, 99% positive on grid 1.4349558490107154e-18 7.183661818685154e-18 8.65734634438337e-18 1.1671089055763351e-17
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction -1e-17 -2.2178257250064504 40 7992 160 0.01220703125 0.013283358692397624 -0.9734332826152048
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 0.0 0.0 3083 3072 2037 0.501220703125 0.5 0.0
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 5e-18 1.1089128625032252 6438 609 1145 0.8636474609375 0.8662661127730054 0.7325322255460107
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 1e-17 2.2178257250064504 7971 37 184 0.9874267578125 0.9867166413076024 0.9734332826152048
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 2e-17 4.435651450012901 8192 0 0 1.0 0.9999954102865539 0.9999908205731078
+delay1 trials, radius, seed sigma, xi per sigma 4096 0.2746778303338842 0.09508584971725353 4.508920555500778e-18
+Empirical xi for 50, 90, 95, 99% positive on grid 3.7300314906601744e-18 9.081828950147145e-18 1.0690666623691837e-17 1.3433690792892675e-17
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction -1e-17 -2.2178257250064504 1 3835 260 0.01123046875 0.013283358692397624 -0.9734332826152048
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 0.0 0.0 738 730 2628 0.50537109375 0.5 0.0
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 5e-18 1.1089128625032252 2564 51 1481 0.869873046875 0.8662661127730054 0.7325322255460107
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 1e-17 2.2178257250064504 3818 1 277 0.98828125 0.9867166413076024 0.9734332826152048
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 2e-17 4.435651450012901 4096 0 0 1.0 0.9999954102865539 0.9999908205731078
+delay2 trials, radius, seed sigma, xi per sigma 4096 0.7466517548771543 0.09508584971725353 4.508920555500778e-18
+Empirical xi for 50, 90, 95, 99% positive on grid 8.448807568663487e-18 1.2509406549476986e-17 1.3826312784376111e-17 1.664339225714107e-17
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction -1e-17 -2.2178257250064504 0 2810 1286 0.011962890625 0.013283358692397624 -0.9734332826152048
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 0.0 0.0 9 8 4079 0.50390625 0.5 0.0
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 5e-18 1.1089128625032252 495 0 3601 0.8662109375 0.8662661127730054 0.7325322255460107
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 1e-17 2.2178257250064504 2796 0 1300 0.9873046875 0.9867166413076024 0.9734332826152048
+xi, sigma shift, positive, negative, mixed, simulated & expected center, expected signed fraction 2e-17 4.435651450012901 4090 0 6 1.0 0.9999954102865539 0.9999908205731078

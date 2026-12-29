@@ -1,0 +1,4 @@
+base 0.04 24 grids, sites, changed signs, changed classifications, max angle residual 50616 0 0 3.26402299988815e-05
+base 0.02 6 grids, sites, changed signs, changed classifications, max angle residual 12654 0 0 3.606887181040186e-06
+delay2 0.04 24 grids, sites, changed signs, changed classifications, max angle residual 50616 0 0 1.7098138320070788e-05
+delay2 0.02 6 grids, sites, changed signs, changed classifications, max angle residual 12654 0 0 3.6516560462107606e-06

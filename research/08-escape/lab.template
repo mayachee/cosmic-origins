@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Origins 08 · Nine equal beginnings</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:770px;padding:clamp(15px,4vw,38px);color:#f2f7fc;background:#091626;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{color:#71dfca;letter-spacing:.15em;font-weight:750;font-size:13px}section{margin:22px 0;padding:clamp(14px,3vw,24px);border-radius:16px;background:#102438;border:1px solid #324f66}h1,h2{letter-spacing:-.035em;line-height:1.13;margin:.5em 0}h1{font-size:clamp(31px,5vw,43px)}h2{margin-top:0;font-size:23px}p,small{color:#c5d6e6}strong,b{color:#fff}label,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:.6em 0;flex-wrap:wrap}select{background:#1a334a;color:white;border:1px solid #587891;border-radius:8px;padding:7px;font:inherit;max-width:100%}select:disabled{opacity:.6}small{display:block;margin-top:.8em}.line{display:grid;grid-template-columns:85px auto 94px;gap:10px;align-items:center;font-size:14px;margin:.6em 0}.line b{text-align:right}.rail{height:13px;background:#29425a;overflow:hidden;border-radius:4px}.rail div{height:100%}input{width:100%;accent-color:#71dfca}output{font-weight:700;color:#71dfca}.big{font-size:26px;font-weight:700;letter-spacing:-.04em;color:#77e5d0}summary{cursor:pointer;color:#77e5d0}
+</style>
+<header>COSMIC ORIGINS &nbsp; / &nbsp; 08</header>
+<h1>Nine directions, one starting size</h1>
+<p>Each direction begins with the same radius, expansion rate and string population. Random reactions can remove or restore a string state that pulls a stretched circle back toward radius 1.</p>
+<noscript>Enable JavaScript to explore the simulation data.</noscript>
+<section><h2>1 &nbsp; Follow two individual histories</h2>
+<p>Both examples pass the first size test. Slide forward to see if the six smaller circles remain small. The starting momentum is 0.10 and the interaction strength is 0.4 in both.</p>
+<label>History<select id="sample"><option value="0">A · seed 100002</option><option value="1">B · seed 100005</option></select></label>
+<label for="clock">Model clock <output id="stamp"></output></label>
+<input id="clock" type="range" value="72" min="0" max="192">
+<div id="radii"></div><small>Radius bars use a logarithmic scale from 0.5 to 100 million. Teal marks 0.5 to 2, orange marks 5 or above, and grey marks other sizes. Clock readings are dimensionless.</small>
+</section>
+<section><h2>2 &nbsp; Compare 2,000 runs per setting</h2>
+<label>Observation window<select id="window"><option value="0">First · 7–9</option><option value="1">Much later · 22–24</option></select></label>
+<label>Starting momentum<select id="k"><option>0.10</option><option>0.25</option><option>0.50</option></select></label>
+<label>Interaction strength<select id="g"><option>0.2</option><option selected>0.4</option><option>0.6</option><option>1.0</option><option>1.6</option></select></label>
+<small>The extended runs cover strength 0.4 only.</small>
+<p>Three large and six small at every sample</p>
+<div class="big" id="total" aria-live="polite"></div>
+<div id="counts"></div>
+<small>Each numbered row counts runs with that many large radii and every remaining radius small. Other runs have at least one radius outside both categories over the window. Each bar spans 0–100%.</small>
+<p id="explain"></p>
+</section>
+<details><summary>How to read the result</summary><p>This toy model uses a fixed dilaton and a chosen reaction rule. A direction can lose its trapping state before it grows large. A retained state can also fail to keep a radius small. The test uses actual sizes at 129 samples per window. Passing a window does not establish eternal stability.</p><p>The two examples were selected to illustrate different late behavior. Use the full sample to assess frequency. All plots use recorded calculations stored in this page.</p></details>
+<script>
+const [scan,late,traces]=__DATA__,el=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US',{maximumFractionDigits:3}),green='#71dfca',orange='#ffaf74',gray='#819bb6';
+function bar(name,value,frac,c){
+ return '<div class="line"><span>'+name+'</span><div class="rail"><div style="width:'+Math.max(0,Math.min(100,100*frac))+'%;background:'+c+'"></div></div><b>'+value+'</b></div>'
+}
+function draw(){
+ const [s,...r]=traces[+el('sample').value][+el('clock').value];el('stamp').textContent=s;
+ el('radii').innerHTML=r.map((v,j)=>bar('Radius '+(j+1),num(v),Math.log(2*v)/Math.log(2e8),v>=5?orange:(v<=2&&v>=.5?green:gray))).join('')
+}
+function compare(){
+ const second=+el('window').value===1;el('g').disabled=second;if(second)el('g').value='0.4';
+ const row=(second?late:scan).find(r=>r.k===+el('k').value&&(second||r.gamma===+el('g').value));
+ el('total').textContent=num(row.pass36)+' / 2,000 · '+num(row.pass36/20)+'%';
+ let left=row.n,html='';
+ for(let i=0;i<=9;i++){let n=row['split'+i];left-=n;html+=bar(i+' large',num(n),n/row.n,i===3?green:gray)}
+ el('counts').innerHTML=html+bar('Other',num(left),left/row.n,orange);
+ el('explain').textContent=num(row.large3)+' runs had exactly three large directions. Of these, '+num(row.large3-row.pass36)+' failed the test for the six smaller ones.'
+}
+el('clock').oninput=el('sample').onchange=draw;el('window').onchange=el('g').onchange=el('k').onchange=compare;draw();compare();
+</script></html>

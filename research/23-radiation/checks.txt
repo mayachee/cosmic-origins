@@ -1,0 +1,5 @@
+Independent tensor counts agree for energies 0–180.
+total majority 0.999990337987005652692376 blank 0.69841696180463852973961
+bath majority 0.5 blank 0.001953125
+Smooth prior discrepancy 3.4416913763379853e-15
+Largest window error vs quadrature 2.220446049250313e-16
